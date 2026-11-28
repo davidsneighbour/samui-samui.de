@@ -3,7 +3,7 @@
     "camera": { "zoom": 4 },
     "description": "Hier beginnt die Zeitreise. Der genaue Herkunftsort ist noch nicht dokumentiert und wird durch einen Platzhalter markiert, bis die echten Koordinaten feststehen.",
     "duration": 2600,
-    "locations": [{ "point": "todo-birthplace", "role": "primary" }],
+    "locations": [{ "point": "heinrich-braun-krankenhaus" }],
     "title": "Der Anfang",
     "year": 1974
   },
@@ -20,7 +20,7 @@
         "curve": 0.35,
         "duration": 5200,
         "followVehicle": true,
-        "from": "todo-birthplace",
+        "from": "heinrich-braun-krankenhaus",
         "lineStyle": "dashed",
         "to": "dnb-hq",
         "transport": "plane"

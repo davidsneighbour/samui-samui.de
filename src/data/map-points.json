@@ -14,5 +14,13 @@
     "slug": "todo-birthplace",
     "tags": ["placeholder", "todo"],
     "title": "Herkunftsort (noch nicht dokumentiert)"
+  },
+  {
+    "description": "",
+    "latitude": 50.72241,
+    "longitude": 12.471699,
+    "slug": "heinrich-braun-krankenhaus",
+    "tags": [],
+    "title": "Heinrich Braun Krankenhaus"
   }
 ]
