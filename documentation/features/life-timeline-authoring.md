@@ -7,7 +7,9 @@ Two files matter for content:
 * `src/data/map-points.json` — the registry of real-world places (shared with `/kontakt/`'s contact map).
 * `src/data/life-timeline.json` — the sparse list of "things changed this year" entries that reference those places by slug.
 
-After editing either file, run `npm run test` (or just `npm run dev` and watch the terminal) — `src/data/life-timeline.ts` validates the whole file at import time and throws a descriptive error identifying the offending entry's year and field if something's wrong.
+On the dev server, the [Life timeline editor](life-timeline-editor.md) at `/timeline/editor/` edits both files through a form, with a map to pick coordinates, and validates before it saves. This guide describes the JSON that the editor writes, for hand edits and review.
+
+After editing either file by hand, run `npm run test` (or just `npm run dev` and watch the terminal) — `src/data/life-timeline.ts` validates the whole file at import time and throws a descriptive error identifying the offending entry's year and field if something's wrong.
 
 ## Quick reference
 

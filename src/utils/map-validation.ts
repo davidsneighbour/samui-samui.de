@@ -1,4 +1,21 @@
-import { MAP_CONFIG } from '@config/maps';
+import { MAP_CONFIG, type MapPoint } from '@config/maps';
+
+/** Structural guard for one raw entry of src/data/map-points.json. */
+export function isMapPoint(value: unknown): value is MapPoint {
+  if (!value || typeof value !== 'object') return false;
+
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate['slug'] === 'string' &&
+    typeof candidate['latitude'] === 'number' &&
+    typeof candidate['longitude'] === 'number' &&
+    typeof candidate['title'] === 'string' &&
+    typeof candidate['description'] === 'string' &&
+    Array.isArray(candidate['tags']) &&
+    candidate['tags'].every((tag) => typeof tag === 'string') &&
+    (candidate['zoom'] === undefined || typeof candidate['zoom'] === 'number')
+  );
+}
 
 type MapCoordinateInput = {
   latitude: number;

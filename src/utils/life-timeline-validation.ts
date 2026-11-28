@@ -1,5 +1,120 @@
-import type { LifeTimelineEntry } from '@config/life-timeline';
+import type {
+  LifeTimelineCamera,
+  LifeTimelineCameraPadding,
+  LifeTimelineEntry,
+  LifeTimelineLocation,
+  LifeTimelineTransition,
+} from '@config/life-timeline';
+import { POST_TIME_ZONE } from '@utils/dates';
 import { isValidZoom } from '@utils/map-validation';
+
+// Structural type guards for the raw JSON. They live here, not in
+// src/data/life-timeline.ts, because that module validates the data file at
+// import time and throws when it is invalid. The dev-only timeline editor
+// (see documentation/features/life-timeline-editor.md) needs the same checks
+// for data that is not on disk yet.
+
+const currentYearFormatter = new Intl.DateTimeFormat('en-CA', {
+  timeZone: POST_TIME_ZONE,
+  year: 'numeric',
+});
+
+/** The site's subject lives on Koh Samui, so "now" for the timeline finale uses Thailand time, matching the rest of the site's date model. */
+export function getLifeTimelineCurrentYear(): number {
+  return Number(currentYearFormatter.format(new Date()));
+}
+
+function isLocation(value: unknown): value is LifeTimelineLocation {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate['point'] === 'string' &&
+    (candidate['label'] === undefined ||
+      typeof candidate['label'] === 'string') &&
+    (candidate['role'] === undefined || typeof candidate['role'] === 'string')
+  );
+}
+
+function isCameraPadding(value: unknown): value is LifeTimelineCameraPadding {
+  if (value === undefined) return true;
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Record<string, unknown>;
+  return (['top', 'right', 'bottom', 'left'] as const).every(
+    (key) => candidate[key] === undefined || typeof candidate[key] === 'number',
+  );
+}
+
+function isCamera(value: unknown): value is LifeTimelineCamera {
+  if (value === undefined) return true;
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    (candidate['zoom'] === undefined ||
+      typeof candidate['zoom'] === 'number') &&
+    (candidate['pitch'] === undefined ||
+      typeof candidate['pitch'] === 'number') &&
+    (candidate['bearing'] === undefined ||
+      typeof candidate['bearing'] === 'number') &&
+    isCameraPadding(candidate['padding'])
+  );
+}
+
+function isTransition(value: unknown): value is LifeTimelineTransition {
+  if (value === undefined) return true;
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Record<string, unknown>;
+  const route = candidate['route'];
+  const routeIsValid =
+    route === undefined ||
+    (typeof route === 'object' &&
+      route !== null &&
+      typeof (route as Record<string, unknown>)['from'] === 'string' &&
+      typeof (route as Record<string, unknown>)['to'] === 'string' &&
+      (route as Record<string, unknown>)['transport'] === 'plane');
+
+  return (
+    (candidate['type'] === undefined ||
+      typeof candidate['type'] === 'string') &&
+    (candidate['showPreviousLocation'] === undefined ||
+      typeof candidate['showPreviousLocation'] === 'boolean') &&
+    routeIsValid
+  );
+}
+
+export function isLifeTimelineEntry(
+  value: unknown,
+): value is LifeTimelineEntry {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Record<string, unknown>;
+
+  return (
+    typeof candidate['year'] === 'number' &&
+    (candidate['endYear'] === undefined ||
+      typeof candidate['endYear'] === 'number') &&
+    (candidate['title'] === undefined ||
+      typeof candidate['title'] === 'string') &&
+    (candidate['description'] === undefined ||
+      typeof candidate['description'] === 'string') &&
+    (candidate['image'] === undefined ||
+      typeof candidate['image'] === 'string') &&
+    (candidate['imageAlt'] === undefined ||
+      typeof candidate['imageAlt'] === 'string') &&
+    Array.isArray(candidate['locations']) &&
+    candidate['locations'].every(isLocation) &&
+    (candidate['duration'] === undefined ||
+      typeof candidate['duration'] === 'number') &&
+    (candidate['transitionDuration'] === undefined ||
+      typeof candidate['transitionDuration'] === 'number') &&
+    (candidate['pauseAfterTransition'] === undefined ||
+      typeof candidate['pauseAfterTransition'] === 'number') &&
+    isCamera(candidate['camera']) &&
+    isTransition(candidate['transition']) &&
+    (candidate['currentLocation'] === undefined ||
+      typeof candidate['currentLocation'] === 'boolean') &&
+    (candidate['allowFutureYear'] === undefined ||
+      typeof candidate['allowFutureYear'] === 'boolean')
+  );
+}
 
 interface ValidationContext {
   knownPointSlugs: ReadonlySet<string>;

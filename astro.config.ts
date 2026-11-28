@@ -8,6 +8,7 @@ import rehypeRaw from 'rehype-raw';
 import mkcert from 'vite-plugin-mkcert';
 import redirects from './src/data/redirects.json';
 import pagefind from './src/scripts/integrations/pagefind.ts';
+import timelineEditor from './src/scripts/integrations/timeline-editor.ts';
 import { rehypeFootnotes } from './src/scripts/rehype/footnotes.ts';
 import { rehypeLegacyImages } from './src/scripts/rehype/legacy-images.ts';
 import { rehypeLostContent } from './src/scripts/rehype/lost-content.ts';
@@ -78,6 +79,9 @@ export default defineConfig({
     }),
     pagefind({ indexConfig: { keepIndexUrl: true } }),
     react(),
+    // `astro dev` only: injects /timeline/editor/ and its save endpoint. A
+    // no-op for `astro build`, so nothing of the editor reaches dist/.
+    timelineEditor(),
   ],
 
   markdown: {

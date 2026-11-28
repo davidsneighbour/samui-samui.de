@@ -2,7 +2,7 @@
 
 An experimental, animated map at [`/timeline/`](../../src/pages/timeline.astro) that tells the story of one life from 1974 through the current year, using the site's existing MapLibre/OpenFreeMap stack (see [Interactive maps](maps.md)). It is intentionally **not** linked from the header navigation — reachable only by direct URL until the content is considered final.
 
-This file covers architecture, the data schema, and the playback/camera/ journey mechanics. For a practical, copy-paste-driven guide to actually filling in real content, see [Life timeline authoring guide](life-timeline-authoring.md).
+This file covers architecture, the data schema, and the playback/camera/ journey mechanics. For a practical, copy-paste-driven guide to actually filling in real content, see [Life timeline authoring guide](life-timeline-authoring.md). To edit the data through a form on the dev server, see [Life timeline editor](life-timeline-editor.md).
 
 ## Architecture
 
@@ -20,7 +20,7 @@ This file covers architecture, the data schema, and the playback/camera/ journey
 
 ## Data schema
 
-Configuration/types live in `src/config/life-timeline.ts`; the authored data is `src/data/life-timeline.json`, loaded and validated by `src/data/life-timeline.ts`.
+Configuration/types live in `src/config/life-timeline.ts`; the authored data is `src/data/life-timeline.json`, loaded and validated by `src/data/life-timeline.ts`. The JSON shape guards and the validation rules live in `src/utils/life-timeline-validation.ts` (map-point guards in `src/utils/map-validation.ts`), so the dev-only [editor](life-timeline-editor.md) can check a draft with the same rules before it writes the file.
 
 ```ts
 interface LifeTimelineEntry {

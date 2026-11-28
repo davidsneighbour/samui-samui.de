@@ -1,0 +1,41 @@
+---
+// Dev-only page, injected by src/scripts/integrations/timeline-editor.ts for
+// `astro dev` only. It lives outside src/pages/ so `astro build` never routes
+// it. See documentation/features/life-timeline-editor.md.
+import { TimelineEditor } from '@components/features/life-timeline/editor/TimelineEditor';
+import BaseHead from '@components/layout/head/BaseHead.astro';
+import { LIFE_TIMELINE_CONFIG } from '@config/life-timeline';
+import { LIFE_TIMELINE_EDITOR_API_PATH } from '@config/life-timeline-editor';
+import { getLifeTimelineCurrentYear } from '@utils/life-timeline-validation';
+
+if (!import.meta.env.DEV) {
+  return new Response('Not found', { status: 404 });
+}
+---
+
+<!doctype html>
+<html
+  lang="en"
+  class="dark"
+>
+  <head>
+    <BaseHead
+      title="Timeline editor"
+      description="Development-only editor for the /timeline/ data."
+      noindex
+    />
+  </head>
+  <body class="min-h-svh bg-background text-foreground">
+    <main
+      id="main"
+      tabindex="-1"
+    >
+      <TimelineEditor
+        client:only="react"
+        apiPath={LIFE_TIMELINE_EDITOR_API_PATH}
+        currentYear={getLifeTimelineCurrentYear()}
+        startYear={LIFE_TIMELINE_CONFIG.startYear}
+      />
+    </main>
+  </body>
+</html>
