@@ -1,0 +1,40 @@
+---
+import { homepageDiscoveryGroups } from '@data/homepage-discovery';
+---
+
+<section
+  aria-labelledby="und-sonst"
+  class="mx-auto mt-10 max-w-4xl px-4 text-foreground"
+>
+  <h2
+    id="und-sonst"
+    tabindex="-1"
+    class="mb-4 text-2xl font-bold focus-visible:focus-ring"
+  >
+    Und sonst?
+  </h2>
+  <p class="mb-8 max-w-(--reading-measure)">
+    Ein paar andere Wege durch Samui, Thailand und dieses Blog. Ältere Beiträge
+    erzählen von damals; ihre Angaben können heute überholt sein.
+  </p>
+  <div class="grid gap-8 md:grid-cols-3">
+    {homepageDiscoveryGroups.map((group) => (
+      <section aria-label={group.title}>
+        <h3 class="mb-4 text-lg font-bold">{group.title}</h3>
+        <ul class="flex flex-col gap-4">
+          {group.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="inline-flex min-h-11 items-center rounded-sm font-semibold underline decoration-primary underline-offset-4 hover:text-primary focus-visible:focus-ring"
+              >
+                {link.title}
+              </a>
+              <p class="mt-2 text-foreground/85">{link.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>

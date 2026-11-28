@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BlogList from '@components/content/blog/BlogList.astro';
+import HomepageDiscovery from '@components/content/blog/HomepageDiscovery.astro';
 import Footer from '@components/layout/footer/Footer.astro';
 import BaseHead from '@components/layout/head/BaseHead.astro';
 import Header from '@components/layout/header/Header.astro';
@@ -39,16 +40,34 @@ const firstPagePosts = pages[0] ?? [];
     <main
       id="main"
       tabindex="-1"
-      class="py-8"
+      class="pb-8"
     >
-      <section>
-        <BlogList
-          posts={firstPagePosts}
-          pageNumber={1}
-          totalPages={totalPages}
-          featuredFirst
-        />
-      </section>
+      <nav
+        aria-label="Auf dieser Seite"
+        class="mx-auto mb-4 flex max-w-4xl flex-wrap justify-end gap-x-4 px-4 text-sm text-foreground"
+      >
+        {firstPagePosts.length > 1 && (
+          <a
+            href="#weitere-beitraege"
+            class="inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 hover:text-primary focus-visible:focus-ring"
+          >
+            Weitere Beiträge
+          </a>
+        )}
+        <a
+          href="#und-sonst"
+          class="inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 hover:text-primary focus-visible:focus-ring"
+        >
+          Und sonst?
+        </a>
+      </nav>
+      <BlogList
+        posts={firstPagePosts}
+        pageNumber={1}
+        totalPages={totalPages}
+        featuredFirst
+      />
+      <HomepageDiscovery />
     </main>
     <Footer />
   </body>

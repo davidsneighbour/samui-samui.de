@@ -449,7 +449,15 @@ Every keyboard focus uses one two-tone indicator: a 2px `ring-contrast` cream ba
 
 ## Components
 
+### Homepage reading and discovery
+
+The homepage retains its full lead article and comments, followed by ten recent previews and a mixed discovery area. A compact, right-aligned page navigation row uses the existing 14px navigation text, 44px link targets, 16px horizontal separation, and standard focus ring. It links to the recent-post and discovery headings. Those headings use the existing bold 24px size, with 40px above their sections and 16px below the heading. The lead header keeps title, metadata, and relevant taxonomy links, but omits the article-page breadcrumb and redundant separator; title-to-body grouping uses the existing 16px spacing.
+
+`Und sonst?` sits on the page background rather than inside another cream card. Its three groups use bold 18px headings, 16px copy, 32px gaps, and 44px text-link targets. Links use the page foreground, primary-colour underlines, the standard focus ring, and primary-colour hover text. Groups stack below `md` and form three columns above it. This is an editorial set of text links, with no icons, nested cards, shadows, or new colour tokens. The content stays inside the existing `max-w-4xl` width with 16px side padding.
+
 In dark mode, page content and wayfinding (including breadcrumbs, archive navigation, titles, and descriptions) must sit inside a content card or another documented content surface. The dark page background is the surrounding canvas, not a reading surface.
+
+The homepage pattern above is a bounded exception for its short editorial wayfinding: the two page-jump links, the recent-post section heading, and the six discovery links with their brief descriptions may use the page foreground directly on the plum background. This keeps the reading-to-browsing transitions distinct from article cards without adding another set of containers. It does not extend to article prose, long introductions, archive overviews, or other page content; those retain their documented reading surfaces.
 
 ### Event archive and overview
 
@@ -627,7 +635,7 @@ The square symbol canvas is 256 units. The full coastline retains 50 vertices, a
 
 The presentation is flat and uses existing brand colours. Its six contexts are illustrative applications, not implemented website changes. The coastline is derived from a committed OpenStreetMap snapshot under ODbL 1.0, replacing the untraceable supplied SVG in [#1749](https://github.com/davidsneighbour/samui-samui.de/issues/1749). See [Logo coastline](documentation/components/logo-coastline.md) for source data, projection, regeneration, and attribution. The shared footer carries a visible linked coastline credit using its existing text size, spacing, colours, and link treatment.
 
-The masthead uses the full documented OSM coastline at viewport widths of 768px and above, and the simplified 50-vertex contour below 768px. Both cuts use the same selected punctuation geometry, canvas, and scale. CSS selects the visible island mask path; one photograph covers the composition in either case. The tagline is constrained to the same responsive width and can wrap on narrow screens.
+The masthead uses the full documented OSM coastline at viewport widths of 768px and above, and the simplified 50-vertex contour below 768px. Both cuts use the same selected punctuation geometry, canvas, and scale. CSS selects the visible island mask path; one photograph covers the composition in either case. The tagline is constrained to the same responsive width and can wrap on narrow screens. Its responsive size is `clamp(0.875rem, 0.6rem + 1.4vw, 1.75rem)`, using the existing 14px navigation size as the minimum and 28px post-title size as the maximum.
 
 The visible island-to-wordmark gap is approximately 25.98 viewBox units with the documented OSM contour. The word positions and single continuous photo crop retain the approved composition. The 1200px maximum width limits enlargement of the source photograph.
 
