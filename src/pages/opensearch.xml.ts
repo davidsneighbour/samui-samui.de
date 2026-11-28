@@ -10,7 +10,7 @@ export const GET: APIRoute = ({ site }) => {
   <OutputEncoding>UTF-8</OutputEncoding>
   <Url type="text/html" method="get" template="${base}/suche/?q={searchTerms}" />
   <Url type="application/opensearchdescription+xml" rel="self" template="${base}/opensearch.xml" />
-  <Image height="32" width="32" type="image/x-icon">${base}/images/favicon/favicon.ico</Image>
+  <Image height="32" width="32" type="image/x-icon">${base}/assets/brand/samui/favicon.ico</Image>
 </OpenSearchDescription>
 `;
 

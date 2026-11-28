@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD013 -->
 # Logo kit
 
-The selected revision A of the "Island voice" identity combines a simplified Koh Samui silhouette with negative-space `?!`, preserving the question-and-answer rhythm of "Samui? Samui!". The kit lives in `src/assets/brand/samui/`. The owner selected A after reviewing the Panton studies. The masthead uses the selected symbol as a photo mask beside its two-line title; website icons remain separate integration assets. See [Masthead](masthead.md). Work is tracked in [#1748](https://github.com/davidsneighbour/samui-samui.de/issues/1748).
+The selected revision A of the "Island voice" identity combines a simplified Koh Samui silhouette with negative-space `?!`, preserving the question-and-answer rhythm of "Samui? Samui!". The kit lives in `src/assets/brand/samui/`. The owner selected A after reviewing the Panton studies. The masthead uses the selected symbol as a photo mask beside its two-line title; the website icons come from the kit's `web/` set (see [Website integration](#website-integration)). See [Masthead](masthead.md). Work is tracked in [#1748](https://github.com/davidsneighbour/samui-samui.de/issues/1748).
 
 ## Revised logo studies
 
@@ -75,7 +75,7 @@ Use the full symbol at 64 px or larger, horizontal lockups at 320 px or larger, 
 
 All colours reuse [DESIGN.md](../../DESIGN.md). Calculated sRGB contrast is 6.09:1 for coral/plum, 15.85:1 for cream/plum, and 4.88:1 for dark coral/cream. CMYK values are mathematical estimates without an ICC profile; a printer must verify them against the material and process. No Pantone match has been selected or verified.
 
-## Rebuild and integrate
+## Rebuild
 
 Run from the repository root with Node 26 and `rsvg-convert` available:
 
@@ -85,7 +85,24 @@ node src/scripts/brand/build-logo-kit.ts
 
 The strict TypeScript ESM generator reads the documented OSM-derived `src/assets/koh-samui-outline-main.svg`, reduces the contour from 2,133 to 50 vertices for the full mark and 20 for the small cut, reads the selected left-balanced symbol masters and outlined Panton lettering, renders PNGs, and assembles PNG-backed ICO files. The kit generator uses no map service or network requests. Its wordmark outlines come from the local Panton font. After changing the font, first run the concept generator to rebuild `panton-wordmark.json`, then regenerate the kit. The selected symbol masters live in `selected/`; regeneration refreshes their coastline while preserving the approved Panton punctuation. It overwrites the selected coastlines and generated kit files. Meaningful early concepts were preserved during development; subsequent changes should preserve the prior draft artwork in Git before regenerating.
 
-To integrate later, copy the selected `web/` files into `public/assets/brand/samui/` and adapt `web/head-snippet.html` in the shared page head. The manifest uses relative icon URLs, so keep it beside its icons. To select punctuation, copy `web/punctuation/` favicons and touch/app files in place of the matching primary files. The primary maskable icon and manifest are island-based; a punctuation deployment should either omit the manifest or generate its own matching maskable icon and manifest. The prepared snippet is an example for that later integration, and its URLs are not live until the files have been copied.
+## Website integration
+
+The site uses the island-only `web/` set. The `web/` files are copied unchanged to `public/assets/brand/samui/`; the manifest uses relative icon URLs, so it stays beside its icons. `src/components/layout/head/BaseHead.astro` links the SVG favicon (coral, lighter coral in dark mode), the 32 px PNG, the ICO, the 180 px Apple touch icon, and the manifest, following `web/head-snippet.html`. The OpenSearch description (`src/pages/opensearch.xml.ts`) uses the same ICO.
+
+Some clients request fixed URLs without reading the page head, so the site also serves these copies:
+
+| URL | Source |
+| --- | --- |
+| `/favicon.ico` | `web/favicon.ico` |
+| `/icon-192x192.png` | `web/icon-192.png` |
+| `/icon-512x512.png` | `web/icon-512.png` |
+| `/icon-256x256.png`, `/icon-384x384.png` | `svg/app-icon.svg`, rendered with `rsvg-convert -w <size> -h <size>` |
+
+The deploy smoke test requests `/icon-192x192.png`. The earlier RealFaviconGenerator package in `public/images/favicon/` (the "S" icon) was removed when the kit was integrated ([#1911](https://github.com/davidsneighbour/samui-samui.de/issues/1911)).
+
+After regenerating the kit, copy the `web/` files and the root copies again, and render the two root sizes that the kit does not produce. `src/test/site-icons.test.ts` fails while a served copy differs from its kit file, and checks that the page head links only the kit icons.
+
+To switch to the punctuation alternative, copy the `web/punctuation/` favicons and touch/app files in place of the matching primary files. The primary maskable icon and manifest are island-based; a punctuation deployment should either omit the manifest or generate its own matching maskable icon and manifest.
 
 ## Provenance and validation
 
