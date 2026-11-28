@@ -223,6 +223,13 @@ This is what powers the 2005 Thailand move — a curved animated route with a pl
 }
 ```
 
+Two different things say "where" in a journey entry, and both are needed:
+
+* `locations` is where the story **is** in this year: the arrival place. The camera ends there, and the marker sits there.
+* `route.from` and `route.to` describe the **flight**: where the plane takes off and where it lands.
+
+So `route.to` must also be one of the entry's `locations` (the validator enforces it). If the entry still lists the departure place, the map sees no change of place and skips the flight; the marker stays on the old place. Usually `route.from` is the previous entry's place.
+
 Notes on the `route` fields:
 
 * `from`/`to` are map-point slugs (not the same slug — the validator rejects a journey to/from the same place).
@@ -257,6 +264,7 @@ Errors surface as thrown exceptions when `src/data/life-timeline.ts` is imported
 * `unknown map-point slug "…" in "locations".` — the slug isn't in `map-points.json` yet; do Step 1 first.
 * `journey "route.from"/"route.to" references an unknown map-point slug` — same as above, but for a journey's endpoints specifically.
 * `journey "route.from" and "route.to" must not be the same map point.` — a journey needs two different places.
+* `journey "route.to" ("…") must be one of the entry's "locations".` — the entry must show the arrival place. Set its `locations` to the `route.to` point; the editor has a button for this in the journey fields.
 * `Duplicate life-timeline period entries for year …` / `period entries overlap` — two **period** entries (ones with `endYear` and/or `currentLocation`) claim the same year or overlapping ranges. Merge them into one entry or adjust the ranges. This does *not* apply to plain one-off moments — those may freely share a year or sit inside a period; see [Recipe: multiple moments in one year](#recipe-multiple-moments-in-one-year).
 * `has no usable content (no title, description, camera, or transition)` — an entry that changes nothing meaningful is indistinguishable from an unauthored gap year; give it at least a title, description, camera override, or transition, or just delete it and let the previous entry's location carry forward.
 * `"image" is set but "imageAlt" is missing.` — add an `imageAlt` string describing the photo, or remove `image` if it's a placeholder.

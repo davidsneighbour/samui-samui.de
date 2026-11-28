@@ -238,6 +238,15 @@ function validateEntryShape(
         `${label}: journey "route.to" references an unknown map-point slug "${route.to}".`,
       );
     }
+    if (
+      route.to &&
+      Array.isArray(entry.locations) &&
+      !entry.locations.some((location) => location.point === route.to)
+    ) {
+      errors.push(
+        `${label}: journey "route.to" ("${route.to}") must be one of the entry's "locations". The entry shows where the journey arrives; without it the camera sees no change of place and skips the journey.`,
+      );
+    }
     if (route.from && route.to && route.from === route.to) {
       errors.push(
         `${label}: journey "route.from" and "route.to" must not be the same map point.`,

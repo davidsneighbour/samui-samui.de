@@ -300,26 +300,59 @@ function LocationsEditor({
 function JourneyEditor({
   route,
   points,
+  locations,
   onChange,
+  onUseDestination,
 }: {
   route: LifeTimelineJourney;
   points: readonly EditorPoint[];
+  locations: readonly LifeTimelineLocation[];
   onChange: (route: LifeTimelineJourney) => void;
+  /** Makes `route.to` this entry's (only) map point. */
+  onUseDestination: () => void;
 }) {
   const options = pointOptions(points);
   const patch = (changes: Patch<LifeTimelineJourney>) =>
     onChange(merge(route, changes));
+  const arrives = locations.some((location) => location.point === route.to);
+  const toTitle =
+    points.find(({ point }) => point.slug === route.to)?.point.title ??
+    route.to;
   return (
     <div className="flex flex-col gap-4 rounded-(--radius) border border-border p-3">
+      <p className="text-sm text-muted-foreground">
+        From and To set the flight. The entry's own map points (above) are where
+        the story is after the flight, so To must be one of them.
+      </p>
+      {!arrives && (
+        <div
+          role="alert"
+          className="flex flex-col items-start gap-3 rounded-(--radius) border border-link p-3 text-sm"
+        >
+          <p>
+            This entry does not show "{toTitle}". The map sees no change of
+            place, so the flight would not play.
+          </p>
+          <button
+            type="button"
+            className={buttonClass('secondary', 'sm')}
+            onClick={onUseDestination}
+          >
+            Use "{toTitle}" as this entry's map point
+          </button>
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <SelectField
           label="From"
+          hint="Where the flight starts, usually the previous entry's place."
           value={route.from}
           options={options}
           onChange={(from) => from && patch({ from })}
         />
         <SelectField
           label="To"
+          hint="Must be one of this entry's map points: the entry shows where the flight arrives."
           value={route.to}
           options={options}
           onChange={(to) => to && patch({ to })}
@@ -602,7 +635,12 @@ export function EntryForm({
           <JourneyEditor
             route={entry.transition.route}
             points={points}
+            locations={entry.locations}
             onChange={(route) => setTransition({ route })}
+            onUseDestination={() => {
+              const to = entry.transition?.route?.to;
+              if (to) set('locations', [{ point: to, role: 'destination' }]);
+            }}
           />
         )}
       </FieldSection>

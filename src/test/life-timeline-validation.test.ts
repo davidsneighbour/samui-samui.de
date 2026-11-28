@@ -172,6 +172,34 @@ describe('life-timeline validation', () => {
     expect(errors.some((message) => message.includes('route.to'))).toBe(true);
   });
 
+  it('requires a journey to arrive at one of the entry locations', () => {
+    const journey = {
+      route: {
+        from: 'origin',
+        to: 'destination',
+        transport: 'plane' as const,
+      },
+      type: 'journey' as const,
+    };
+    const arrives = getLifeTimelineValidationErrors(
+      [entry({ locations: [{ point: 'destination' }], transition: journey })],
+      baseContext,
+    );
+    expect(arrives).toEqual([]);
+
+    // The entry still shows the departure point: no change of place, so the
+    // camera would skip the journey.
+    const staysBehind = getLifeTimelineValidationErrors(
+      [entry({ locations: [{ point: 'origin' }], transition: journey })],
+      baseContext,
+    );
+    expect(staysBehind).toEqual([
+      expect.stringContaining(
+        'journey "route.to" ("destination") must be one of the entry\'s "locations"',
+      ),
+    ]);
+  });
+
   it('rejects entries with no usable content', () => {
     const contentlessEntry: LifeTimelineEntry = {
       locations: [{ point: 'origin' }],
