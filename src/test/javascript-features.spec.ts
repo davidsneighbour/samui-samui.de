@@ -21,8 +21,17 @@ test('theme toggle keeps working and resyncs after client-side navigation', asyn
     page.getByRole('button', { name: 'Dunkles Farbschema aktivieren' }),
   ).toHaveAttribute('data-icon', 'moon');
 
+  // A marker on window survives only a client-router swap, not a full load.
+  await page.evaluate(() => {
+    (window as Window & { swapMarker?: boolean }).swapMarker = true;
+  });
   await page.getByRole('link', { name: /Kontakt/ }).click();
   await expect(page).toHaveURL(/\/kontakt\/$/);
+  expect(
+    await page.evaluate(
+      () => (window as Window & { swapMarker?: boolean }).swapMarker,
+    ),
+  ).toBe(true);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
   const swappedToggle = page.getByRole('button', {

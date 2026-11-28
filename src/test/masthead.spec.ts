@@ -390,7 +390,7 @@ test('the first line grows to the second line size on hover and keyboard focus',
   expect(height(veilAtRest)).toBeCloseTo(height(before), 1);
 });
 
-test('a page swap under a still cursor plays the masthead hover response', async ({
+test('a page load under a still cursor plays the masthead hover response', async ({
   page,
 }) => {
   await page.setViewportSize({ height: 900, width: 1280 });
@@ -404,9 +404,24 @@ test('a page swap under a still cursor plays the masthead hover response', async
       );
   const box = await link.boundingBox();
   if (!box) throw new Error('Expected a visible masthead link.');
-  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height / 2);
-  await link.click();
+  const point = { x: box.x + box.width * 0.6, y: box.y + box.height / 2 };
+
+  // Client-router swap: Chromium may update :hover itself, or the script
+  // marks the link. Either way the response plays without a movement.
+  await page.mouse.move(point.x, point.y);
+  await page.mouse.down();
+  await page.mouse.up();
   await page.waitForURL('/');
+  await expect.poll(scale).toBeCloseTo(2, 3);
+  await page.mouse.move(0, 0);
+  await expect(link).not.toHaveAttribute('data-pointer-over');
+  await expect.poll(scale).toBeCloseTo(1.92645, 3);
+
+  // A reload is a full page load: only the position kept in sessionStorage
+  // tells the new document where the cursor is.
+  await page.mouse.move(point.x, point.y);
+  await expect.poll(scale).toBeCloseTo(2, 3);
+  await page.reload();
   await expect(link).toHaveAttribute('data-pointer-over', '');
   await expect.poll(scale).toBeCloseTo(2, 3);
   await page.mouse.move(0, 0);

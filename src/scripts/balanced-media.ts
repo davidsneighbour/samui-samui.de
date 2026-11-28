@@ -40,6 +40,7 @@ class BalancedMediaCard {
   readonly #resizeObserver: ResizeObserver;
   #scheduled = false;
   #ignoreObservations = false;
+  #disconnected = false;
 
   constructor(
     container: HTMLElement,
@@ -64,12 +65,17 @@ class BalancedMediaCard {
     this.#resizeObserver.observe(this.#contentEl);
   }
 
+  disconnect(): void {
+    this.#resizeObserver.disconnect();
+    this.#disconnected = true;
+  }
+
   schedule(): void {
-    if (this.#scheduled) return;
+    if (this.#scheduled || this.#disconnected) return;
     this.#scheduled = true;
     requestAnimationFrame(() => {
       this.#scheduled = false;
-      this.#run();
+      if (!this.#disconnected) this.#run();
     });
   }
 
@@ -101,8 +107,9 @@ class BalancedMediaCard {
   }
 }
 
-function initBalancedMediaCards(): void {
-  if (typeof ResizeObserver === 'undefined') return;
+/** Set up the cards on the current page; the returned function removes them. */
+function initBalancedMediaCards(): (() => void) | undefined {
+  if (typeof ResizeObserver === 'undefined') return undefined;
 
   const cards: BalancedMediaCard[] = [];
   const containers = document.querySelectorAll<HTMLElement>(CONTAINER_SELECTOR);
@@ -118,25 +125,44 @@ function initBalancedMediaCards(): void {
     card.schedule();
   }
 
-  if (cards.length === 0) return;
+  if (cards.length === 0) return undefined;
 
-  const twoColumnQuery = window.matchMedia(TWO_COLUMN_QUERY);
-  twoColumnQuery.addEventListener('change', () => {
+  const scheduleAll = (): void => {
     for (const card of cards) card.schedule();
-  });
+  };
+  const twoColumnQuery = window.matchMedia(TWO_COLUMN_QUERY);
+  twoColumnQuery.addEventListener('change', scheduleAll);
 
   // Web fonts swapping in after first paint can shift line-wrap points,
   // changing content height without any element resizing in a way the
   // resize observers above would catch on their own initiative.
-  void document.fonts?.ready?.then(() => {
-    for (const card of cards) card.schedule();
-  });
+  void document.fonts?.ready?.then(scheduleAll);
+
+  return () => {
+    twoColumnQuery.removeEventListener('change', scheduleAll);
+    for (const card of cards) card.disconnect();
+  };
 }
 
+// The module runs once per document. Pages with Astro's client router fire
+// astro:page-load after the first load and after every swap, so the cards are
+// set up again for each swapped-in page; pages without the router use the
+// first-load path only. Each setup first removes the previous one.
+let cleanup: (() => void) | undefined;
+
+function start(): void {
+  cleanup?.();
+  cleanup = initBalancedMediaCards();
+}
+
+document.addEventListener('astro:before-swap', () => {
+  cleanup?.();
+  cleanup = undefined;
+});
+document.addEventListener('astro:page-load', start);
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initBalancedMediaCards, {
-    once: true,
-  });
+  document.addEventListener('DOMContentLoaded', start, { once: true });
 } else {
-  initBalancedMediaCards();
+  start();
 }

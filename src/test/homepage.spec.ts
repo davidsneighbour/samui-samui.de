@@ -120,3 +120,38 @@ for (const width of [390, 768, 1440]) {
     });
   }
 }
+
+test('preview media widths are balanced again after returning by a client-router swap', async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 900, width: 1280 });
+  await page.goto('/');
+  const widths = () =>
+    page
+      .locator('[data-balanced-media]')
+      .evaluateAll((cards) =>
+        cards.map((card) =>
+          (card as HTMLElement).style.getPropertyValue(
+            '--balanced-media-width',
+          ),
+        ),
+      );
+  await expect
+    .poll(async () => (await widths()).filter(Boolean).length)
+    .toBeGreaterThan(0);
+  const first = await widths();
+
+  await page.evaluate(() => {
+    (window as Window & { swapMarker?: boolean }).swapMarker = true;
+  });
+  await page.locator('[data-navigation-links] a[href="/kontakt/"]').click();
+  await page.waitForURL('/kontakt/');
+  await page.locator('.masthead__link').click();
+  await page.waitForURL('/');
+  expect(
+    await page.evaluate(
+      () => (window as Window & { swapMarker?: boolean }).swapMarker,
+    ),
+  ).toBe(true);
+  await expect.poll(widths).toEqual(first);
+});
