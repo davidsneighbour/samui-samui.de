@@ -22,6 +22,7 @@ import MorphIcon from 'morphicons/astro';
 </button>
 
 <script>
+  import { switchThemeWithSwoosh } from '@scripts/theme-swoosh';
   import { Moon, Sun } from 'lucide';
   import type { MorphIconElement } from 'morphicons/element';
 
@@ -72,8 +73,10 @@ import MorphIcon from 'morphicons/astro';
       const button = target.closest<HTMLButtonElement>('[data-theme-toggle]');
       if (!button) return;
 
-      window.SamuiTheme?.toggleTheme();
-      updateButtons();
+      switchThemeWithSwoosh(() => {
+        window.SamuiTheme?.toggleTheme();
+        updateButtons();
+      });
     });
     document.addEventListener('samui-theme-change', updateButtons);
     document.addEventListener('astro:page-load', updateButtons);
@@ -81,6 +84,28 @@ import MorphIcon from 'morphicons/astro';
 
   updateButtons();
 </script>
+
+<style is:global>
+  /*
+   * Brush-stroke theme switch (src/scripts/theme-swoosh.ts). The old theme
+   * stays as a still snapshot; the live new theme is painted over it through
+   * a clip path that the script redraws every frame.
+   */
+  html[data-theme-swoosh] * {
+    view-transition-name: none !important;
+  }
+
+  html[data-theme-swoosh]::view-transition-old(root),
+  html[data-theme-swoosh]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  html[data-theme-swoosh]::view-transition-new(root) {
+    clip-path: var(--theme-swoosh-clip, inset(50%));
+    filter: var(--theme-swoosh-filter, none);
+  }
+</style>
 
 <style>
   .theme-toggle__icon {
