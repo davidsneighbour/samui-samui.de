@@ -208,7 +208,16 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
           />
         </svg>
       </svg>
-      <span class="masthead__tagline">{setup.siteDescription}</span>
+      <!-- A second way home for pointer users. The masthead link above has
+           the same target, so this one leaves the tab order (no duplicate
+           tab stop); screen readers still list it as a link. -->
+      <a
+        href="/"
+        class="masthead__tagline"
+        tabindex="-1"
+      >
+        {setup.siteDescription}
+      </a>
       <a
         href="/iumas/"
         class="masthead__tagline-info"
@@ -651,6 +660,7 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
     font-size: clamp(0.875rem, 0.6rem + 1.4vw, 1.75rem);
     text-align: center;
     font-weight: 900;
+    text-decoration: none;
   }
 
   .masthead__tagline-info {

@@ -7,6 +7,8 @@ The home link contains real, server-rendered HTML text from `setup.title` in `sr
 
 The tagline shown under the title uses `setup.siteDescription` from the same file — `setup.json` is the source of truth for both, and `src/data/iumas.json` is a historical archive only (see [`documentation/features/iumas.md`](../features/iumas.md)). Changing the visible tagline means editing `setup.json`, not `iumas.json`; append a matching dated entry to `iumas.json` in the same change so the `/iumas/` history stays complete.
 
+The tagline is also a link to the homepage, like the title above it, so a click on the title or the tagline leads home (the small info icon beside the tagline still opens `/iumas/`). It keeps its text styles and has no underline. Because the title link already goes to the same place, the tagline link has `tabindex="-1"`: keyboard users get one tab stop for both, and screen readers still list it as a link.
+
 On the homepage only, `Header` receives `homepage` and renders the masthead wrapper as one `h1` containing the existing title text and description. Other routes retain a `div` wrapper. The existing `font-normal` utility preserves the masthead’s inherited weight against the global heading rule; artwork, tagline styling, spacing, and design tokens stay unchanged. The tagline wrapper uses a `span` so the heading contains valid phrasing content.
 
 ## Photo-cut logo and responsive title

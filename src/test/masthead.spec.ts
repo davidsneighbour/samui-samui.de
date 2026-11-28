@@ -492,6 +492,31 @@ test('a quick left-right scrub shows the whole painting until the pointer leaves
   expect(imageRequests).toHaveLength(1);
 });
 
+test('the tagline links to the homepage without a second tab stop', async ({
+  page,
+}) => {
+  await page.goto('/kontakt/');
+  const tagline = page.locator('a.masthead__tagline');
+  await expect(tagline).toHaveAttribute('href', '/');
+  await expect(tagline).toHaveAttribute('tabindex', '-1');
+  await expect(
+    page.getByRole('link', { name: /^Samui\? Samui!$/ }),
+  ).toBeVisible();
+  const decoration = await tagline.evaluate(
+    (element) => getComputedStyle(element).textDecorationLine,
+  );
+  expect(decoration).toBe('none');
+
+  await page.locator('.masthead__link').focus();
+  await page.keyboard.press('Tab');
+  await expect(tagline).not.toBeFocused();
+  await expect(page.locator('.masthead__tagline-info')).toBeFocused();
+
+  await tagline.click();
+  await page.waitForURL('/');
+  await expect(page.locator('h1.masthead')).toHaveCount(1);
+});
+
 test('only the homepage uses the unchanged masthead as its main heading', async ({
   page,
 }) => {
