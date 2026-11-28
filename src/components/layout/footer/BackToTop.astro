@@ -1,0 +1,83 @@
+---
+import { ArrowUp } from '@lucide/astro';
+
+// Floating button that scrolls back to the start of the page. Visibility
+// rules live in src/scripts/back-to-top.ts; see
+// documentation/components/back-to-top.md.
+---
+
+<button
+  type="button"
+  class="back-to-top fixed z-30 inline-flex size-11 items-center justify-center rounded-(--radius) border-2 border-background bg-foreground text-background hover:bg-primary hover:text-primary-foreground focus-visible:focus-ring active:scale-[0.96] print:hidden"
+  data-back-to-top
+  data-visible="false"
+  aria-label="Zum Seitenanfang"
+  title="Zum Seitenanfang"
+>
+  <ArrowUp
+    class="back-to-top__icon size-5"
+    aria-hidden="true"
+  />
+</button>
+
+<script>
+  import { installBackToTop } from '@scripts/back-to-top';
+
+  installBackToTop();
+</script>
+
+<style>
+  /*
+   * Hidden: transparent, 8px lower, and `visibility: hidden` (out of the tab
+   * order) once the 150ms exit has finished. Shown: rises into place over
+   * 200ms with the entrance curve. The global reduced-motion rule in
+   * theme.css shortens both to an instant change.
+   */
+  .back-to-top {
+    right: max(1rem, calc(env(safe-area-inset-right) + 1rem));
+    bottom: max(1rem, calc(env(safe-area-inset-bottom) + 1rem));
+    opacity: 0;
+    translate: 0 0.5rem;
+    visibility: hidden;
+    transition:
+      opacity 150ms ease-in,
+      translate 150ms ease-in,
+      visibility 0s linear 150ms,
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      scale 150ms ease-out;
+  }
+
+  .back-to-top[data-visible="true"] {
+    opacity: 1;
+    translate: 0 0;
+    visibility: visible;
+    transition:
+      opacity 200ms cubic-bezier(0.2, 0, 0, 1),
+      translate 200ms cubic-bezier(0.2, 0, 0, 1),
+      visibility 0s linear 0s,
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      scale 150ms ease-out;
+  }
+
+  @media (min-width: 40rem) {
+    .back-to-top {
+      right: max(2rem, calc(env(safe-area-inset-right) + 1rem));
+      bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1rem));
+    }
+  }
+
+  /* Hover cue: the arrow lifts by 2px, like the other icon cues. */
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (
+      pointer: fine
+    ) {
+    .back-to-top__icon {
+      transition: translate 150ms ease-out;
+    }
+
+    .back-to-top:hover .back-to-top__icon {
+      translate: 0 -2px;
+    }
+  }
+</style>
