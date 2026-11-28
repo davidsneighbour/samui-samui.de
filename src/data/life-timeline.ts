@@ -199,7 +199,9 @@ export function buildLifeTimelineYears(
       transition: locationsChanged ? entry.transition : undefined,
       transitionDuration:
         entry.transitionDuration ??
-        LIFE_TIMELINE_CONFIG.defaultTransitionDuration,
+        (entry.transition?.type === 'zoom-out-in'
+          ? LIFE_TIMELINE_CONFIG.defaultZoomOutInDuration
+          : LIFE_TIMELINE_CONFIG.defaultTransitionDuration),
       year,
     });
 

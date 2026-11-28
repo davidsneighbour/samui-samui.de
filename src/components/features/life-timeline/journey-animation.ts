@@ -41,6 +41,9 @@ function safely(operation: () => void): void {
   }
 }
 
+/** Share of the flight used to zoom out in follow mode. */
+const FOLLOW_ZOOM_OUT_SHARE = 0.25;
+
 export interface AnimateJourneyOptions {
   map: MapLibreGL.Map;
   points: readonly LngLat[];
@@ -185,15 +188,28 @@ export function animateJourney({
     return { cancel };
   }
 
+  // Zoom level that shows both ends of the route. In follow mode the
+  // per-frame `jumpTo` below would cancel a separate `fitBounds` animation
+  // (and so keep a close previous zoom for the whole flight), so the zoom-out
+  // is part of each frame instead.
+  const startZoom = map.getZoom();
+  let overviewZoom = startZoom;
   if (origin && destination) {
-    safely(() => {
-      map.fitBounds(computeBounds([origin, destination]), {
-        bearing: 0,
-        duration: Math.min(duration * 0.25, 900),
-        padding,
-        pitch: 0,
+    const bounds = computeBounds([origin, destination]);
+    overviewZoom = Math.min(
+      startZoom,
+      map.cameraForBounds(bounds, { padding })?.zoom ?? startZoom,
+    );
+    if (!followVehicle) {
+      safely(() => {
+        map.fitBounds(bounds, {
+          bearing: 0,
+          duration: Math.min(duration * 0.25, 900),
+          padding,
+          pitch: 0,
+        });
       });
-    });
+    }
   }
 
   ensurePlaneMarker();
@@ -213,7 +229,18 @@ export function animateJourney({
     if (element) element.style.transform = `rotate(${bearing - 90}deg)`;
 
     if (followVehicle) {
-      safely(() => map.jumpTo({ center: [position.lng, position.lat] }));
+      // Zoom out over the first quarter of the flight (ease-out), then hold.
+      const zoomProgress = Math.min(progress / FOLLOW_ZOOM_OUT_SHARE, 1);
+      const eased = 1 - (1 - zoomProgress) ** 3;
+      const zoom = startZoom + (overviewZoom - startZoom) * eased;
+      safely(() =>
+        map.jumpTo({
+          bearing: 0,
+          center: [position.lng, position.lat],
+          pitch: 0,
+          zoom,
+        }),
+      );
     }
 
     if (progress >= 1) {

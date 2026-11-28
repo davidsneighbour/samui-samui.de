@@ -36,9 +36,10 @@ interface LifeTimelineEntry {
   pauseAfterTransition?: number;
   camera?: { zoom?; pitch?; bearing?; padding?: { top?; right?; bottom?; left? } };
   transition?: {
-    type?: "jump" | "fly" | "multi-location" | "journey";
+    type?: "jump" | "fly" | "multi-location" | "journey" | "zoom-out-in";
     showPreviousLocation?: boolean;
     route?: LifeTimelineJourney; // journey transitions only
+    overviewZoom?: number; // zoom-out-in transitions only
   };
   currentLocation?: boolean; // marks the present-day finale (see below)
   allowFutureYear?: boolean; // escape hatch to author a not-yet-reached year
@@ -87,7 +88,7 @@ Multi-location entries (`locations.length > 1`) automatically compute a `fitBoun
 1. Draws a quadratic-bezier curve (`geo.ts#computeJourneyCurve`) between the resolved `from`/`to` map points, bowed by `curve` (0 = straight line).
 2. Adds a GeoJSON `LineString` source/layer, revealing it progressively as the animation advances (`line-dasharray` when `lineStyle: 'dashed'`).
 3. Moves an HTML marker (a small decorative plane glyph, `aria-hidden`) along the curve via `requestAnimationFrame`, rotating it to the current bearing.
-4. Optionally re-centers the camera on the plane each frame (`followVehicle: true`) while zoomed out to keep both endpoints in view.
+4. Optionally re-centers the camera on the plane each frame (`followVehicle: true`) while zoomed out to keep both endpoints in view. In follow mode the zoom-out is part of each frame: over the first quarter of the flight the zoom eases from the previous zoom to the level that fits both ends, then holds. (A separate `fitBounds()` animation would be cancelled by the per-frame `jumpTo()`, which kept a close previous zoom, such as street level, for the whole flight.) Without follow mode, a `fitBounds()` of at most 900ms does the zoom-out.
 5. Eases into the entry's own `camera` at the destination once the animation completes, then removes the line/marker.
 
 ## Marker styles
@@ -118,6 +119,22 @@ Rendering: `marker-appearance.ts` resolves a location's style and role into an a
 
 Effects are finite and end in the resting state within about four seconds (WCAG 2.2.2), and none dips more than three times per second (WCAG 2.3.1). The finale's endless ping predates this system and is unchanged.
 
+## Zoom-out-in transitions
+
+`transition: { type: "zoom-out-in", overviewZoom? }` shows a change of place in three visible steps, so a viewer can follow it:
+
+1. **Out:** zoom out (centre unchanged) to the overview zoom.
+2. **Move:** move to the new place at the overview zoom.
+3. **In:** zoom in to the entry's own camera (`camera.zoom`, `pitch`, `bearing`), or to the bounds of all its places when it has several.
+
+The overview zoom is `transition.overviewZoom` when set, otherwise the zoom at which the previous and the new place both fit. It is never closer than the current or the target zoom, so steps without change are skipped. From the opening world view (as in 1974), the camera is already zoomed out: the transition moves to the place and zooms straight in.
+
+The whole transition takes the entry's `transitionDuration` (default `defaultZoomOutInDuration`, 4000ms). `planZoomOutIn()` in `zoom-out-in.ts` shares that time by the amount of change: one zoom level counts 1, one viewport width of travel counts 4 (at least 1, at most 6). Each step lasts at least 300ms. The zoom-in step uses MapLibre `flyTo()`, not `easeTo()`: `easeTo()` changes centre and zoom linearly at the same time, so a centre that is still a little off swings the target across the screen and passes over areas whose tiles never loaded. At world zoom MapLibre cannot centre on high latitudes, so this happens on the very first zoom-in. With `flyTo()` the place converges smoothly and the tiles along the way load in time.
+
+### Where the zoom is stored
+
+The zoom of a year is `camera.zoom` on its entry, an absolute MapLibre zoom level (0 is the whole world, about 11 a city, 16 to 18 a single building). In the [editor](life-timeline-editor.md), zoom the editor map to the view you want and select **Use the editor map's zoom, pitch, and bearing**. The opening world view before the first entry is `LIFE_TIMELINE_CONFIG.worldZoom`.
+
 ## Reduced motion
 
 `useReducedMotion()` watches `prefers-reduced-motion: reduce`. When active:
@@ -125,6 +142,7 @@ Effects are finite and end in the resting state within about four seconds (WCAG 
 * The intro pause before auto playback is skipped (starts immediately).
 * Camera transitions use `jumpTo`/`duration: 0` instead of eased motion.
 * The journey animation skips the rAF loop entirely — it draws the complete route instantly and jumps straight to the destination camera. No plane marker is animated.
+* A `zoom-out-in` transition jumps straight to the target camera.
 * The finale marker's pulse animation is not rendered, and marker-style effects (pulse, blink, flicker, fade-in) are off: markers show their resting state.
 
 All textual information (title, description, active location names, journey status) is identical regardless of motion preference — reduced motion never removes content, only removes prolonged animation.

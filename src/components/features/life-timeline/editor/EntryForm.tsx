@@ -72,6 +72,7 @@ const TRANSITION_OPTIONS: readonly {
   { label: 'Fly', value: 'fly' },
   { label: 'Multi-location (fit all points)', value: 'multi-location' },
   { label: 'Journey (animated route)', value: 'journey' },
+  { label: 'Zoom out, move, zoom in', value: 'zoom-out-in' },
 ];
 
 const LINE_STYLE_OPTIONS = [
@@ -379,7 +380,14 @@ export function EntryForm({
 
   const setTransitionType = (type: LifeTimelineTransitionType | undefined) => {
     if (type !== 'journey') {
-      const { route: _route, ...rest } = entry.transition ?? {};
+      const { route: _route, overviewZoom, ...rest } = entry.transition ?? {};
+      if (type === 'zoom-out-in' && overviewZoom !== undefined) {
+        set(
+          'transition',
+          merge<LifeTimelineTransition>(rest, { overviewZoom, type }),
+        );
+        return;
+      }
       set('transition', merge<LifeTimelineTransition>(rest, { type }));
       return;
     }
@@ -581,6 +589,15 @@ export function EntryForm({
             setTransition({ showPreviousLocation })
           }
         />
+        {entry.transition?.type === 'zoom-out-in' && (
+          <NumberField
+            label="Overview zoom"
+            value={entry.transition.overviewZoom}
+            placeholder="fit both places"
+            hint="Zoom level while the camera moves. Empty: zoomed out just enough to show the previous and the new place. The total time is the transition time under Timing."
+            onChange={(overviewZoom) => setTransition({ overviewZoom })}
+          />
+        )}
         {entry.transition?.type === 'journey' && entry.transition.route && (
           <JourneyEditor
             route={entry.transition.route}
@@ -604,7 +621,11 @@ export function EntryForm({
             label="Transition (ms)"
             value={entry.transitionDuration}
             integer
-            placeholder={String(LIFE_TIMELINE_CONFIG.defaultTransitionDuration)}
+            placeholder={String(
+              entry.transition?.type === 'zoom-out-in'
+                ? LIFE_TIMELINE_CONFIG.defaultZoomOutInDuration
+                : LIFE_TIMELINE_CONFIG.defaultTransitionDuration,
+            )}
             onChange={(transitionDuration) =>
               set('transitionDuration', transitionDuration)
             }

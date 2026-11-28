@@ -25,8 +25,8 @@ After editing either file by hand, run `npm run test` (or just `npm run dev` and
 | `duration` | `number?` | ms this entry holds during auto playback (default `2400`). |
 | `transitionDuration` | `number?` | ms for the camera move into this entry (default `1600`). |
 | `pauseAfterTransition` | `number?` | Extra ms pause once the camera settles (default `400`). |
-| `camera` | `{ zoom?, pitch?, bearing?, padding? }` | Unset fields inherit from the previous entry. |
-| `transition` | `{ type?, showPreviousLocation?, route? }` | See the recipes below. |
+| `camera` | `{ zoom?, pitch?, bearing?, padding? }` | Unset fields inherit from the previous entry. `zoom` is where the camera ends for this entry (see [Where the zoom is stored](life-timeline.md#where-the-zoom-is-stored)). |
+| `transition` | `{ type?, showPreviousLocation?, route?, overviewZoom? }` | See the recipes below. `type: "zoom-out-in"` zooms out, moves, and zooms in; see [Recipe: zoom out, move, zoom in](#recipe-zoom-out-move-zoom-in). |
 | `currentLocation` | `boolean?` | Marks the present-day finale (see [Recipe: the finale](#recipe-the-present-day-finale)). |
 | `allowFutureYear` | `boolean?` | Escape hatch to deliberately author a not-yet-reached year. |
 
@@ -174,6 +174,25 @@ To change how one place looks in one entry, set `marker` on that location to a r
 ```
 
 The style applies only in this entry. A later entry that lists the same place without `marker` shows the default marker again. Styles are defined in code (`src/config/life-timeline-markers.ts`); data can only pick one.
+
+## Recipe: zoom out, move, zoom in
+
+To make a change of place easy to follow, use a `zoom-out-in` transition and set how close the camera ends with `camera.zoom`:
+
+```json
+{
+  "year": 1974,
+  "title": "Der Anfang",
+  "locations": [{ "point": "heinrich-braun-krankenhaus" }],
+  "camera": { "zoom": 16 },
+  "transition": { "type": "zoom-out-in" }
+}
+```
+
+On the first entry the camera starts from the world view, moves to the place, and zooms in to a single building. Between two places it zooms out until both fit, moves across, and zooms in again. Options:
+
+* `transitionDuration` — total time of all steps in ms (default `4000`). Shorter feels brisk; much shorter than about 2500 for a zoom from the world view to street level makes the zoom hard to follow.
+* `transition.overviewZoom` — a fixed zoom level for the move, for example `5` to always show the whole country while moving. Leave it out to zoom out just enough to show both places.
 
 ## Recipe: a journey (plane) sequence
 

@@ -84,6 +84,8 @@ function isTransition(value: unknown): value is LifeTimelineTransition {
       typeof candidate['type'] === 'string') &&
     (candidate['showPreviousLocation'] === undefined ||
       typeof candidate['showPreviousLocation'] === 'boolean') &&
+    (candidate['overviewZoom'] === undefined ||
+      typeof candidate['overviewZoom'] === 'number') &&
     routeIsValid
   );
 }
@@ -214,6 +216,13 @@ function validateEntryShape(
   if (entry.camera?.zoom !== undefined && !isValidZoom(entry.camera.zoom)) {
     errors.push(
       `${label}: "camera.zoom" (${entry.camera.zoom}) is out of range.`,
+    );
+  }
+
+  const overviewZoom = entry.transition?.overviewZoom;
+  if (overviewZoom !== undefined && !isValidZoom(overviewZoom)) {
+    errors.push(
+      `${label}: "transition.overviewZoom" (${overviewZoom}) is out of range.`,
     );
   }
 

@@ -40,7 +40,8 @@ export type LifeTimelineTransitionType =
   | 'jump'
   | 'fly'
   | 'multi-location'
-  | 'journey';
+  | 'journey'
+  | 'zoom-out-in';
 
 export interface LifeTimelineJourney {
   /** Map-point slug the journey departs from. */
@@ -59,6 +60,12 @@ export interface LifeTimelineTransition {
   type?: LifeTimelineTransitionType;
   showPreviousLocation?: boolean;
   route?: LifeTimelineJourney;
+  /**
+   * `zoom-out-in` only: zoom level of the "move" phase. Unset: the zoom at
+   * which the previous and the new place both fit. Never closer than the
+   * current or the target zoom.
+   */
+  overviewZoom?: number;
 }
 
 export interface LifeTimelineEntry {
@@ -117,6 +124,8 @@ export const LIFE_TIMELINE_CONFIG = {
   defaultTransitionDuration: 1600,
   /** ms per year advanced during auto playback for years with no authored entry. */
   defaultYearDuration: 900,
+  /** ms for all three phases of a `zoom-out-in` transition when unset. */
+  defaultZoomOutInDuration: 4000,
   /** ms paused on the opening 1974 view before auto playback starts. */
   introPauseDuration: 900,
   maxZoom: 18,

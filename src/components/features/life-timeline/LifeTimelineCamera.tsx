@@ -7,12 +7,14 @@ import {
 } from '@config/life-timeline';
 import type { ResolvedLifeTimelineYear } from '@data/life-timeline';
 import { getMapPointBySlug } from '@data/map-points';
+import { LngLat as MapLibreLngLat, type Map as MapLibreMap } from 'maplibre-gl';
 import { useEffect, useRef } from 'react';
 import { computeBounds, computeJourneyCurve } from './geo';
 import {
   animateJourney,
   type JourneyAnimationHandle,
 } from './journey-animation';
+import { type CameraTarget, runZoomOutIn } from './zoom-out-in';
 
 export interface LifeTimelineCameraProps {
   years: readonly ResolvedLifeTimelineYear[];
@@ -41,6 +43,44 @@ function mergePadding(
 }
 
 /**
+ * Where the camera ends for a year: centred on its one place at the year's
+ * zoom, or fitted around all of its places.
+ */
+function resolveCameraTarget(
+  map: MapLibreMap,
+  year: ResolvedLifeTimelineYear,
+  padding: Required<LifeTimelineCameraPadding>,
+): CameraTarget | undefined {
+  const base = {
+    bearing: year.camera.bearing,
+    padding,
+    pitch: year.camera.pitch,
+  };
+  if (year.locations.length > 1) {
+    const bounds = computeBounds(
+      year.locations.map((location) => ({
+        lat: location.latitude,
+        lng: location.longitude,
+      })),
+    );
+    const fitted = map.cameraForBounds(bounds, {
+      bearing: year.camera.bearing,
+      padding,
+    });
+    if (!fitted?.center || fitted.zoom === undefined) return undefined;
+    const center = MapLibreLngLat.convert(fitted.center);
+    return { ...base, center: [center.lng, center.lat], zoom: fitted.zoom };
+  }
+  const primary = year.locations[0];
+  if (!primary) return undefined;
+  return {
+    ...base,
+    center: [primary.longitude, primary.latitude],
+    zoom: year.camera.zoom,
+  };
+}
+
+/**
  * Imperative MapLibre camera driver. Renders nothing itself — it watches
  * `yearIndex` and, for every change, cancels any in-flight animation and
  * drives the map (jump/fly/multi-location fit/journey) toward the resolved
@@ -55,6 +95,7 @@ export function LifeTimelineCamera({
   onSettled,
 }: LifeTimelineCameraProps) {
   const { map, isLoaded } = useMap();
+  // The running multi-step animation (journey or zoom-out-in), if any.
   const journeyRef = useRef<JourneyAnimationHandle | null>(null);
   const tokenRef = useRef(0);
   const onSettledRef = useRef(onSettled);
@@ -138,6 +179,29 @@ export function LifeTimelineCamera({
       ? LIFE_TIMELINE_CONFIG.reducedMotionTransitionDuration
       : year.transitionDuration ||
         LIFE_TIMELINE_CONFIG.defaultTransitionDuration;
+
+    if (year.transition?.type === 'zoom-out-in') {
+      const target = resolveCameraTarget(map, year, padding);
+      if (!target) {
+        settle();
+        return;
+      }
+      if (reducedMotion) {
+        map.jumpTo({ ...target });
+        settle();
+        return;
+      }
+      journeyRef.current = runZoomOutIn({
+        duration: transitionDuration,
+        map,
+        onDone: settle,
+        overviewZoom: year.transition.overviewZoom,
+        target,
+      });
+      return () => {
+        journeyRef.current?.cancel();
+      };
+    }
 
     if (year.locations.length > 1) {
       const bounds = computeBounds(
