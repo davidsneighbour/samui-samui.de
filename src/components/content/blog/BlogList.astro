@@ -130,6 +130,7 @@ const showTopPagination = showPagination && pageNumber > 1;
 {postGroups.map(({ items, recent }) => (
   <section
     aria-labelledby={recent ? 'weitere-beitraege' : undefined}
+    data-back-to-top-start={recent ? '' : undefined}
     class:list={[recent && 'mt-10']}
   >
     {recent && (

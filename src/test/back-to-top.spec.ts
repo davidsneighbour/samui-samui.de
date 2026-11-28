@@ -54,4 +54,26 @@ test.describe('touch device', () => {
     await scrollToY(page, 1_000_000);
     await expect(button).toBeVisible();
   });
+
+  test('always shows from "Weitere aktuelle Beiträge" downwards', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const button = page.getByRole('button', { name: 'Zum Seitenanfang' });
+    const section = page.locator('[data-back-to-top-start]');
+    const sectionTop = await section.evaluate(
+      (node) => node.getBoundingClientRect().top + scrollY,
+    );
+
+    // Scrolling down would normally keep the button hidden on touch devices.
+    await scrollToY(page, sectionTop - 200);
+    await scrollToY(page, sectionTop);
+    await expect(button).toBeVisible();
+
+    await scrollToY(page, sectionTop + 400);
+    await expect(button).toBeVisible();
+
+    await scrollToY(page, 0);
+    await expect(button).toBeHidden();
+  });
 });

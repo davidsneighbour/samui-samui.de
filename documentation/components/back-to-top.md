@@ -8,6 +8,7 @@ The script in `src/scripts/back-to-top.ts` sets `data-visible` on the button. Th
 
 * **Fine hover pointer (desktop):** visible whenever the page is scrolled down more than 1.5 screens.
 * **Touch devices** (`hover: none` or `pointer: coarse`): a permanently visible button would cover text while reading. The button shows only when the visitor scrolls up by at least 24px (the moment they look for a way back) or is within half a screen of the end of the page. It hides again when they scroll down by 24px.
+* **Start marker:** a page can mark an element with `data-back-to-top-start`. Once that element's top edge reaches the upper half of the viewport, the button always shows from there downwards, on desktop and touch devices, regardless of scroll distance and direction. It hides again when the visitor scrolls back above that point (unless one of the other rules applies). The homepage marks its "Weitere aktuelle Beiträge" section (`BlogList.astro`, the `recent` group), so the button is there as soon as a visitor reaches the recent posts, for example after the `Weitere Beiträge` jump link. The script uses the first marker on the page.
 * While the button has keyboard focus, it stays visible.
 
 The script listens to `scroll` and `resize` passively and updates at most once per frame. It initialises when the module runs and again on `astro:page-load`, because pages without `<ClientRouter />` (the homepage) never fire Astro events.
@@ -29,4 +30,4 @@ Without JavaScript the button stays hidden, because it cannot work without a scr
 
 ## Tests
 
-`src/test/back-to-top.spec.ts` checks the desktop rule (hidden below 1.5 screens, visible above, click returns to the top, hides, and focuses the skip link) and the touch rule (hidden while scrolling down, visible when scrolling up, hidden again when scrolling down, visible at the end of the page).
+`src/test/back-to-top.spec.ts` checks the desktop rule (hidden below 1.5 screens, visible above, click returns to the top, hides, and focuses the skip link) the touch rule (hidden while scrolling down, visible when scrolling up, hidden again when scrolling down, visible at the end of the page), and the homepage start marker (visible from "Weitere aktuelle Beiträge" downwards even while scrolling down on a touch device, hidden again at the top).

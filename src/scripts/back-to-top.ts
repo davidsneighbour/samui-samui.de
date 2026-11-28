@@ -7,6 +7,11 @@
  * the visitor scrolls up (the moment they look for a way back) or is near
  * the end of the page, and hides again when they scroll down.
  *
+ * A page can mark a section with `data-back-to-top-start` (the homepage's
+ * "Weitere aktuelle Beiträge"). Once its top edge reaches the upper half of
+ * the viewport, the button always shows from there downwards, regardless of
+ * scroll distance and direction.
+ *
  * Visibility is the `data-visible` attribute; the show and hide animation is
  * CSS in the component. A click scrolls to the top through the root
  * `scroll-behavior` (smooth, or instant with reduced motion; see
@@ -19,6 +24,8 @@ const SHOW_AFTER_SCREENS = 1.5;
 const DIRECTION_THRESHOLD = 24;
 /** Within this many screens of the end, touch devices show the button too. */
 const NEAR_END_SCREENS = 0.5;
+/** A start marker counts as reached when its top is above this viewport share. */
+const START_MARKER_VIEWPORT = 0.5;
 
 declare global {
   interface Window {
@@ -36,6 +43,9 @@ function initialise(): void {
     document.querySelector<HTMLButtonElement>('[data-back-to-top]');
   if (!button) return;
 
+  const startMarker = document.querySelector<HTMLElement>(
+    '[data-back-to-top-start]',
+  );
   const touch = window.matchMedia('(hover: none), (pointer: coarse)');
   let goingUp = false;
   let turningPoint = window.scrollY;
@@ -65,8 +75,13 @@ function initialise(): void {
       y + screen >=
       document.documentElement.scrollHeight - screen * NEAR_END_SCREENS;
     const focused = document.activeElement === button;
+    const pastStartMarker =
+      startMarker !== null &&
+      startMarker.getBoundingClientRect().top <= screen * START_MARKER_VIEWPORT;
     const visible =
-      focused || (farEnough && (!touch.matches || goingUp || nearEnd));
+      focused ||
+      pastStartMarker ||
+      (farEnough && (!touch.matches || goingUp || nearEnd));
 
     button.dataset['visible'] = String(visible);
   };
