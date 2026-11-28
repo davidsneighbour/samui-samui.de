@@ -62,8 +62,8 @@ export type SwooshPlan = {
   lengths: number[];
 };
 
-const BAND_SAMPLES = 72;
-const STREAK_SAMPLES = 28;
+const BAND_SAMPLES = 56;
+const STREAK_SAMPLES = 20;
 const DROPLET_SAMPLES = 10;
 const WASH_SAMPLES = 64;
 const WASH_NOISE = 0.07;
@@ -159,14 +159,35 @@ const signedArea = (points: Point[]): number => {
   return area / 2;
 };
 
+/**
+ * Draw a closed, smooth outline through the points: a Catmull-Rom spline
+ * converted to cubic Bézier segments, so the edges curve instead of kinking
+ * at every sample.
+ */
 const subPath = (points: Point[]): string => {
   if (points.length < 3) return '';
   const ordered = signedArea(points) < 0 ? [...points].reverse() : points;
-  const [first, ...rest] = ordered as [Point, ...Point[]];
+  const count = ordered.length;
+  const at = (index: number) => ordered[(index + count) % count] as Point;
   const format = (value: number) => value.toFixed(1);
-  return `M${format(first.x)} ${format(first.y)}${rest
-    .map((point) => `L${format(point.x)} ${format(point.y)}`)
-    .join('')}Z`;
+  const pair = (point: Point) => `${format(point.x)} ${format(point.y)}`;
+  let path = `M${pair(at(0))}`;
+  for (let index = 0; index < count; index += 1) {
+    const previous = at(index - 1);
+    const current = at(index);
+    const next = at(index + 1);
+    const after = at(index + 2);
+    const first = {
+      x: current.x + (next.x - previous.x) / 6,
+      y: current.y + (next.y - previous.y) / 6,
+    };
+    const second = {
+      x: next.x - (after.x - current.x) / 6,
+      y: next.y - (after.y - current.y) / 6,
+    };
+    path += `C${pair(first)} ${pair(second)} ${pair(next)}`;
+  }
+  return `${path}Z`;
 };
 
 /**
@@ -182,13 +203,12 @@ export function createSwooshPlan(
   const h = Math.max(1, height);
   const diagonal = Math.hypot(w, h);
 
-  // Mostly bottom left to top right, as designed; sometimes a surprise.
-  const roll = random();
-  const flipX = (roll >= 0.7 && roll < 0.8) || roll >= 0.9;
-  const flipY = roll >= 0.8;
+  // Always bottom to top: from the bottom left to the top right, or mirrored
+  // from the bottom right to the top left, chosen at random.
+  const flipX = random() < 0.5;
   const place = (x: number, y: number): Point => ({
     x: (flipX ? 1 - x : x) * w,
-    y: (flipY ? 1 - y : y) * h,
+    y: y * h,
   });
 
   const overshoot = between(random, 0.05, 0.1);
@@ -213,7 +233,7 @@ export function createSwooshPlan(
       };
     }),
     duration: Math.round(between(random, 1450, 1900)),
-    edgeWaves: [waves(random, 3, 0.09, 6, 28), waves(random, 3, 0.09, 6, 28)],
+    edgeWaves: [waves(random, 3, 0.07, 3, 14), waves(random, 3, 0.07, 3, 14)],
     end,
     halfWidth: diagonal * between(random, 0.075, 0.11),
     height: h,

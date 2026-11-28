@@ -37,9 +37,9 @@ describe('theme swoosh geometry', () => {
     expect(swooshClipPath(plan, 1)).toBe('M0 0H1440V900H0Z');
   });
 
-  it('starts at the bottom-left corner in the default orientation', () => {
-    // A first random value below 0.7 keeps the designed orientation.
-    const values = [0.1];
+  it('runs from the bottom left to the top right when not mirrored', () => {
+    // A first random value of 0.5 or more keeps the stroke unmirrored.
+    const values = [0.8];
     const fallback = seeded(3);
     const plan = createSwooshPlan(
       1440,
@@ -50,6 +50,28 @@ describe('theme swoosh geometry', () => {
     expect(plan.start.y).toBeGreaterThan(900);
     expect(plan.end.x).toBeGreaterThan(1440);
     expect(plan.end.y).toBeLessThan(0);
+  });
+
+  it('runs from the bottom right to the top left when mirrored', () => {
+    const values = [0.2];
+    const fallback = seeded(3);
+    const plan = createSwooshPlan(
+      1440,
+      900,
+      () => values.shift() ?? fallback(),
+    );
+    expect(plan.start.x).toBeGreaterThan(1440);
+    expect(plan.start.y).toBeGreaterThan(900);
+    expect(plan.end.x).toBeLessThan(0);
+    expect(plan.end.y).toBeLessThan(0);
+  });
+
+  it('always starts at the bottom and ends at the top', () => {
+    for (let seed = 1; seed <= 50; seed += 1) {
+      const plan = createSwooshPlan(1440, 900, seeded(seed));
+      expect(plan.start.y).toBeGreaterThan(900);
+      expect(plan.end.y).toBeLessThan(0);
+    }
   });
 
   it.each(viewports)(

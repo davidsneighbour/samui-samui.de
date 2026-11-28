@@ -19,7 +19,7 @@ A click on the toggle does not switch the colours at once. `src/scripts/theme-sw
 
 The parts:
 
-* `src/utils/theme-swoosh.ts` holds the pure geometry. `createSwooshPlan(width, height, random)` decides everything random once per switch (corner, curve bend, stroke width, edge wobble, bristle streaks, droplets, wash origin, duration, and tint). `swooshClipPath(plan, progress)` returns the path data for one moment, and `swooshFilter(plan, progress)` returns the "wet paint" colour filter. All sub-paths share one orientation, so the default `nonzero` fill rule draws their union.
+* `src/utils/theme-swoosh.ts` holds the pure geometry. `createSwooshPlan(width, height, random)` decides everything random once per switch (start side: bottom left or bottom right, 50/50; curve bend, stroke width, edge wobble, bristle streaks, droplets, wash origin, duration, and tint). `swooshClipPath(plan, progress)` returns the path data for one moment, and `swooshFilter(plan, progress)` returns the "wet paint" colour filter. Each outline is drawn as a closed Catmull-Rom spline converted to cubic Bézier segments, so the edges curve smoothly instead of kinking at every sample point. All sub-paths share one orientation, so the default `nonzero` fill rule draws their union. Where two shapes overlap (for example the wash and the stroke edge), the join can still show a sharp corner; a clip path cannot soften that.
 * `src/scripts/theme-swoosh.ts` runs the transition. It sets `data-theme-swoosh` on `<html>` before the old snapshot is taken and writes the per-frame values to the `--theme-swoosh-clip` and `--theme-swoosh-filter` custom properties. A WAAPI animation on `::view-transition-group(root)` keeps the transition alive for the full duration.
 * The global style block in `ThemeToggle.astro` turns off the default cross-fade, applies the two custom properties to `::view-transition-new(root)`, and sets `view-transition-name: none` on every element during the switch. Without that, named elements such as the pagination indicator would cross-fade on their own instead of being painted by the brush.
 
@@ -27,4 +27,4 @@ The theme itself (class, `data-theme`, `color-scheme`, `theme-color` meta, `loca
 
 A second click during a running stroke starts a new transition; the browser skips the old one, and the run counter in the script stops its frame loop.
 
-`src/test/theme-swoosh.test.ts` checks the geometry with a seeded random source: reproducible plans, nothing painted at the start, full coverage at the end, the default bottom-left start, a wash that reaches every corner, finite path data, and a filter that ends at `none`.
+`src/test/theme-swoosh.test.ts` checks the geometry with a seeded random source: reproducible plans, nothing painted at the start, full coverage at the end, both start sides, a stroke that always runs from bottom to top, a wash that reaches every corner, finite path data, and a filter that ends at `none`.
