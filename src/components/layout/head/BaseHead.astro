@@ -55,6 +55,18 @@ const {
   crossorigin
 >
 
+<!-- Jump to a URL fragment instantly on the first load; in-page-scrolling.ts
+     removes the flag after arrival, so later same-page jumps glide. -->
+<script is:inline>
+  document.documentElement.setAttribute('data-instant-scroll', '');
+</script>
+
+<script>
+  import { installInPageScrolling } from '@scripts/in-page-scrolling';
+
+  installInPageScrolling();
+</script>
+
 <script is:inline>
   (() => {
     const storageKey = 'samui-theme';

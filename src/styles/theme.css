@@ -318,6 +318,19 @@ html {
 }
 
 /*
+ * In-page jumps (homepage jump links, footnotes, skip link) glide instead of
+ * jumping, so visitors see that they stay on the same page. Arrivals on a
+ * page stay instant: `data-instant-scroll` is set while a page loads or is
+ * swapped in (see src/scripts/in-page-scrolling.ts). Reduced motion keeps
+ * every jump instant through the rule at the top of this file.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-instant-scroll]) {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
  * Pagefind resets its custom elements with `all: initial` and then sets
  * `color: CanvasText`. `all: initial` also resets `color-scheme` to `normal`,
  * so CanvasText follows the operating system: with a dark OS, result titles
