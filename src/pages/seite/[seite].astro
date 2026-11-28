@@ -5,25 +5,31 @@ import Footer from '@components/layout/footer/Footer.astro';
 import BaseHead from '@components/layout/head/BaseHead.astro';
 import Header from '@components/layout/header/Header.astro';
 import setup from '@data/setup.json';
-import { orderPostsForHomepage } from '@utils/homepage-posts';
+import {
+  orderPostsForHomepage,
+  paginateHomepagePosts,
+} from '@utils/homepage-posts';
 
 export async function getStaticPaths() {
   const chronologicalPosts = (await getCollection('posts')).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
   const posts = orderPostsForHomepage(chronologicalPosts);
-  const totalPages = Math.max(1, Math.ceil(posts.length / setup.postsPerPage));
+  const pages = paginateHomepagePosts(
+    posts,
+    setup.homepagePreviewCount,
+    setup.postsPerPage,
+  );
+  const totalPages = pages.length;
 
-  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => {
+  return pages.slice(1).map((pagePosts, index) => {
     const pageNumber = index + 2;
-    const start = (pageNumber - 1) * setup.postsPerPage;
-    const end = start + setup.postsPerPage;
 
     return {
       params: { seite: String(pageNumber) },
       props: {
         pageNumber,
-        posts: posts.slice(start, end),
+        posts: pagePosts,
         totalPages,
       },
     };

@@ -57,6 +57,7 @@
 
 ## Features
 
+* [Homepage](features/homepage.md) documents the full lead article, ten recent previews, continuous pagination, and mixed editorial discovery.
 * [Static article maps](features/static-maps.md) documents frontmatter, offline OSM data, generation, automatic attribution, verification, and the legacy migration inventory.
 
 * [Ahrefs audit sample](features/ahrefs-audit-sample.md) documents the generated custom URL-list sample used for Ahrefs Site Audit crawls.

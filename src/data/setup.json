@@ -1,4 +1,5 @@
 {
+  "homepagePreviewCount": 10,
   "matomo": {
     "host": "https://analytics.dnbhub.xyz/",
     "siteId": "2"
