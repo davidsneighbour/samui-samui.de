@@ -10,8 +10,8 @@ Every single post page ends with a short "about the author" block, rendered by `
 
 On single post pages the bar also shows when the post was written:
 
-* a marker on the bar at the post's date;
-* a sentence below the labels, for example "Dieser Beitrag entstand an Tag 7.612 auf Samui."
+* a viewfinder icon (Lucide `scan-square`) on the bar at the post's date;
+* a caption below the labels, styled like the other captions of the bar and led by the same icon, for example "Dieser Beitrag entstand an Tag 7.612 auf Samui."
 
 `getSamuiDayNumber(date)` counts Thailand calendar days (`Asia/Bangkok`, through `getPostDateParts()`), like every post date on the site. The arrival day, 8 January 2005, is Tag 1. Posts before it get 0 or less, and `formatSamuiDaySentence()` words them as "einen Tag vor der Ankunft auf Samui" or "7 Tage vor der Ankunft auf Samui". Only one post (7 January 2005) is in that range.
 

@@ -317,7 +317,7 @@ The live site uses Tailwind's default size steps plus one arbitrary step for pos
 | `heading-2xl` | 36px | `text-4xl` | Page titles and default post title from `md`. |
 | `brand-masthead` | 40px | — | Masthead reference size (the live masthead is outlined SVG). |
 
-12px is acceptable for short labels but not for running text; do not use it for sentences. Badges are 14px with a 24px minimum height (`min-h-6`) so their uppercase labels stay legible and each badge link meets the 24px target size (WCAG 2.5.8) without relying on the spacing exception.
+12px is acceptable for short labels but not for running text; do not use it for sentences. The one documented exception is the captions of the author-block life bar (see [Author block life bar](#author-block-life-bar)). Badges are 14px with a 24px minimum height (`min-h-6`) so their uppercase labels stay legible and each badge link meets the 24px target size (WCAG 2.5.8) without relying on the spacing exception.
 
 Font family is **Panton** everywhere (`--font-sans`), self-hosted as
 woff2/woff under `public/assets/webfonts/`, loaded via `@font-face` in
@@ -590,7 +590,7 @@ Without a style, a marker keeps its earlier look: a 16px `primary` dot with a 6p
 
 The article author block ends with a proportional life bar (`src/components/content/SamuiLifeBar.astro`): a 10px fully rounded track in `muted`, with segments for the days before Samui (`muted-foreground` at 40%), the days still needed for a Samui majority (`primary` at 40%), and the days on Samui (`primary`). A 1px `card-foreground` line at 50% opacity marks the halfway point. The labels below use the 12px `label-xs` size in `muted-foreground`, with the Samui values in `card-foreground`.
 
-On single post pages, a 2px `card-foreground` marker at full opacity shows the post's date on the bar. It is fully rounded and reaches 4px above and below the track, so it reads as different from the thinner, fainter halfway line. A sentence below the labels names the day ("Dieser Beitrag entstand an Tag 7.612 auf Samui."), in the 14px `body-sm` size at medium weight in `card-foreground`, led by an inline 2px by 16px copy of the marker that ties the sentence to the bar. The bar is decorative (`aria-hidden`); the sentence carries the information. No new colour, size, or radius token is involved.
+On single post pages, a Lucide `scan-square` icon marks the post's date on the bar: 20px, stroke width 2.5, in `card-foreground`, centred on the date. Its corner brackets frame the track like a viewfinder, and the inner square sits on it; for the newest posts it reaches a little past the end of the track. A caption below the labels names the day ("Dieser Beitrag entstand an Tag 7.612 auf Samui."), in the same 12px `label-xs` size and `muted-foreground` colour as the other captions of the bar, led by a 14px copy of the icon in `card-foreground` as its legend key. This is a documented exception to the rule against 12px sentences: the owner chose visual consistency with the other life-bar captions, which are short, single-line, data-like sentences. The bar is decorative (`aria-hidden`); the caption carries the information. No new colour, size, or radius token is involved.
 
 ## Do's and don'ts
 
