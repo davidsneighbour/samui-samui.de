@@ -2,11 +2,85 @@
 import { Construction, X } from '@lucide/astro';
 
 // Old-school "under construction" banner. Dismissal is stored in
-// localStorage only (no cookies) and re-shown on every visit until the
-// user explicitly closes it.
+// localStorage only (no cookies). Until the visitor closes it, the bar
+// slides in on each full page load; see documentation/components/construction-banner.md.
 const message =
   'Diese Website befindet sich erneut im Umbau. Fehler sind eingeplant oder gesponsort.';
 ---
+
+<!-- Decide before the banner is parsed, so it never shows and then hides.
+     This inline script runs before the banner markup below, so the state on
+     <html> already applies when the banner is first rendered:
+     * no attribute (no JavaScript): the banner shows, without animation;
+     * "dismissed": the banner is not rendered at all;
+     * "pending": the banner keeps its space, and its bar sits above it;
+     * "shown": the bar slides into that space (no layout shift);
+     * "closed": the close button collapses the banner.
+     A client-router swap replaces the <html> attributes, so astro:before-swap
+     copies the state to the incoming page, and the banner does not animate
+     again after a client-side navigation. data-astro-rerun keeps the script
+     running after each swap; it is idempotent. -->
+<script
+  is:inline
+  data-astro-rerun
+>
+  (() => {
+    const STORAGE_KEY = 'construction-banner-dismissed';
+    const root = document.documentElement;
+
+    const isDismissed = () => {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === '1';
+      } catch {
+        return false;
+      }
+    };
+
+    if (!window.samuiConstructionBanner) {
+      window.samuiConstructionBanner = true;
+      document.addEventListener('click', (event) => {
+        if (
+          !(event.target instanceof Element) ||
+          !event.target.closest('#construction-banner-close')
+        )
+          return;
+        root.dataset.constructionBanner = 'closed';
+        try {
+          localStorage.setItem(STORAGE_KEY, '1');
+        } catch {
+          // localStorage unavailable (private mode, quota, etc.): the banner
+          // stays closed for this visit only.
+        }
+      });
+      document.addEventListener('astro:before-swap', (event) => {
+        const state = root.dataset.constructionBanner;
+        if (!state) return;
+        event.newDocument.documentElement.dataset.constructionBanner =
+          state === 'closed'
+            ? 'dismissed'
+            : state === 'pending'
+              ? 'shown'
+              : state;
+      });
+    }
+
+    const state = root.dataset.constructionBanner;
+    if (isDismissed() || state === 'closed') {
+      root.dataset.constructionBanner = 'dismissed';
+      return;
+    }
+    if (state === 'shown' || state === 'dismissed') return;
+    root.dataset.constructionBanner = 'pending';
+    // Two frames: the first renders the pending state, so the change to
+    // "shown" starts the slide-in transition.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (root.dataset.constructionBanner === 'pending')
+          root.dataset.constructionBanner = 'shown';
+      }),
+    );
+  })();
+</script>
 
 <div
   id="construction-banner"
@@ -48,46 +122,24 @@ const message =
   </div>
 </div>
 
-<!-- data-astro-rerun: without it, Astro only runs this once per session, so the
-     dismissed state and the close-button listener never reattach after a
-     client-side (view-transition) navigation. -->
-<script
-  is:inline
-  data-astro-rerun
->
-  (() => {
-    const STORAGE_KEY = 'construction-banner-dismissed';
-    const banner = document.getElementById('construction-banner');
-    const closeButton = document.getElementById('construction-banner-close');
-    if (!banner || !closeButton) return;
-
-    if (localStorage.getItem(STORAGE_KEY) === '1') {
-      banner.classList.add('construction-banner--closed');
-    }
-
-    closeButton.addEventListener('click', () => {
-      banner.classList.add('construction-banner--closed');
-      try {
-        localStorage.setItem(STORAGE_KEY, '1');
-      } catch {
-        // localStorage unavailable (private mode, quota, etc.) – banner
-        // still closes for this page view, just won't persist.
-      }
-    });
-  })();
-</script>
-
 <style>
   .construction-banner {
     display: grid;
     grid-template-rows: 1fr;
-    background: #ffd400;
-    color: #000;
-    transition: grid-template-rows 300ms ease;
+    transition:
+      grid-template-rows 300ms ease,
+      visibility 0s linear 300ms;
   }
 
-  .construction-banner--closed {
+  :global(html[data-construction-banner="dismissed"]) .construction-banner {
+    display: none;
+  }
+
+  /* Collapse after the close button, then leave the accessibility tree and
+     the focus order once the row is closed. */
+  :global(html[data-construction-banner="closed"]) .construction-banner {
     grid-template-rows: 0fr;
+    visibility: hidden;
   }
 
   .construction-banner__track {
@@ -95,10 +147,22 @@ const message =
     min-height: 0;
   }
 
+  /* The yellow bar is the inner element, so it can slide into the space
+     that the outer element already holds. A transform does not move other
+     content, so the slide-in causes no layout shift. */
   .construction-banner__inner {
     display: flex;
     align-items: stretch;
     min-height: 2.25rem;
+    background: #ffd400;
+    color: #000;
+    transition: transform 300ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  :global(html[data-construction-banner="pending"])
+    .construction-banner__inner {
+    transform: translateY(-100%);
+    transition: none;
   }
 
   @media (min-width: 640px) {
@@ -202,7 +266,8 @@ const message =
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .construction-banner {
+    .construction-banner,
+    .construction-banner__inner {
       transition: none;
     }
   }

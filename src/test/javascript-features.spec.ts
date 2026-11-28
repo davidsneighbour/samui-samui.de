@@ -55,9 +55,11 @@ test('dismissible banner and sound toggle still bind after navigation', async ({
   await expect(page).toHaveURL(/\/kontakt\/$/);
 
   await page.getByRole('button', { name: 'Hinweis schließen' }).click();
-  await expect(page.locator('#construction-banner')).toHaveClass(
-    /construction-banner--closed/,
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-construction-banner',
+    'closed',
   );
+  await expect(page.locator('#construction-banner')).toBeHidden();
   await expect(
     page.evaluate(() => localStorage.getItem('construction-banner-dismissed')),
   ).resolves.toBe('1');

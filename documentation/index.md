@@ -7,6 +7,7 @@
 * [Author block](components/author-block.md) documents the article author block, its life bar, and the "Tag X auf Samui" marker for the post's date.
 * [Back-to-top button](components/back-to-top.md) documents the floating `Zum Seitenanfang` button, its desktop and touch visibility rules, focus handling, and show/hide animation.
 * [Blog list previews](components/blog-list-previews.md) documents rendered HTML excerpts and featured-card behavior in `BlogList.astro`.
+* [Construction banner](components/construction-banner.md) documents how the under-construction bar decides its state before rendering, slides in without layout shift, and stays stable across client-router swaps.
 * [Component structure](components/structure.md) defines the topic-based `src/components/` folder layout.
 * [Currency amounts](components/currency.md) documents explicit THB/EUR authoring, shared reference-rate caching, privacy, and legacy migration.
 * [Icons](components/icons.md) lists the icon packages (Lucide, simple-icons), where each is used, and why they are not merged.
