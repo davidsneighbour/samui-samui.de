@@ -688,3 +688,9 @@ All Kleingedrucktes pages place a shared, initially visible editorial note after
 ## Digital relic notice
 
 The digital relic notice uses the existing muted surface, card foreground, and radius, with a 1px `primary` border at 60% opacity (`border border-primary/60`). The subdued coral border separates the editorial note from the article without introducing a warning colour or a new token. The notice follows the post content and surviving media.
+
+### Living footer horizon
+
+The original Garuda and divider remain the full-width footer image. Decorative, hand-drawn SVG silhouettes sit on its line (53.4% of the image height): a palm cluster on the left, and a long-tail boat with waves on the right. A plumeria and a small bird add detail from 640px upwards; the centre stays clear for Garuda. Artwork uses `foreground` at 45% opacity in both themes. Its height scales from 48px to 96px with the viewport; flowers use 32px and the bird 24px, lifted by 32px. Side groups sit 6% from each edge, and small details sit 30% from each edge. These percentages align illustration geometry rather than UI spacing.
+
+On the first viewport entry per page, the motifs fade and rise 8px over 700ms with the existing entrance curve, followed by one 3s palm sway and boat rock (2° then -1°). All motion ends within 3.7s. Reduced motion shows the resting composition. Without JavaScript or IntersectionObserver, the static artwork stays visible. The decoration adds no focus targets, copy, external requests, or dependencies.

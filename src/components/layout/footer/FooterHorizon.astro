@@ -1,0 +1,223 @@
+<samui-footer-horizon
+  class="footer-horizon"
+  aria-hidden="true"
+>
+  <slot />
+  <div class="horizon-art">
+    <svg
+      class="horizon-palm"
+      viewBox="0 0 160 100"
+      focusable="false"
+    >
+      <g class="horizon-enter">
+        <path
+          fill="currentColor"
+          d="M69 100C77 76 82 54 81 30L86 29C90 55 86 81 80 100ZM111 100C109 82 105 65 98 52L102 50C113 64 119 84 120 100Z"
+        />
+        <g
+          class="horizon-fronds"
+          fill="currentColor"
+        >
+          <path
+            d="M84 31C60 7 38 17 23 36C45 26 61 28 84 31ZM84 31C62 25 39 39 38 62C51 46 65 37 84 31ZM84 31C68 8 76 1 91 2C84 11 83 21 84 31ZM84 31C100 7 124 13 137 27C116 22 102 25 84 31ZM84 31C111 22 128 39 129 57C115 40 103 35 84 31ZM84 31C103 37 106 55 101 68C98 49 92 40 84 31Z"
+          />
+          <path
+            d="M100 52C85 35 72 40 65 52C78 47 88 49 100 52ZM100 52C90 53 80 63 82 77C87 65 93 58 100 52ZM100 52C103 32 118 30 128 36C114 39 107 44 100 52ZM100 52C118 42 132 53 136 66C122 58 112 54 100 52Z"
+          />
+        </g>
+        <path
+          d="M43 99Q78 91 136 99Z"
+          fill="currentColor"
+        />
+      </g>
+    </svg>
+    <svg
+      class="horizon-flower"
+      viewBox="0 0 60 60"
+      focusable="false"
+    >
+      <g
+        class="horizon-enter"
+        fill="currentColor"
+      >
+        <path
+          d="M30 30C10 18 19 1 29 7C36 11 35 22 30 30ZM30 30C35 8 54 11 51 22C49 30 39 32 30 30ZM30 30C53 28 56 47 44 48C36 48 31 40 30 30ZM30 30C40 50 23 59 18 48C15 40 21 33 30 30ZM30 30C13 46 0 31 9 24C15 19 25 23 30 30Z"
+        />
+        <circle
+          cx="30"
+          cy="30"
+          r="3"
+          fill="var(--background)"
+        />
+      </g>
+    </svg>
+    <svg
+      class="horizon-bird"
+      viewBox="0 0 70 40"
+      focusable="false"
+    >
+      <path
+        class="horizon-enter"
+        d="M5 26Q19 6 35 25Q48 10 65 18Q47 16 35 31Q19 18 5 26Z"
+        fill="currentColor"
+      />
+    </svg>
+    <svg
+      class="horizon-boat"
+      viewBox="0 0 160 100"
+      focusable="false"
+    >
+      <g class="horizon-enter">
+        <g
+          class="horizon-rock"
+          fill="currentColor"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M28 77Q67 85 119 74L140 57L136 77Q127 91 45 89Z"
+            stroke="none"
+          />
+          <path
+            d="M59 76V57H105V76M54 57Q83 42 111 57Z"
+            fill="none"
+            stroke-width="3"
+          />
+          <path
+            d="M34 80L18 56M22 62L5 58M17 55L10 72M136 61L142 48"
+            fill="none"
+            stroke-width="3"
+          />
+          <path
+            d="M140 50L151 54L141 57Z"
+            stroke="none"
+          />
+        </g>
+        <path
+          d="M14 97Q24 93 34 97T54 97M72 97Q82 93 92 97T112 97M127 97Q137 93 147 97"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </g>
+    </svg>
+  </div>
+</samui-footer-horizon>
+
+<style>
+  .footer-horizon {
+    display: block;
+    position: relative;
+    isolation: isolate;
+  }
+  .horizon-art {
+    position: absolute;
+    inset-inline: 0;
+    top: 53.4%;
+    height: clamp(3rem, 8vw, 6rem);
+    transform: translateY(-100%);
+    color: var(--foreground);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  svg {
+    position: absolute;
+    bottom: 0;
+    display: block;
+    height: 100%;
+    overflow: visible;
+  }
+  .horizon-palm {
+    left: 6%;
+  }
+  .horizon-boat {
+    right: 6%;
+  }
+  .horizon-flower {
+    left: 30%;
+    height: 2rem;
+  }
+  .horizon-bird {
+    right: 30%;
+    bottom: 2rem;
+    height: 1.5rem;
+  }
+  @media (width < 640px) {
+    .horizon-flower,
+    .horizon-bird {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-entered] .horizon-enter {
+      animation: horizon-enter 700ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    [data-entered] .horizon-fronds {
+      transform-box: fill-box;
+      transform-origin: 50% 60%;
+      animation: horizon-sway 3s ease-in-out 700ms both;
+    }
+    [data-entered] .horizon-rock {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: horizon-sway 3s ease-in-out 700ms both;
+    }
+    @keyframes horizon-enter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes horizon-sway {
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+      35% {
+        transform: rotate(2deg);
+      }
+      70% {
+        transform: rotate(-1deg);
+      }
+    }
+  }
+</style>
+
+<script>
+  class FooterHorizon extends HTMLElement {
+    #observer: IntersectionObserver | undefined;
+    #motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    connectedCallback() {
+      if (
+        this.hasAttribute('data-entered') ||
+        this.#motion.matches ||
+        !('IntersectionObserver' in window)
+      )
+        return;
+      this.#observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          this.dataset['entered'] = '';
+          this.#observer?.disconnect();
+        },
+        { threshold: 0.15 },
+      );
+      this.#observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.#observer?.disconnect();
+    }
+  }
+
+  if (!customElements.get('samui-footer-horizon')) {
+    customElements.define('samui-footer-horizon', FooterHorizon);
+  }
+</script>
