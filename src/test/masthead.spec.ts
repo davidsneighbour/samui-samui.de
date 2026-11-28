@@ -16,9 +16,9 @@ for (const width of widths) {
     expect(await homeLink.getAttribute('aria-label')).toBeNull();
     const artwork = page.locator('.masthead__artwork');
     await expect(artwork).toHaveAttribute('aria-hidden', 'true');
-    await expect(artwork.locator('image')).toHaveCount(1);
+    await expect(artwork.locator('image.masthead__photo')).toHaveCount(1);
     await expect(artwork.locator('mask > .masthead__word')).toHaveCount(2);
-    await expect(artwork.locator('image')).toHaveAttribute(
+    await expect(artwork.locator('image.masthead__photo')).toHaveAttribute(
       'href',
       '/assets/header/header-201906.jpg',
     );
@@ -433,6 +433,63 @@ test('a page load under a still cursor plays the masthead hover response', async
   await page.waitForTimeout(300);
   await expect(link).not.toHaveAttribute('data-pointer-over');
   expect(await scale()).toBeCloseTo(1.92645, 3);
+});
+
+test('a quick left-right scrub shows the whole painting until the pointer leaves', async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 900, width: 1280 });
+  const imageRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/assets/header/header-201906.jpg'))
+      imageRequests.push(request.url());
+  });
+  await page.goto('/kontakt/');
+  const link = page.locator('.masthead__link');
+  const opacity = (selector: string) =>
+    page
+      .locator(selector)
+      .evaluate((element) => Number(getComputedStyle(element).opacity));
+  const box = await link.boundingBox();
+  if (!box) throw new Error('Expected a visible masthead link.');
+  const y = box.y + box.height / 2;
+  const left = box.x + box.width * 0.4;
+  const right = box.x + box.width * 0.6;
+  await page.mouse.move(left, y);
+
+  // Slow back-and-forth: the direction changes are too far apart.
+  for (const x of [right, left, right]) {
+    await page.mouse.move(x, y, { steps: 5 });
+    await page.waitForTimeout(450);
+  }
+  await expect(link).not.toHaveAttribute('data-painting');
+
+  for (const x of [left, right, left, right, left]) {
+    await page.mouse.move(x, y, { steps: 4 });
+  }
+  await expect(link).toHaveAttribute('data-painting', '');
+  await expect.poll(() => opacity('.masthead__painting')).toBe(1);
+  await expect.poll(() => opacity('.masthead__cutout')).toBe(0);
+  await expect.poll(() => opacity('.masthead__question-veil')).toBe(0);
+  const painting = await page
+    .locator('.masthead__painting')
+    .evaluate((element) => {
+      const image = element as SVGImageElement;
+      return {
+        height: image.height.baseVal.value,
+        width: image.width.baseVal.value,
+        x: image.x.baseVal.value,
+      };
+    });
+  expect(painting.height).toBe(300);
+  expect(painting.width).toBe(750);
+  expect(painting.x).toBeCloseTo(31.76094, 4);
+
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height + 200);
+  await expect(link).not.toHaveAttribute('data-painting');
+  await expect.poll(() => opacity('.masthead__painting')).toBe(0);
+  await expect.poll(() => opacity('.masthead__cutout')).toBe(1);
+  expect(imageRequests).toHaveLength(1);
 });
 
 test('only the homepage uses the unchanged masthead as its main heading', async ({

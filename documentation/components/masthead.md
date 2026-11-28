@@ -43,6 +43,12 @@ Browsers recompute `:hover` only on the next pointer event. Without help, a mast
 
 The privacy policy lists this `sessionStorage` entry in its browser-storage list. A change to the entry's contents or lifetime MUST update that text in the same change.
 
+### Easter egg: the whole painting
+
+A quick left-right scrub with the mouse over the masthead shows the whole header painting in place of the cut-outs. `src/scripts/masthead-painting.ts` (installed from `Header.astro`) counts horizontal direction changes of a mouse pointer on the masthead link. A change counts only after at least 30 CSS pixels of travel in one direction, and 4 changes within 1 second set `data-painting` on the link. A slow back-and-forth or ordinary hovering does not trigger it. Touch and pen input never do. The listeners are delegated to the document, so they also work after client-router swaps.
+
+The painting is a second `<image>` of the same `header-201906.jpg` file, so the browser makes no extra request. It shows the complete 1000 × 400 image, scaled to the canvas height (750 × 300 units) and centred on the visible canvas at x = 31.76094. A `clipPath` hides the file's last two pixel columns, which are a light scan edge that the normal header crop never shows. While `data-painting` is set, the masked group (`.masthead__cutout`) and the `Samui?` veil fade to opacity 0 and the painting fades to 1, over 700ms with the entrance curve. The painting stays while the pointer is on the link and fades back out when the pointer leaves. The global reduced-motion rule makes the swap instant. There is no keyboard equivalent; the effect is a hidden extra, not content.
+
 ## Development preview
 
 The dev server exposes `/tests/masthead` for visual checks. It shows boxed iframe previews at common viewport widths, so each preview has its own media query environment. The frame URL is `/tests/masthead-frame`.

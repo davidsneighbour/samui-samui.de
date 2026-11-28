@@ -109,8 +109,21 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
               d={answerExclamation}
             />
           </mask>
+          <!-- The source file's last two pixel columns are a light scan edge;
+               2 px at the painting's 0.75 scale are 1.5 units. -->
+          <clipPath id="masthead-painting-clip">
+            <rect
+              x="31.76094"
+              y="0"
+              width="748.5"
+              height="300"
+            />
+          </clipPath>
         </defs>
-        <g mask="url(#masthead-photo-cutout)">
+        <g
+          class="masthead__cutout"
+          mask="url(#masthead-photo-cutout)"
+        >
           <image
             class="masthead__photo"
             href="/assets/header/header-201906.jpg"
@@ -127,6 +140,20 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
         <use
           class="masthead__question-veil"
           href="#masthead-word-question"
+        />
+        <!-- Easter egg: a quick left-right scrub over the masthead shows the
+             whole painting, scaled to the canvas height and centred on the
+             visible canvas (x = -43.23906 + (900 - 750) / 2). Same file as
+             the photo above, so no extra request. -->
+        <image
+          class="masthead__painting"
+          href="/assets/header/header-201906.jpg"
+          x="31.76094"
+          y="0"
+          width="750"
+          height="300"
+          preserveAspectRatio="xMidYMid meet"
+          clip-path="url(#masthead-painting-clip)"
         />
       </svg>
     </a>
@@ -327,10 +354,12 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
   import { getInstanceManager } from '@pagefind/component-ui';
   import { trackPagefindSearch } from '@scripts/analytics/track-pagefind-search';
   import { installStickyNavigation } from '@scripts/header-navigation';
+  import { installMastheadPainting } from '@scripts/masthead-painting';
   import { installMastheadPointerMemory } from '@scripts/masthead-pointer';
 
   installStickyNavigation();
   installMastheadPointerMemory();
+  installMastheadPainting();
 
   trackPagefindSearch(getInstanceManager().getInstance('default'));
 </script>
@@ -454,6 +483,29 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
   .masthead__link:focus-visible .masthead__question-veil {
     transform: translate(294.24px, 45.46975px) scale(1.03818)
       translate(-294.30657px, -45.46975px);
+  }
+
+  /* Easter egg (see src/scripts/masthead-painting.ts): the cut-outs and the
+     veil fade out while the whole painting fades in, and back when the
+     pointer leaves. Reduced motion makes the swap instant. */
+  .masthead__cutout,
+  .masthead__painting {
+    transition: opacity 700ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .masthead__painting {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .masthead__link[data-painting] .masthead__painting {
+    opacity: 1;
+  }
+
+  /* One extra class beats the later hover and focus rules for the veil. */
+  .masthead__link[data-painting] .masthead__artwork .masthead__cutout,
+  .masthead__link[data-painting] .masthead__artwork .masthead__question-veil {
+    opacity: 0;
   }
 
   .masthead__photo {
