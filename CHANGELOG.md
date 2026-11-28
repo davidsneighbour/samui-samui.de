@@ -1,5 +1,26 @@
 # Changelog
 
+## [3.6.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.5.0...v3.6.0) (2026-11-28)
+
+### Content
+
+* **timeline:** set the birthplace and the start of the 2005 flight ([03c8ac6](https://github.com/davidsneighbour/samui-samui.de/commit/03c8ac61ee0529385787b9fda3fec3e19d6237e2)), references [#1897](https://github.com/davidsneighbour/samui-samui.de/issues/1897)
+
+### Feat
+
+* **timeline:** add a dev-only editor for the timeline data ([a743201](https://github.com/davidsneighbour/samui-samui.de/commit/a743201dc613af0ff07860d42c43126278d52672)), closes [#1892](https://github.com/davidsneighbour/samui-samui.de/issues/1892)
+* **timeline:** add a zoom-out-in camera transition ([3c73512](https://github.com/davidsneighbour/samui-samui.de/commit/3c735126f33b0e7d501ebe58ff394560640559fd)), closes [#1895](https://github.com/davidsneighbour/samui-samui.de/issues/1895)
+* **timeline:** add reusable marker styles to the timeline map ([b1a7e26](https://github.com/davidsneighbour/samui-samui.de/commit/b1a7e26d92e0b7c3174cb765995db578a68140c8)), closes [#1893](https://github.com/davidsneighbour/samui-samui.de/issues/1893)
+
+### Fix
+
+* **maps:** show German place names on all interactive maps ([9e32091](https://github.com/davidsneighbour/samui-samui.de/commit/9e32091a6a4adc6a4c99b646e57a878f956d5794)), closes [#1894](https://github.com/davidsneighbour/samui-samui.de/issues/1894)
+* **timeline:** require a journey to arrive at one of the entry's places ([600dcf0](https://github.com/davidsneighbour/samui-samui.de/commit/600dcf0d21fd7cf1ba0339d9cd82afa08bbd07d5)), closes [#1896](https://github.com/davidsneighbour/samui-samui.de/issues/1896)
+
+### Chore
+
+* **thumbnails:** refresh the video availability cache ([d212a10](https://github.com/davidsneighbour/samui-samui.de/commit/d212a10e0c364d6782ea2d07c9e518f23c1fdd91)), closes [#1898](https://github.com/davidsneighbour/samui-samui.de/issues/1898)
+
 ## [3.5.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.4.0...v3.5.0) (2026-11-28)
 
 ### Content
