@@ -10,12 +10,16 @@ test('theme toggle keeps working and resyncs after client-side navigation', asyn
   });
   await expect(toggle).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  // The icon names the action (sun activates light) and the button has no
+  // pressed state, because its label already changes with the theme.
+  await expect(toggle).toHaveAttribute('data-icon', 'sun');
+  await expect(toggle).not.toHaveAttribute('aria-pressed');
 
   await toggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(
     page.getByRole('button', { name: 'Dunkles Farbschema aktivieren' }),
-  ).toBeVisible();
+  ).toHaveAttribute('data-icon', 'moon');
 
   await page.getByRole('link', { name: /Kontakt/ }).click();
   await expect(page).toHaveURL(/\/kontakt\/$/);

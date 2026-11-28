@@ -1,6 +1,9 @@
 ---
-import { Moon } from 'lucide';
+import { Sun } from 'lucide';
 import MorphIcon from 'morphicons/astro';
+
+// The icon shows the scheme a click activates. Dark is the no-JavaScript
+// default, so the server renders the sun.
 ---
 
 <button
@@ -8,12 +11,12 @@ import MorphIcon from 'morphicons/astro';
   class="theme-toggle relative inline-flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-(--radius) text-foreground/85 transition-[background-color,color,scale] duration-150 ease-out hover:bg-accent hover:text-accent-foreground focus-visible:focus-ring active:scale-[0.96]"
   data-theme-toggle
   aria-label="Helles Farbschema aktivieren"
-  aria-pressed="true"
   title="Helles Farbschema aktivieren"
   data-cuelume-toggle="bloom"
+  data-icon="sun"
 >
   <MorphIcon
-    icon={Moon}
+    icon={Sun}
     class="theme-toggle__icon size-5"
     size={20}
     strokeWidth={2}
@@ -44,11 +47,15 @@ import MorphIcon from 'morphicons/astro';
       ? 'Helles Farbschema aktivieren'
       : 'Dunkles Farbschema aktivieren';
 
+    // The label and the icon both name the action, not the current state,
+    // so the button has no aria-pressed: a toggle button with a changing
+    // label would be announced as, e.g., "activate light, pressed".
     button.dataset['theme'] = isDark ? 'dark' : 'light';
-    button.setAttribute('aria-pressed', String(isDark));
+    button.dataset['icon'] = isDark ? 'sun' : 'moon';
+    button.removeAttribute('aria-pressed');
     button.setAttribute('aria-label', label);
     button.title = label;
-    const themeIcon = isDark ? Moon : Sun;
+    const themeIcon = isDark ? Sun : Moon;
     if (typeof icon?.morphTo === 'function') {
       icon.morphTo(themeIcon);
     } else if (icon) {
@@ -111,6 +118,46 @@ import MorphIcon from 'morphicons/astro';
   .theme-toggle__icon {
     display: inline-flex;
     color: currentColor;
+  }
+
+  /*
+   * Small hover/focus cue: the sun turns by one ray step, the moon tilts.
+   * The real icon change happens on click, in sync with the brush stroke.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .theme-toggle__icon {
+      transition:
+        rotate 200ms cubic-bezier(0.2, 0, 0, 1),
+        scale 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .theme-toggle:focus-visible .theme-toggle__icon {
+      scale: 1.1;
+    }
+
+    .theme-toggle[data-icon="sun"]:focus-visible .theme-toggle__icon {
+      rotate: 45deg;
+    }
+
+    .theme-toggle[data-icon="moon"]:focus-visible .theme-toggle__icon {
+      rotate: -20deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (
+      pointer: fine
+    ) {
+    .theme-toggle:hover .theme-toggle__icon {
+      scale: 1.1;
+    }
+
+    .theme-toggle[data-icon="sun"]:hover .theme-toggle__icon {
+      rotate: 45deg;
+    }
+
+    .theme-toggle[data-icon="moon"]:hover .theme-toggle__icon {
+      rotate: -20deg;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

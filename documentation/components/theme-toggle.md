@@ -2,16 +2,24 @@
 
 `src/components/layout/header/ThemeToggle.astro` renders the masthead button that switches between the site's light and dark colour schemes.
 
-The component keeps the dark theme as the static, no-JavaScript fallback. It renders a server-side Morphicons icon initialized with the Lucide `Moon` icon data, then upgrades to the `<morph-icon>` custom element in the browser. The theme update script calls `morphTo()` with Lucide `Moon` or `Sun` icon data when `samui-theme-change` fires or when the button is clicked.
+The icon shows what a click does, not the current scheme: a sun in dark mode (click activates light) and a moon in light mode (click activates dark). The page itself already shows the current scheme, so the icon names the action, like the label and tooltip do.
 
-The button remains responsible for the German accessible labels:
+The component keeps the dark theme as the static, no-JavaScript fallback, so it renders a server-side Morphicons icon initialized with the Lucide `Sun` icon data, then upgrades to the `<morph-icon>` custom element in the browser. The theme update script calls `morphTo()` with Lucide `Sun` or `Moon` icon data when `samui-theme-change` fires or when the button is clicked, and sets `data-icon="sun"` or `data-icon="moon"` on the button.
 
-* Dark theme active: `Helles Farbschema aktivieren`
-* Light theme active: `Dunkles Farbschema aktivieren`
+The button remains responsible for the German accessible labels, which also name the action:
+
+* Dark theme active (sun icon): `Helles Farbschema aktivieren`
+* Light theme active (moon icon): `Dunkles Farbschema aktivieren`
+
+The button has no `aria-pressed`. A toggle button must keep the same label in both states; this one changes its label with the theme, so a pressed state would be announced as, for example, "Helles Farbschema aktivieren, pressed". The script removes any stale `aria-pressed` attribute.
 
 The component script uses one processed module with delegated click handling and an `astro:page-load` resync because the site uses Astro view transitions. That keeps package imports available while still updating each newly swapped-in button after a page swap.
 
 Morphicons is configured with `reducedMotion="user"` so visitors who request reduced motion receive the library's reduced-motion behavior instead of the full spring morph.
+
+## Hover and focus cue
+
+On hover (only with a fine hover pointer) and on keyboard focus, the icon grows to 1.1 and turns: the sun rotates by 45°, one ray step, and the moon tilts by -20°. Both use 200ms with the entrance curve. The cue does not preview the other icon; the icon change happens on click, in sync with the brush-stroke transition below. After a click, the cue comes back with the next pointer movement. Reduced motion turns the cue off.
 
 ## Brush-stroke transition
 
