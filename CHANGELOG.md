@@ -1,5 +1,42 @@
 # Changelog
 
+## [3.7.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.6.0...v3.7.0) (2026-11-28)
+
+### Content
+
+* **research:** catalogue historical Samui video leads ([d3c64e8](https://github.com/davidsneighbour/samui-samui.de/commit/d3c64e83f90c5f91d65bdf1ee054ebc72c43d416)), references [#1899](https://github.com/davidsneighbour/samui-samui.de/issues/1899)
+
+### Feat
+
+* **author:** say how long ago a post was written ([65f029e](https://github.com/davidsneighbour/samui-samui.de/commit/65f029ef7221683b5fa43cbde2e941a47b510cdd)), closes [#1918](https://github.com/davidsneighbour/samui-samui.de/issues/1918)
+* **brand:** switch the site icons to the island logo kit ([295160d](https://github.com/davidsneighbour/samui-samui.de/commit/295160d6aab211b3dc4350b2c1df71f7af7aadf2)), closes [#1911](https://github.com/davidsneighbour/samui-samui.de/issues/1911)
+* **footer:** add a living island horizon ([33723d8](https://github.com/davidsneighbour/samui-samui.de/commit/33723d8fdb44562f6e1a1281d042ef513b9714a5)), closes [#1921](https://github.com/davidsneighbour/samui-samui.de/issues/1921)
+* **footer:** add an island-inspired build byline ([353b90f](https://github.com/davidsneighbour/samui-samui.de/commit/353b90fc73a985e77613ebd45216875e1cb5549c)), closes [#1919](https://github.com/davidsneighbour/samui-samui.de/issues/1919)
+* **footnotes:** lead the heading with footprint and music-note icons ([e8fc08e](https://github.com/davidsneighbour/samui-samui.de/commit/e8fc08ed78f6249902aa67c2dd073440f1676a28)), closes [#1913](https://github.com/davidsneighbour/samui-samui.de/issues/1913), references [#1914](https://github.com/davidsneighbour/samui-samui.de/issues/1914)
+* **homepage:** connect recent writing with editorial discovery ([b833bad](https://github.com/davidsneighbour/samui-samui.de/commit/b833bada69b5d3dd5156bedce961cade24382acb)), references [#1900](https://github.com/davidsneighbour/samui-samui.de/issues/1900)
+* **homepage:** separate previews from archive pagination ([b257c09](https://github.com/davidsneighbour/samui-samui.de/commit/b257c09371bf1965e955ad1e7b78754460a136c7)), references [#1900](https://github.com/davidsneighbour/samui-samui.de/issues/1900)
+* **iumas:** add researched header images and domain history ([cfce465](https://github.com/davidsneighbour/samui-samui.de/commit/cfce4653d39faeef18834814082391a77b663dbf)), references [#1902](https://github.com/davidsneighbour/samui-samui.de/issues/1902)
+* **masthead:** grow the Samui? line to the Samui! size on hover ([bd697ec](https://github.com/davidsneighbour/samui-samui.de/commit/bd697ec17ee22120db9ee8893f1e5ef4c75d9102)), closes [#1907](https://github.com/davidsneighbour/samui-samui.de/issues/1907)
+* **masthead:** link the tagline to the homepage ([0187814](https://github.com/davidsneighbour/samui-samui.de/commit/0187814db657470a7c2323c6123332a1d9d4fa60)), closes [#1916](https://github.com/davidsneighbour/samui-samui.de/issues/1916)
+* **masthead:** play the hover response under a still cursor after load ([e336d8b](https://github.com/davidsneighbour/samui-samui.de/commit/e336d8bc0fc3fe95c7bfff646c41bafa4cac5242)), closes [#1908](https://github.com/davidsneighbour/samui-samui.de/issues/1908)
+* **masthead:** reveal the whole painting on a quick left-right scrub ([97bf4a6](https://github.com/davidsneighbour/samui-samui.de/commit/97bf4a6cbf58a4bb3b01becd7bb55c8a0d82e51c)), closes [#1915](https://github.com/davidsneighbour/samui-samui.de/issues/1915)
+* **post:** mark the post's day with a viewfinder icon ([b316173](https://github.com/davidsneighbour/samui-samui.de/commit/b316173810998e8c997d4e308287fd993790520c)), references [#1901](https://github.com/davidsneighbour/samui-samui.de/issues/1901)
+* **posts:** allow hand-picked related posts in frontmatter ([2565ecd](https://github.com/davidsneighbour/samui-samui.de/commit/2565ecdc4c4091b334b066138a330bfa551efc1d)), closes [#1917](https://github.com/davidsneighbour/samui-samui.de/issues/1917)
+* **post:** show the post's day on Samui in the author block ([cd37ccd](https://github.com/davidsneighbour/samui-samui.de/commit/cd37ccddab455be54044c4172f1f6134f8cf4b81)), closes [#1901](https://github.com/davidsneighbour/samui-samui.de/issues/1901)
+* **scroll:** add a floating back-to-top button ([c704eb6](https://github.com/davidsneighbour/samui-samui.de/commit/c704eb67942a83e1caea563e89038289028e89dd)), references [#1906](https://github.com/davidsneighbour/samui-samui.de/issues/1906)
+* **scroll:** always show back-to-top from the recent posts down ([d29807a](https://github.com/davidsneighbour/samui-samui.de/commit/d29807a8207b05087e9863fbe139f57d1f2ee9d5)), references [#1906](https://github.com/davidsneighbour/samui-samui.de/issues/1906)
+* **scroll:** glide to targets on the same page ([4724834](https://github.com/davidsneighbour/samui-samui.de/commit/4724834a9ac5eee77ce585dd75bcbf44ae478b19)), references [#1905](https://github.com/davidsneighbour/samui-samui.de/issues/1905)
+* **theme:** paint the theme switch with a random brush stroke ([b39ff8d](https://github.com/davidsneighbour/samui-samui.de/commit/b39ff8d6e6e457ba980e8143334f8bea0662c82c)), references [#1903](https://github.com/davidsneighbour/samui-samui.de/issues/1903)
+* **theme:** show the action icon on the theme toggle with a hover cue ([c6336c4](https://github.com/davidsneighbour/samui-samui.de/commit/c6336c44f8d4d886bf12b2515d8f2fe998875bed)), references [#1904](https://github.com/davidsneighbour/samui-samui.de/issues/1904)
+
+### Fix
+
+* **banner:** decide the construction banner state before it renders ([1cb3bc0](https://github.com/davidsneighbour/samui-samui.de/commit/1cb3bc0b1f364a4781ed1ab2318bbef2bd043a8b)), closes [#1912](https://github.com/davidsneighbour/samui-samui.de/issues/1912)
+* **footer:** keep the version linked to release notes ([11cb9c1](https://github.com/davidsneighbour/samui-samui.de/commit/11cb9c1499f063c0ce3c03109963109094ebe017)), closes [#1920](https://github.com/davidsneighbour/samui-samui.de/issues/1920)
+* **homepage:** add the client router that the site-wide rollout missed ([6f8c418](https://github.com/davidsneighbour/samui-samui.de/commit/6f8c418f17fadaec7340f5d2a41434e1102bd81e)), closes [#1910](https://github.com/davidsneighbour/samui-samui.de/issues/1910)
+* **theme:** keep the chosen theme after client-side navigation ([4fd6f42](https://github.com/davidsneighbour/samui-samui.de/commit/4fd6f429cf5a261603867453cc70d75de2159e3a)), closes [#1909](https://github.com/davidsneighbour/samui-samui.de/issues/1909)
+* **theme:** soften the brush stroke and always paint bottom to top ([1bd1c95](https://github.com/davidsneighbour/samui-samui.de/commit/1bd1c95e77201564d3ac673345230a9a04943cef)), references [#1903](https://github.com/davidsneighbour/samui-samui.de/issues/1903)
+
 ## [3.6.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.5.0...v3.6.0) (2026-11-28)
 
 ### Content
