@@ -30,7 +30,7 @@ interface LifeTimelineEntry {
   description?: string;
   image?: string; // representative photo path; requires imageAlt
   imageAlt?: string;
-  locations: LifeTimelineLocation[]; // { point: slug, label?, role? }
+  locations: LifeTimelineLocation[]; // { point: slug, label?, role?, marker? }
   duration?: number; // ms held during auto playback
   transitionDuration?: number; // ms camera transition
   pauseAfterTransition?: number;
@@ -90,6 +90,34 @@ Multi-location entries (`locations.length > 1`) automatically compute a `fitBoun
 4. Optionally re-centers the camera on the plane each frame (`followVehicle: true`) while zoomed out to keep both endpoints in view.
 5. Eases into the entry's own `camera` at the destination once the animation completes, then removes the line/marker.
 
+## Marker styles
+
+How a location's marker looks is defined once in code and reused by slug. `src/config/life-timeline-markers.ts` holds the registry `LIFE_TIMELINE_MARKER_STYLES`; a location picks a style with `marker`:
+
+```json
+"locations": [{ "point": "todo-birthplace", "marker": "uncertain" }]
+```
+
+A style combines four building blocks: a **tone** (`primary`, `muted`, `secondary`, `card`), a **size** (`sm`, `md`, `lg`), an optional **icon** (a fixed set of Lucide icons), and an **effect** (`none`, `pulse`, `blink`, `flicker`, `fade-in`). Each part the style leaves unset keeps the role-based look: coral 16px dot, muted for `role: "context"`, and the endless ping on the present-day finale. An effect in the style replaces the finale ping. Visual values and motion timings are in DESIGN.md ("Life-timeline marker styles" and "Motion").
+
+Registered styles:
+
+| Slug | Look | Use it for |
+| --- | --- | --- |
+| `home` | coral, house icon | A place where someone lives. |
+| `travel` | maroon, plane icon | A trip, a stopover, or a journey end. |
+| `important` | coral, star icon, a ring pulses out three times | A key moment. |
+| `highlight` | large coral dot, blinks for about four seconds | Drawing attention to a place. |
+| `arrival` | large coral dot, fades in slowly | A place that first appears. |
+| `uncertain` | muted, question icon, flickers once | A place that is uncertain or not documented yet. |
+| `quiet` | small muted dot | A place in the background of the story. |
+
+To add a style, add one object to `LIFE_TIMELINE_MARKER_STYLES` with a `label` and a `description` (both shown in the [editor](life-timeline-editor.md)) and any of `tone`, `size`, `icon`, and `effect`. Nothing else needs to change: the validator, the editor's select, and the map pick it up. A new tone, size, icon, or effect is a design change: extend the types in `life-timeline-markers.ts`, the class maps in `LifeTimelineMarkerGlyph.tsx`, the keyframes in `life-timeline-markers.css`, and DESIGN.md together.
+
+Rendering: `marker-appearance.ts` resolves a location's style and role into an appearance, and `LifeTimelineMarkerGlyph.tsx` draws it (also used for the editor's preview). Markers are keyed by map point, so an effect plays when the marker appears or its style changes, not on every year in which the same place stays visible. The validator rejects an unknown `marker` slug and lists the registered ones.
+
+Effects are finite and end in the resting state within about four seconds (WCAG 2.2.2), and none dips more than three times per second (WCAG 2.3.1). The finale's endless ping predates this system and is unchanged.
+
 ## Reduced motion
 
 `useReducedMotion()` watches `prefers-reduced-motion: reduce`. When active:
@@ -97,7 +125,7 @@ Multi-location entries (`locations.length > 1`) automatically compute a `fitBoun
 * The intro pause before auto playback is skipped (starts immediately).
 * Camera transitions use `jumpTo`/`duration: 0` instead of eased motion.
 * The journey animation skips the rAF loop entirely — it draws the complete route instantly and jumps straight to the destination camera. No plane marker is animated.
-* The finale marker's pulse animation is not rendered.
+* The finale marker's pulse animation is not rendered, and marker-style effects (pulse, blink, flicker, fade-in) are off: markers show their resting state.
 
 All textual information (title, description, active location names, journey status) is identical regardless of motion preference — reduced motion never removes content, only removes prolonged animation.
 

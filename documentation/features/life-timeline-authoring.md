@@ -21,7 +21,7 @@ After editing either file by hand, run `npm run test` (or just `npm run dev` and
 | `description` | `string?` | German prose, 1–3 sentences is plenty. |
 | `image` | `string?` | Path to a representative photo (e.g. `/assets/timeline/1975-geburt.jpg`). Requires `imageAlt`. |
 | `imageAlt` | `string?` | Accessible alt text. Required (validated) whenever `image` is set. |
-| `locations` | `LifeTimelineLocation[]` | Required, at least one. `{ point: 'slug', label?, role? }`. |
+| `locations` | `LifeTimelineLocation[]` | Required, at least one. `{ point: 'slug', label?, role?, marker? }`. `marker` picks a [marker style](life-timeline.md#marker-styles) such as `home` or `uncertain`. |
 | `duration` | `number?` | ms this entry holds during auto playback (default `2400`). |
 | `transitionDuration` | `number?` | ms for the camera move into this entry (default `1600`). |
 | `pauseAfterTransition` | `number?` | Extra ms pause once the camera settles (default `400`). |
@@ -161,6 +161,20 @@ For a year where more than one place matters at once (e.g. a long trip visiting 
 
 `role: 'context'` locations render as a smaller, muted marker rather than the primary coral one, so the "main" place stays visually distinct.
 
+## Recipe: a marker style
+
+To change how one place looks in one entry, set `marker` on that location to a registered style slug (see [Marker styles](life-timeline.md#marker-styles) for the list):
+
+```json
+{
+  "year": 1974,
+  "title": "Der Anfang",
+  "locations": [{ "point": "todo-birthplace", "role": "primary", "marker": "uncertain" }]
+}
+```
+
+The style applies only in this entry. A later entry that lists the same place without `marker` shows the default marker again. Styles are defined in code (`src/config/life-timeline-markers.ts`); data can only pick one.
+
 ## Recipe: a journey (plane) sequence
 
 This is what powers the 2005 Thailand move — a curved animated route with a plane icon, not a plain camera cut. Use it for any dramatic long-distance relocation, not just 2005:
@@ -227,6 +241,7 @@ Errors surface as thrown exceptions when `src/data/life-timeline.ts` is imported
 * `Duplicate life-timeline period entries for year …` / `period entries overlap` — two **period** entries (ones with `endYear` and/or `currentLocation`) claim the same year or overlapping ranges. Merge them into one entry or adjust the ranges. This does *not* apply to plain one-off moments — those may freely share a year or sit inside a period; see [Recipe: multiple moments in one year](#recipe-multiple-moments-in-one-year).
 * `has no usable content (no title, description, camera, or transition)` — an entry that changes nothing meaningful is indistinguishable from an unauthored gap year; give it at least a title, description, camera override, or transition, or just delete it and let the previous entry's location carry forward.
 * `"image" is set but "imageAlt" is missing.` — add an `imageAlt` string describing the photo, or remove `image` if it's a placeholder.
+* `unknown marker style "…"` — the `marker` slug is not in `src/config/life-timeline-markers.ts`. Use one of the listed slugs, or add the style in code first.
 
 ## Worked example: turning three real memories into entries
 

@@ -433,6 +433,7 @@ Motion is reserved for feedback and state changes; reading surfaces stay static.
 * **Busy spinner** — while a request runs, the contact form's submit icon becomes Lucide `loader-circle` spinning at 700ms `linear` per turn (faster than Tailwind's 1s `animate-spin`, because a faster spin makes the same wait feel shorter). The disabled button keeps full opacity while busy, so it reads as working, not unavailable.
 * **Masthead hover** — on hover (only on devices with a fine hover pointer) and on keyboard focus, the masthead photo scales to 1.04 and moves by (-8, -3) viewBox units behind the fixed letter and island cut-outs, a `primary` layer with `multiply` blending fades to 0.55 opacity to deepen the photo towards dusk, and a `background`-coloured copy of the `Samui?` line fades to 0.35 opacity so `Samui!` reads as the answer. The final exclamation mark in `Samui!` is a separate alpha-mask path and, in the current prototype, grows proportionally from SVG scale 2 to 4.56773 while its centre moves from (737.13293, 219.08187) to (758.2981, 156.6) viewBox units. It spans the combined visible height of both word lines while the question mark fades out and the exclamation takes its space; the letters and island stay fixed. The visible gap from the final I to the enlarged exclamation dot is 9.7616 viewBox units, matching the U–I gap. Reduced motion keeps the resting scale and position and leaves the question mark visible. These effects use 700ms with the entrance curve, in and out. This is longer than the 150ms hover convention on purpose: the masthead is a scene, not a control, and a short drift reads as a twitch. Only `transform` and `opacity` change; CSS `filter` is not used, because Safari does not support it on SVG child elements.
 * **Map popups** — MapLibre popup content enters over 150ms from `opacity: 0` and `scale: 0.96` via `@starting-style`, with the entrance curve. `transform-origin` follows MapLibre's `maplibregl-popup-anchor-*` class so the popup grows out of its marker. Closing stays instant.
+* **Life-timeline marker effects** — the `/timeline/` map's marker styles may blink (one soft dip to 0.15 opacity per second, four times), flicker (four irregular opacity dips over 2.4s), fade in (2.4s from `opacity: 0` and `scale: 0.6` with the entrance curve), or pulse (a ring grows to scale 2 and fades over 1s, three times). Every effect is finite, ends in the resting state within about four seconds (WCAG 2.2.2), dips at most three times per second (WCAG 2.3.1), and changes only `opacity` and `scale`. Reduced motion shows the resting state at once. The older endless ping of the present-day finale marker is unchanged. See [Life-timeline marker styles](#life-timeline-marker-styles).
 
 Do not stagger list items, reveal blog cards on scroll, or animate the height of disclosures; these surfaces are used often and motion would slow every visit.
 
@@ -563,6 +564,19 @@ Generated Markdown footnotes use a separate "Fußnoten" section with 32px of spa
   (green) token exists, and none is added for this.
 
 <!-- markdownlint-disable-next-line title-case-style -->
+### Life-timeline marker styles
+
+The `/timeline/` map draws its markers from named styles in `src/config/life-timeline-markers.ts`; timeline data picks one by slug (`locations[].marker`). A style combines four building blocks, and only these: adding a tone, size, icon, or effect is a design change that updates this section first.
+
+| Building block | Values |
+| --- | --- |
+| Tone | `primary` (coral fill, `primary-foreground` centre and icon), `muted` (`muted-foreground` at 70% for dots, full strength behind icons, `card` icon), `secondary` (maroon fill, `secondary-foreground` centre and icon), `card` (parchment fill, `primary` border, centre, and icon). All other tones use a 2px `card` border. |
+| Size | `sm` 12px, `md` 16px (default), `lg` 24px dots. A marker with an icon is always a 28px disc with a 16px Lucide icon at stroke width 2.25. |
+| Icon | Lucide `baby`, `briefcase`, `camera`, `flag`, `graduation-cap`, `heart`, `house`, `plane`, `circle-question-mark`, `star`. |
+| Effect | `none`, `pulse`, `blink`, `flicker`, `fade-in`; see Motion. |
+
+Without a style, a marker keeps its earlier look: a 16px `primary` dot with a 6px `primary-foreground` centre, `muted` for the `context` role, and the endless ping on the present-day finale. A style overrides only the parts it sets. Every marker sits in a 32px button that carries the accessible name, so icons and effects are decorative and never the only carrier of information.
+
 ## Do's and don'ts
 
 * **Do** treat the live site

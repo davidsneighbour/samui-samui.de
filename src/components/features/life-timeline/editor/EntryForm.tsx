@@ -10,6 +10,10 @@ import {
   type LifeTimelineTransitionType,
 } from '@config/life-timeline';
 import {
+  LIFE_TIMELINE_MARKER_STYLE_SLUGS,
+  LIFE_TIMELINE_MARKER_STYLES,
+} from '@config/life-timeline-markers';
+import {
   ArrowDown,
   ArrowUp,
   Copy,
@@ -19,6 +23,9 @@ import {
   X,
 } from 'lucide-react';
 import { useState } from 'react';
+import { LifeTimelineMarkerGlyph } from '../LifeTimelineMarkerGlyph';
+import { getMarkerStyle, resolveMarkerAppearance } from '../marker-appearance';
+import { useReducedMotion } from '../useReducedMotion';
 import type { EditorPoint } from './editor-state';
 import {
   buttonClass,
@@ -90,6 +97,52 @@ function pointOptions(points: readonly EditorPoint[]) {
   }));
 }
 
+const MARKER_STYLE_OPTIONS = LIFE_TIMELINE_MARKER_STYLE_SLUGS.map((slug) => ({
+  label: LIFE_TIMELINE_MARKER_STYLES[slug].label,
+  value: slug,
+}));
+
+/**
+ * Picks one of the code-defined marker styles in
+ * src/config/life-timeline-markers.ts and previews it. New styles are added
+ * in code, not here.
+ */
+function MarkerStyleField({
+  location,
+  onChange,
+}: {
+  location: LifeTimelineLocation;
+  onChange: (marker: string | undefined) => void;
+}) {
+  const reducedMotion = useReducedMotion();
+  const style = getMarkerStyle(location.marker);
+  return (
+    <div className="flex items-start gap-3">
+      <SelectField
+        label="Marker style"
+        value={location.marker}
+        options={MARKER_STYLE_OPTIONS}
+        emptyLabel="Default (follows the role)"
+        hint={style?.description}
+        className="flex-1"
+        onChange={onChange}
+      />
+      <div
+        className="mt-5 flex size-10 shrink-0 items-center justify-center rounded-(--radius) border border-border bg-secondary"
+        title="Preview"
+      >
+        {/* The key replays the effect whenever the style changes. */}
+        <span key={location.marker ?? 'default'} aria-hidden="true">
+          <LifeTimelineMarkerGlyph
+            appearance={resolveMarkerAppearance(location, { isFinale: false })}
+            reducedMotion={reducedMotion}
+          />
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function LocationsEditor({
   locations,
   points,
@@ -155,6 +208,10 @@ function LocationsEditor({
                 onChange={(role) => update(index, { role })}
               />
             </div>
+            <MarkerStyleField
+              location={location}
+              onChange={(marker) => update(index, { marker })}
+            />
             <TextField
               label="Label"
               value={location.label}

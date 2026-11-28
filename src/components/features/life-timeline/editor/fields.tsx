@@ -63,7 +63,7 @@ interface TextFieldProps {
   label: string;
   value: string | undefined;
   onChange: (value: string) => void;
-  hint?: string;
+  hint?: string | undefined;
   placeholder?: string;
   lang?: string;
   className?: string;
@@ -102,7 +102,7 @@ interface TextAreaFieldProps {
   label: string;
   value: string | undefined;
   onChange: (value: string) => void;
-  hint?: string;
+  hint?: string | undefined;
   lang?: string;
   rows?: number;
 }
@@ -142,7 +142,7 @@ interface NumberFieldProps {
   label: string;
   value: number | undefined;
   onChange: (value: number | undefined) => void;
-  hint?: string;
+  hint?: string | undefined;
   placeholder?: string;
   className?: string;
   integer?: boolean;
@@ -206,7 +206,7 @@ interface SelectFieldProps<T extends string> {
   onChange: (value: T | undefined) => void;
   /** Label of the "not set" option. Leave out to make a value required. */
   emptyLabel?: string;
-  hint?: string;
+  hint?: string | undefined;
   className?: string;
   invalid?: boolean;
 }
@@ -251,7 +251,7 @@ interface CheckboxFieldProps {
   label: string;
   checked: boolean | undefined;
   onChange: (checked: boolean) => void;
-  hint?: string;
+  hint?: string | undefined;
 }
 
 export function CheckboxField({

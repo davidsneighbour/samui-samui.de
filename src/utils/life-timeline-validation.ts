@@ -5,6 +5,10 @@ import type {
   LifeTimelineLocation,
   LifeTimelineTransition,
 } from '@config/life-timeline';
+import {
+  isLifeTimelineMarkerStyleSlug,
+  LIFE_TIMELINE_MARKER_STYLE_SLUGS,
+} from '@config/life-timeline-markers';
 import { POST_TIME_ZONE } from '@utils/dates';
 import { isValidZoom } from '@utils/map-validation';
 
@@ -31,7 +35,10 @@ function isLocation(value: unknown): value is LifeTimelineLocation {
     typeof candidate['point'] === 'string' &&
     (candidate['label'] === undefined ||
       typeof candidate['label'] === 'string') &&
-    (candidate['role'] === undefined || typeof candidate['role'] === 'string')
+    (candidate['role'] === undefined ||
+      typeof candidate['role'] === 'string') &&
+    (candidate['marker'] === undefined ||
+      typeof candidate['marker'] === 'string')
   );
 }
 
@@ -179,6 +186,14 @@ function validateEntryShape(
       } else if (!context.knownPointSlugs.has(location.point)) {
         errors.push(
           `${label}: unknown map-point slug "${location.point}" in "locations". Register it in src/data/map-points.json first.`,
+        );
+      }
+      if (
+        location.marker !== undefined &&
+        !isLifeTimelineMarkerStyleSlug(location.marker)
+      ) {
+        errors.push(
+          `${label}: unknown marker style "${location.marker}". Registered styles: ${LIFE_TIMELINE_MARKER_STYLE_SLUGS.join(', ')} (src/config/life-timeline-markers.ts).`,
         );
       }
     }

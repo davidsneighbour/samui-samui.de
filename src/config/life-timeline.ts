@@ -15,6 +15,11 @@ export interface LifeTimelineLocation {
   point: string;
   label?: string;
   role?: LifeTimelineLocationRole;
+  /**
+   * Slug of a marker style in src/config/life-timeline-markers.ts (icon,
+   * colour, size, effect). Unset: the look follows `role`.
+   */
+  marker?: string;
 }
 
 export interface LifeTimelineCameraPadding {

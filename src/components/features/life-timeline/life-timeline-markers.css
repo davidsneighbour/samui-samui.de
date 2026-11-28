@@ -1,0 +1,93 @@
+/*
+ * Effects for the life-timeline marker styles (src/config/life-timeline-markers.ts,
+ * rendered by LifeTimelineMarkerGlyph.tsx). See DESIGN.md "Life-timeline marker
+ * styles".
+ *
+ * Rules for every effect:
+ * - finite: the longest ends after about four seconds (WCAG 2.2.2);
+ * - at most three dips per second (WCAG 2.3.1);
+ * - ends in the resting state, so the global reduced-motion rule in
+ *   theme.css (0.01ms, one iteration) shows the resting state at once;
+ * - only `opacity` and `scale` change.
+ */
+
+.timeline-marker--fade-in {
+  animation: timeline-marker-fade-in 2400ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.timeline-marker--blink {
+  animation: timeline-marker-blink 1000ms ease-in-out 4;
+}
+
+.timeline-marker--flicker {
+  animation: timeline-marker-flicker 2400ms linear 1;
+}
+
+.timeline-marker__ring--pulse {
+  animation: timeline-marker-pulse 1000ms cubic-bezier(0, 0, 0.2, 1) 3 both;
+}
+
+@keyframes timeline-marker-fade-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* One soft blink per second. */
+@keyframes timeline-marker-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Four irregular dips in 2.4 seconds, like an unsteady lamp. */
+@keyframes timeline-marker-flicker {
+  0%,
+  10%,
+  31%,
+  54%,
+  76%,
+  100% {
+    opacity: 1;
+  }
+
+  6% {
+    opacity: 0.25;
+  }
+
+  27% {
+    opacity: 0.6;
+  }
+
+  48% {
+    opacity: 0.15;
+  }
+
+  72% {
+    opacity: 0.5;
+  }
+}
+
+/* A ring grows out of the marker and fades; ends invisible. */
+@keyframes timeline-marker-pulse {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 2;
+  }
+}

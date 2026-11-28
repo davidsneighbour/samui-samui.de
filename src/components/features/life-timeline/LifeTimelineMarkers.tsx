@@ -1,6 +1,10 @@
 import { MapMarker, MarkerContent, MarkerPopup } from '@components/ui/map';
 import type { ResolvedLifeTimelineLocation } from '@data/life-timeline';
-import { cn } from '@utils/cn';
+import { LifeTimelineMarkerGlyph } from './LifeTimelineMarkerGlyph';
+import {
+  type MarkerAppearance,
+  resolveMarkerAppearance,
+} from './marker-appearance';
 
 interface LifeTimelineMarkersProps {
   locations: readonly ResolvedLifeTimelineLocation[];
@@ -10,26 +14,12 @@ interface LifeTimelineMarkersProps {
   reducedMotion: boolean;
 }
 
-function MarkerDot({ muted, pulse }: { muted: boolean; pulse: boolean }) {
-  return (
-    <span
-      className={cn(
-        'relative flex size-4 items-center justify-center rounded-full border-2 border-card',
-        muted ? 'bg-muted-foreground/70' : 'bg-primary',
-      )}
-    >
-      {pulse && (
-        <span
-          aria-hidden="true"
-          className="absolute inline-flex size-full animate-ping rounded-full bg-primary/60"
-        />
-      )}
-      {!muted && (
-        <span className="size-1.5 rounded-full bg-primary-foreground" />
-      )}
-    </span>
-  );
-}
+const PREVIOUS_APPEARANCE: MarkerAppearance = {
+  effect: 'none',
+  icon: undefined,
+  size: 'md',
+  tone: 'muted',
+};
 
 export function LifeTimelineMarkers({
   locations,
@@ -50,13 +40,16 @@ export function LifeTimelineMarkers({
           >
             <MarkerContent>
               <span aria-hidden="true">
-                <MarkerDot muted pulse={false} />
+                <LifeTimelineMarkerGlyph
+                  appearance={PREVIOUS_APPEARANCE}
+                  reducedMotion={reducedMotion}
+                />
               </span>
             </MarkerContent>
           </MapMarker>
         ))}
       {locations.map((location) => {
-        const isContext = location.role === 'context';
+        const appearance = resolveMarkerAppearance(location, { isFinale });
         return (
           <MapMarker
             key={location.point}
@@ -70,9 +63,9 @@ export function LifeTimelineMarkers({
                 aria-label={location.label ?? location.pointTitle}
                 className="relative flex size-8 items-center justify-center rounded-full transition-transform hover:scale-105 focus-visible:focus-ring"
               >
-                <MarkerDot
-                  muted={isContext}
-                  pulse={isFinale && !isContext && !reducedMotion}
+                <LifeTimelineMarkerGlyph
+                  appearance={appearance}
+                  reducedMotion={reducedMotion}
                 />
               </button>
             </MarkerContent>
