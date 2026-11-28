@@ -1,0 +1,211 @@
+{
+  "assets": [
+    {
+      "file": "assets/buddha-header.jpg",
+      "firstDeployed": null,
+      "height": 249,
+      "id": "buddha-header",
+      "lastDeployed": null,
+      "location": null,
+      "observation": "Matches the filename-attributed 22 October 2006 screenshot; exact deployment dates unknown.",
+      "photographer": null,
+      "publishedFile": "../../../public/assets/header/history/buddha-header.jpg",
+      "publishedNote": "Display copy includes embedded origin metadata. Byte-exact original remains in the research assets directory.",
+      "publishedSha256": "ae6a192669c74869498314f79fa253993bd48a67f9fe2830547e3b57202e3130",
+      "recoveredFrom": {
+        "commit": "ac64504edaa999146302ede12ff0aac78d0231bf",
+        "path": "static/wp-content/old-images/header.jpg"
+      },
+      "sha256": "9bfdec01963a00209079cc7624d259bb13ea67208c149ec41ff1e70a4a740616",
+      "width": 749
+    },
+    {
+      "file": "assets/buddha-header-ripple.jpg",
+      "firstDeployed": null,
+      "height": 256,
+      "id": "buddha-header-ripple",
+      "lastDeployed": null,
+      "location": null,
+      "observation": "Patrick confirms from first-hand memory that this variant was used as the website header. Exact dates remain unknown.",
+      "photographer": null,
+      "publishedFile": "../../../public/assets/header/history/buddha-header-ripple.jpg",
+      "publishedNote": "Display copy includes embedded origin metadata. Byte-exact original remains in the research assets directory.",
+      "publishedSha256": "374cb2117b7b8901543fe7e913f16eee51ac652dfd5e19d5c31f4486ac3cdb2b",
+      "recoveredFrom": {
+        "commit": "ac64504edaa999146302ede12ff0aac78d0231bf",
+        "path": "static/wp-content/old-images/header2.jpg"
+      },
+      "sha256": "7c548022aaf24b0b71a4403ce53fe1686487565c31fb28d18f12317069b9c5a8",
+      "useSource": {
+        "confirmedOn": "2026-11-28",
+        "person": "Patrick Kollitsch",
+        "type": "memory"
+      },
+      "width": 771
+    },
+    {
+      "file": "assets/palms-header.jpg",
+      "firstDeployed": null,
+      "height": 400,
+      "id": "palms-header",
+      "lastDeployed": null,
+      "location": null,
+      "observation": "Configured in the initial 19 March 2018 header stylesheet; replaced in Git on 7 June 2019.",
+      "photographer": null,
+      "publishedFile": "../../../public/assets/header/history/palms-header.jpg",
+      "publishedNote": "Display copy includes embedded origin metadata. Byte-exact original remains in the research assets directory.",
+      "publishedSha256": "b4ada6192010364061a65ca0b97d3a7cc2297171bcda5fc5e00b4c0f82e414df",
+      "recoveredFrom": {
+        "commit": "ac64504edaa999146302ede12ff0aac78d0231bf",
+        "path": "static/header.jpg"
+      },
+      "sha256": "903a7b58c407b585e44770637aec4fc7905098733e23534aebf7d15034ea6d84",
+      "width": 1000
+    }
+  ],
+  "captures": [
+    {
+      "dateMeaning": "archive capture, not launch or registration",
+      "id": "island-host-2005",
+      "observation": "Visible subtitle: Neuigkeiten vom Inselleben.",
+      "source": "https://web.archive.org/web/20050112024632id_/http://die.schreibbloga.de:80/",
+      "timestamp": "20050112024632",
+      "timezone": "UTC",
+      "visibleTitle": "die schreibbloga.de - Inselpost"
+    },
+    {
+      "dateMeaning": "archive capture, not launch or registration",
+      "id": "move-announcement-2005",
+      "observation": "Fein säuberlich in Kisten verpackt, dated 8 January 2005, directs readers to die.schreibbloga.de.",
+      "source": "https://web.archive.org/web/20050125152344id_/http://schreibblogade.de:80/",
+      "timestamp": "20050125152344",
+      "timezone": "UTC",
+      "visibleTitle": "schreiBBloga.de"
+    },
+    {
+      "dateMeaning": "archive capture, not launch or registration",
+      "id": "fischergrube-hub-2005",
+      "observation": "Project hub credits Patrick Kollitsch and links separately to schreibbloga.de.",
+      "source": "https://web.archive.org/web/20050204200135id_/http://fischergrube.de:80/",
+      "timestamp": "20050204200135",
+      "timezone": "UTC",
+      "visibleTitle": "Fischergrube-Productions"
+    },
+    {
+      "dateMeaning": "archive capture, not launch or registration",
+      "id": "schreibblogade-sale-2007",
+      "observation": "Domain-for-sale page, not the blog; no expiry or ownership date inferred.",
+      "source": "https://web.archive.org/web/20070210115831id_/http://schreibblogade.de:80/",
+      "timestamp": "20070210115831",
+      "timezone": "UTC",
+      "visibleTitle": null
+    },
+    {
+      "dateMeaning": "archive capture, not launch or registration",
+      "id": "samui-2007",
+      "observation": "Visible heading; document title uses Samui Samui!; feeds use feeds.samui-samui.de.",
+      "source": "https://web.archive.org/web/20071011001118id_/http://samui-samui.de:80/",
+      "timestamp": "20071011001118",
+      "timezone": "UTC",
+      "visibleTitle": "Samui Samui"
+    },
+    {
+      "dateMeaning": "archive capture, not launch or registration",
+      "id": "samui-2008",
+      "observation": "Visible h1; Leben auf Koh Samui is document-title text.",
+      "source": "https://web.archive.org/web/20080212065345id_/http://samui-samui.de/",
+      "timestamp": "20080212065345",
+      "timezone": "UTC",
+      "visibleTitle": "Samui? Samui!"
+    },
+    {
+      "dateMeaning": "archive capture, not launch or registration",
+      "id": "samui-2011",
+      "observation": "Visible subtitle: Geschichten von der Insel.",
+      "source": "https://web.archive.org/web/20110512222915id_/http://samui-samui.de/",
+      "timestamp": "20110512222915",
+      "timezone": "UTC",
+      "visibleTitle": "Samui? Samui!"
+    },
+    {
+      "dateMeaning": "archive capture, not launch or registration",
+      "id": "samui-2014",
+      "observation": "Visible subtitle: Über das Leben als Auswanderer auf Koh Samui, Thailand.",
+      "source": "https://web.archive.org/web/20140209150232id_/http://samui-samui.de/",
+      "timestamp": "20140209150232",
+      "timezone": "UTC",
+      "visibleTitle": "Samui? Samui!"
+    }
+  ],
+  "currentHeader": {
+    "exactDeploymentDate": null,
+    "file": "../../../public/assets/header/header-201906.jpg",
+    "introducedInGit": {
+      "commit": "7ebd0fbb9423cd7dfe33477af2c20952fd59c006",
+      "date": "2019-06-07",
+      "path": "static/header.jpg"
+    },
+    "renamedInGit": {
+      "commit": "527956bc4fa52db8f6aaca39aea93f98eaf995fb",
+      "date": "2019-06-19",
+      "path": "static/header-201906.jpg"
+    },
+    "sha256": "34319861bf4d427d90bcbacfbdf646a4fd81e53b9d18a54e71141f6f989c0e1a"
+  },
+  "datePolicy": "Capture dates, screenshot filename dates, and Git dates establish observations or repository changes. They do not establish exact deployment or registration dates.",
+  "historyFrom": "2005-01-01",
+  "issue": "https://github.com/davidsneighbour/samui-samui.de/issues/1902",
+  "report": "../../../documentation/features/iumas-history-research.md",
+  "researchDate": "2026-11-28",
+  "screenshots": [
+    {
+      "dateMeaning": "filename attribution, supported by contemporary content; not a launch date",
+      "file": "../../../public/wp-content/old-images/redesign/20061022-2.jpg"
+    },
+    {
+      "dateMeaning": "filename attribution, supported by contemporary content; not a launch date",
+      "file": "../../../public/wp-content/old-images/redesign/20061022.jpg"
+    },
+    {
+      "dateMeaning": "filename attribution, supported by contemporary content; not a launch date",
+      "file": "../../../public/wp-content/old-images/redesign/20061023-2.gif"
+    },
+    {
+      "dateMeaning": "filename attribution, supported by contemporary content; not a launch date",
+      "file": "../../../public/wp-content/old-images/redesign/20061023.jpg"
+    },
+    {
+      "dateMeaning": "filename attribution, supported by contemporary content; not a launch date",
+      "file": "../../../public/wp-content/old-images/redesign/20061025.png"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "header-descriptions",
+      "referencedBy": "../../../src/content/posts/2007/03/ansaetze/index.md",
+      "source": "http://die.schreibbloga.de/header-bilder",
+      "status": "Not recovered: exact successful-response CDX query returned []; broader prefix queries failed or timed out."
+    },
+    {
+      "id": "buddha-provenance",
+      "status": "Photographer, location, original photograph date, and first/last use unknown. Patrick confirms live use of the ripple variant from memory."
+    },
+    {
+      "id": "domain-dates",
+      "status": "Exact root-domain transitions, registrations, and Samui launch remain unresolved. Root spellings overlap in early 2005."
+    },
+    {
+      "commit": "b3351c5f92f0b7bac6e6ad95fa693549351923da",
+      "files": [
+        "boxing-boy.jpg",
+        "elephant.jpg",
+        "flower-power.jpg",
+        "metropolis.jpg",
+        "the-beach.jpg",
+        "water-and-sand.jpg"
+      ],
+      "id": "unused-header-assets",
+      "status": "Deleted as unused on 18 July 2026; not restored or treated as proven live headers."
+    }
+  ]
+}

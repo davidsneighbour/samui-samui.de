@@ -203,6 +203,53 @@ describe('deriveCurrentIumasEntry', () => {
 });
 
 describe('buildIumasTimeline', () => {
+  it('keeps observations out of current values and period boundaries', () => {
+    const entries = [
+      entry({ from: '2010-01-01', value: 'first change' }),
+      entry({
+        dateKind: 'observation',
+        from: '2012-05-12',
+        value: 'archived observation',
+      }),
+      entry({ from: '2015-01-01', value: 'current change' }),
+      entry({
+        dateKind: 'observation',
+        from: '2020-01-01',
+        value: 'later observation',
+      }),
+    ];
+    const timeline = buildIumasTimeline(entries);
+    expect(deriveCurrentIumasEntry(entries)?.value).toBe('current change');
+    expect(
+      timeline.find((item) => item.value === 'first change')?.displayPeriod,
+    ).toBe('1. Januar 2010 - 31. Dezember 2014');
+    expect(timeline[0]?.displayPeriod).toBe('Belegt am 1. Januar 2020');
+    expect(timeline[0]?.isCurrent).toBe(false);
+  });
+
+  it('does not call an unverified undated variant current', () => {
+    const entries = [
+      entry({
+        dateKind: 'observation',
+        from: null,
+        precision: 'unknown',
+        type: 'image',
+        value: '/variant.jpg',
+      }),
+    ];
+    expect(deriveCurrentIumasEntry(entries)).toBeUndefined();
+    expect(buildIumasTimeline(entries)[0]?.displayPeriod).toBe(
+      'Einsatz nicht belegt',
+    );
+    expect(buildIumasTimeline(entries)[0]?.isCurrent).toBe(false);
+  });
+
+  it('rejects unknown date kinds', () => {
+    expect(
+      getIumasValidationErrors([entry({ dateKind: 'launch-ish' as never })]),
+    ).not.toEqual([]);
+  });
+
   it('derives the previous entry end date from the next start date within the same type', () => {
     const timeline = buildIumasTimeline([
       entry({ from: '2007-04-01', value: 'first' }),
@@ -325,6 +372,28 @@ describe('buildIumasTimeline', () => {
 });
 
 describe('getCurrentIumasValue', () => {
+  it('serves every recorded header image from a real local file', () => {
+    for (const item of buildIumasTimeline(
+      JSON.parse(
+        fs.readFileSync(
+          path.resolve(import.meta.dirname, '../data/iumas.json'),
+          'utf8',
+        ),
+      ),
+    )) {
+      if (item.type !== 'image') continue;
+      expect(
+        fs.existsSync(
+          path.resolve(
+            import.meta.dirname,
+            '../../public',
+            item.value.slice(1),
+          ),
+        ),
+      ).toBe(true);
+      expect(item.alt?.trim()).toBeTruthy();
+    }
+  });
   it('retrieves the current subtitle entry (for the /iumas/ archive page only)', () => {
     const current = getCurrentIumasValue('subtitle');
     expect(current).toBeDefined();

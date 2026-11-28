@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import {
   getIumasTimeline,
   IUMAS_TYPE_LABELS,
@@ -7,8 +8,38 @@ import {
 import PageLayout from '@layouts/PageLayout.astro';
 import { Diamond, Heading, Heading2, Image as ImageIcon } from '@lucide/astro';
 import { renderIumasValue } from '@utils/iumas/markdown';
+import { getPostUrl } from '@utils/posts';
 
 const timeline = getIumasTimeline();
+const posts = await getCollection('posts');
+const researchSlugs = [
+  'ideenlos',
+  'ehm-und-was-ich-noch-sagen-wollte',
+  'was-ist-denn-nun-schon-wieder-los',
+  'templatespielereien-iii-css-geschraube',
+  'ansaetze',
+  'abonnement',
+  'wochenende-4',
+  'nu-koennense-wieder-suchen',
+  'designstudie',
+  'ich-und-meine-blog-depression',
+];
+const researchPosts = researchSlugs.map((slug) => {
+  const post = posts.find(
+    (post) =>
+      post.id
+        .replace(/\/index$/, '')
+        .split('/')
+        .at(-1) === slug,
+  );
+  if (!post) throw new Error(`Missing IUMAS research post: ${slug}`);
+  return { title: post.data.title, url: getPostUrl(post) };
+});
+const screenshots = [
+  { file: '20061022-2.jpg', label: '22. Oktober 2006: Buddha-Kopfbild' },
+  { file: '20061023-2.gif', label: '23. Oktober 2006: heller Entwurf' },
+  { file: '20061025.png', label: '25. Oktober 2006: weiterer Entwurf' },
+];
 
 // One icon per lane -- see scratch/IUMAS.md "Node differentiation". The
 // type label text (rendered below) is what actually carries the meaning;
@@ -33,7 +64,20 @@ const pageDescription = `${introText.replace(/\.$/, '')}: ${detailText}`;
   description={pageDescription}
 >
   <p class="mb-4 text-card-foreground">{introText}</p>
-  <p class="mb-10 text-card-foreground">{detailText}</p>
+  <p class="mb-4 text-card-foreground">{detailText}</p>
+  <p class="mb-4 text-sm text-muted-foreground">
+    „Belegt am“ bezeichnet einen Screenshot, einen Archivfund oder einen
+    erhaltenen Quellstand. Das ist kein genaues Startdatum. Solche Belege
+    begrenzen keinen Nutzungszeitraum und werden nicht als aktuell markiert.
+    Ältere Domains waren teilweise gleichzeitig erreichbar.
+  </p>
+  <p class="mb-10 text-sm">
+    <a
+      href="#spuren"
+      class="text-link hover:underline"
+      >Screenshots, Hintergründe und offene Spuren</a
+    >
+  </p>
 
   <div class="iumas-graph relative">
     <div
@@ -83,7 +127,7 @@ const pageDescription = `${introText.replace(/\.$/, '')}: ${detailText}`;
                 <p class="mt-1 text-sm text-muted-foreground">{entry.note}</p>
               )}
               {entry.source && (
-                <p class="mt-1 text-xs text-muted-foreground">
+                <p class="mt-1 wrap-anywhere text-sm text-muted-foreground">
                   Quelle:{' '}
                   {entry.sourceUrl ? (
                     <a href={entry.sourceUrl} class="text-link hover:underline">
@@ -101,6 +145,115 @@ const pageDescription = `${introText.replace(/\.$/, '')}: ${detailText}`;
       })}
     </ol>
   </div>
+
+  <section
+    id="spuren"
+    class="mt-10 text-card-foreground"
+    aria-labelledby="spuren-title"
+  >
+    <h2
+      id="spuren-title"
+      class="mb-4 text-2xl font-bold"
+    >
+      Von der Schreibblogade zu Samui
+    </h2>
+    <p class="mb-4">
+      Diese Sammlung beginnt im Januar 2005. Fischergrube.de diente im Februar
+      2005 als Projektübersicht mit einem eigenen Link zur schreiBBloga.de. Die
+      Seite war ein separates Projektportal neben dem Inselblog.
+    </p>
+    <p class="mb-4">
+      Ein Beitrag auf schreibblogade.de vom 8. Januar 2005 schickt die Leser zur
+      die.schreibbloga.de mit Nachrichten vom Inselleben. Spätestens im Oktober
+      2007 läuft der Blog unter samui-samui.de; die Schreibweise „Samui? Samui!“
+      ist im Februar 2008 sichtbar. Die genauen Registrierungs- und
+      Wechseltermine sind damit noch nicht geklärt.
+    </p>
+    <p class="mb-4">
+      „die schreiBBloga.de“ spielt gesprochen mit „Schreibblockade“, wie der
+      Beitrag vom September 2006 erklärt. Auch die Bezeichnung „Die
+      Schreibbloga.de“ in einem Beitrag von 2015 belegt keinen damaligen
+      Domainwechsel: Die Samui-Adresse war längst in Gebrauch.
+    </p>
+    <p>
+      Andere Projektadressen wie kollitsch.de und tapas.fischergrube.de sind
+      keine belegten Stationen dieses Blogs. Auch ein Flickr-Kontoname ist kein
+      Domainbeleg.
+    </p>
+
+    <h2 class="mb-4 mt-10 text-2xl font-bold">Die Kopfbilder von 2006</h2>
+    <p class="mb-4">
+      Der sitzende Buddha ist auf dem Screenshot vom 22. Oktober zu sehen. Die
+      ursprüngliche Bilddatei und eine Variante mit Welleneffekt sind erhalten.
+      Fotograf, Tempel, Aufnahmedatum und der genaue Einsatzzeitraum sind
+      unbekannt. Die Variante mit Welleneffekt wurde ebenfalls als Kopfbild
+      verwendet; Patrick bestätigt das aus eigener Erinnerung.
+    </p>
+    <div class="grid gap-8 sm:grid-cols-3">
+      {screenshots.map((screenshot) => (
+        <a
+          href={`/wp-content/old-images/redesign/${screenshot.file}`}
+          class="text-link hover:underline"
+        >
+          <figure>
+            <img
+              src={`/wp-content/old-images/redesign/${screenshot.file}`}
+              alt={screenshot.label}
+              loading="lazy"
+              decoding="async"
+              class="mb-2 max-h-40 w-auto max-w-full border border-border object-contain"
+            />
+            <figcaption class="text-sm">
+              {screenshot.label} – in voller Größe öffnen
+            </figcaption>
+          </figure>
+        </a>
+      ))}
+    </div>
+    <p class="mb-4 mt-4">
+      Die Daten stammen aus den Dateinamen und passen zu den sichtbaren
+      Beiträgen. Die helleren Fassungen sind Entwürfe der damaligen
+      „Re(De)Signation“. Sie belegen nicht, dass das Photo an diesen Tagen
+      dauerhaft verschwand.
+    </p>
+    <p class="mb-4">
+      Am 30. Oktober 2006 kündigt „Templatespielereien III: CSS-Geschraube“
+      regelmäßig wechselnde Headerbilder an. Der Beitrag „Ansätze“ vom 31. März
+      2007 verlinkt sogar eine eigene Erklärungsseite unter
+      die.schreibbloga.de/header-bilder. Diese Seite konnte bisher nicht
+      wiedergefunden werden; sie wäre die beste Spur zu weiteren Motiven.
+    </p>
+    <p>
+      Die „Designstudie“ von April 2009 zeigt eine gezeichnete Inselszene,
+      keinen belegten veröffentlichten Header. Sechs weitere erhaltene
+      Dateinamen – boxing-boy.jpg, elephant.jpg, flower-power.jpg,
+      metropolis.jpg, the-beach.jpg und water-and-sand.jpg – gehören zu später
+      als unbenutzt entfernten Bildern. Ob sie jemals im Blogkopf standen, ist
+      offen. Sie werden deshalb nicht als bestätigte Kopfbilder geführt.
+    </p>
+
+    <h2 class="mb-4 mt-10 text-2xl font-bold">Beiträge als Zeitzeugen</h2>
+    <p class="mb-4">
+      Diese Texte erzählen von Namensideen, Umbauten und dem Blog selbst. Eine
+      Absicht oder eine beiläufige Namensnennung ist noch kein Beleg für einen
+      vollzogenen Wechsel.
+    </p>
+    <ul class="list-disc space-y-2 pl-4">
+      {researchPosts.map((post) => (
+        <li>
+          <a href={post.url} class="text-link hover:underline">
+            {post.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4 text-sm text-muted-foreground">
+      Die Suche in den erhaltenen Beiträgen und Themen liefert kein
+      vollständiges Übergangsprotokoll. „Me now. Schnipp.“ handelt etwa von
+      einem Haarschnitt, nicht von einem Domainwechsel. Teile der ursprünglichen
+      Datenbank und die vollständige Bildrotation fehlen weiterhin.
+    </p>
+  </section>
 </PageLayout>
 
 <style>
@@ -181,7 +334,7 @@ const pageDescription = `${introText.replace(/\.$/, '')}: ${detailText}`;
   /* Image events keep a square badge -- the one shape distinction called
      out in scratch/IUMAS.md; the other three lanes differ by icon only. */
   .iumas-row--image .iumas-node {
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
   }
 
   .iumas-connector {

@@ -1,19 +1,21 @@
 [
   {
-    "from": null,
-    "note": "Auf einem alten Screenshot gefunden.",
-    "precision": "unknown",
+    "dateKind": "observation",
+    "from": "2006-10-22",
+    "note": "Im Buddha-Kopfbild auf einem Screenshot vom 22. Oktober 2006 sichtbar. Das Datum stammt aus dem Dateinamen; der Beginn der Verwendung ist unbekannt.",
+    "precision": "day",
     "source": {
-      "note": "Aus einem Screenshot in die Historie übernommen; spätere Übersetzungen ergänzt. Der ursprüngliche Einsatzzeitpunkt ist unbekannt.",
-      "reference": "5b665eab03c9eeb366349ed19b8dea070a16b478",
-      "type": "git"
+      "note": "Zeitgenössische Beiträge stützen die Datierung. Die Übersetzungen wurden später ergänzt.",
+      "type": "screenshot",
+      "url": "/wp-content/old-images/redesign/20061022-2.jpg"
     },
     "type": "subtitle",
     "value": "การก้าวช้าไม่ได้ทำให้คุณไปไม่ถึงจุดหมาย\\\n*Taking it slow doesn't mean you won't reach your destination.*\\\n*Langsam anzugehen bedeutet nicht, dass man sein Ziel nicht erreicht.*"
   },
   {
-    "from": null,
-    "precision": "unknown",
+    "dateKind": "observation",
+    "from": "2018-03-19",
+    "precision": "day",
     "source": {
       "note": "In der ersten Git-Version der Website-Konfiguration enthalten; der ursprüngliche Einsatzzeitpunkt ist unbekannt.",
       "reference": "ac64504edaa999146302ede12ff0aac78d0231bf",
@@ -57,19 +59,25 @@
   },
   {
     "from": null,
-    "note": "Aktuelle Domain. Frühere Domains (u. a. schreibbloga.de) werden noch nachgetragen.",
+    "note": "Aktuelle Domain, spätestens im Oktober 2007 in Gebrauch. Der genaue Umzugstermin ist nicht bekannt; frühere Domains und Titel sind als einzelne Belege eingetragen.",
     "precision": "unknown",
+    "source": {
+      "note": "Archivierte Startseite. Der Beitrag „Abonnement“ nennt am 7. Oktober 2007 bereits Samui Samui! und die Feed-Subdomain.",
+      "type": "wayback",
+      "url": "https://web.archive.org/web/20071011001118id_/http://samui-samui.de:80/"
+    },
     "type": "title",
     "value": "samui-samui.de"
   },
   {
     "alt": "Aktuelles Kopfbild des Blogs, in den Blogtitel eingeblendet.",
     "from": "2019-06-07",
-    "note": "Datum aus den EXIF-Metadaten der Bilddatei. Frühere Kopfbilder werden noch nachgetragen.",
+    "note": "Am 7. Juni 2019 im Git-Quellstand eingeführt; am 19. Juni in header-201906.jpg umbenannt. Die heutige Datei ist bytegleich. Der genaue Veröffentlichungstermin ist nicht belegt.",
     "precision": "day",
     "source": {
-      "note": "EXIF-Erstellungsdatum der Datei header-201906.jpg.",
-      "type": "other"
+      "note": "Commit „codestyle: new header image“. Das EXIF-Feld DateTime stammt aus GIMP und belegt kein ursprüngliches Aufnahmedatum.",
+      "reference": "7ebd0fbb9423cd7dfe33477af2c20952fd59c006",
+      "type": "git"
     },
     "type": "image",
     "value": "/assets/header/header-201906.jpg"
@@ -94,5 +102,184 @@
     },
     "type": "subtitle",
     "value": "Mehr über mein Leben auf Koh Samui, als vernünftigerweise nötig wäre."
+  },
+  {
+    "dateKind": "observation",
+    "from": "2005-01-08",
+    "note": "Datierte Umzugsankündigung auf dem alten Blog. Der neue Host kann bereits vorher erreichbar gewesen sein; „die“ ist eine Subdomain.",
+    "precision": "day",
+    "source": {
+      "note": "Der Beitrag „Fein säuberlich in Kisten verpackt“ vom 8. Januar 2005 verweist auf die neue Adresse.",
+      "type": "wayback",
+      "url": "https://web.archive.org/web/20050125152344id_/http://schreibblogade.de:80/"
+    },
+    "type": "title",
+    "value": "Umzug zu die.schreibbloga.de"
+  },
+  {
+    "dateKind": "observation",
+    "from": "2005-01-12",
+    "precision": "day",
+    "source": {
+      "note": "Archivierte Startseite des Inselblogs mit Beiträgen von Patrick Kollitsch.",
+      "type": "wayback",
+      "url": "https://web.archive.org/web/20050112024632id_/http://die.schreibbloga.de:80/"
+    },
+    "type": "title",
+    "value": "die schreibbloga.de - Inselpost"
+  },
+  {
+    "dateKind": "observation",
+    "from": "2005-01-12",
+    "precision": "day",
+    "source": {
+      "note": "Sichtbarer Untertitel des Inselblogs.",
+      "type": "wayback",
+      "url": "https://web.archive.org/web/20050112024632id_/http://die.schreibbloga.de:80/"
+    },
+    "type": "subtitle",
+    "value": "Neuigkeiten vom Inselleben"
+  },
+  {
+    "dateKind": "observation",
+    "from": "2005-02-04",
+    "note": "Fischergrube ist hier ein Projektportal, neben dem Blog und anderen Angeboten. Keine einfache durchgehende Weiterleitung zum Inselblog.",
+    "precision": "day",
+    "source": {
+      "note": "Projektübersicht mit Patrick Kollitschs Namensangabe und separatem Link zu schreibbloga.de.",
+      "type": "wayback",
+      "url": "https://web.archive.org/web/20050204200135id_/http://fischergrube.de:80/"
+    },
+    "type": "title",
+    "value": "Fischergrube-Productions"
+  },
+  {
+    "dateKind": "observation",
+    "from": "2006-10-22",
+    "note": "Titel und thailändischer Untertitel liegen über dem Buddha-Kopfbild. Der Wortwitz wird im Beitrag vom 21. September 2006 erklärt.",
+    "precision": "day",
+    "source": {
+      "note": "Datum aus dem Dateinamen; zeitgenössische Beiträge sind sichtbar.",
+      "type": "screenshot",
+      "url": "/wp-content/old-images/redesign/20061022-2.jpg"
+    },
+    "type": "title",
+    "value": "die schreiBBloga.de"
+  },
+  {
+    "alt": "Heller Ausschnitt eines sitzenden Buddha, mit einer Hand am Knie und der anderen im Schoß.",
+    "dateKind": "observation",
+    "from": "2006-10-22",
+    "note": "Im Screenshot sichtbar. Fotograf, Ort, Aufnahmedatum und erster oder letzter Einsatz sind unbekannt. Die spätere Löschung aus Git im Juni 2019 belegt keine Nutzung bis dahin.",
+    "precision": "day",
+    "source": {
+      "note": "Passende Originaldatei aus dem ersten Git-Commit ac64504edaa999146302ede12ff0aac78d0231bf wiederhergestellt.",
+      "type": "screenshot",
+      "url": "/wp-content/old-images/redesign/20061022-2.jpg"
+    },
+    "type": "image",
+    "value": "/assets/header/history/buddha-header.jpg"
+  },
+  {
+    "alt": "Variante des sitzenden Buddha mit einem kreisförmigen Welleneffekt am Oberkörper.",
+    "from": null,
+    "note": "Dieses Bild mit kreisförmigem Welleneffekt wurde als Kopfbild des Blogs verwendet. Der genaue Einsatzzeitraum ist nicht mehr bekannt.",
+    "precision": "unknown",
+    "source": {
+      "note": "Patrick bestätigt die Verwendung aus eigener Erinnerung. Die Originaldatei ist im Git-Commit ac64504edaa999146302ede12ff0aac78d0231bf als static/wp-content/old-images/header2.jpg erhalten.",
+      "type": "memory"
+    },
+    "type": "image",
+    "value": "/assets/header/history/buddha-header-ripple.jpg"
+  },
+  {
+    "dateKind": "observation",
+    "from": "2007-02-10",
+    "note": "Dies belegt weder das Ablaufdatum noch einen Eigentümerwechsel. Neuere Archivtreffer sind nicht automatisch Blogbelege.",
+    "precision": "day",
+    "source": {
+      "note": "Die archivierte Seite bietet die Domain zum Kauf an und ist nicht mehr der Blog.",
+      "type": "wayback",
+      "url": "https://web.archive.org/web/20070210115831id_/http://schreibblogade.de:80/"
+    },
+    "type": "title",
+    "value": "schreibblogade.de: zum Verkauf"
+  },
+  {
+    "dateKind": "observation",
+    "from": "2007-10-11",
+    "note": "Der Blog läuft unter samui-samui.de, die Feeds unter feeds.samui-samui.de. Der Beitrag „Abonnement“ vom 7. Oktober nennt Namen und Feed-Adresse bereits. Der genaue Start bleibt unbekannt.",
+    "precision": "day",
+    "source": {
+      "note": "Sichtbare Überschrift; der Dokumenttitel lautet Samui Samui!.",
+      "type": "wayback",
+      "url": "https://web.archive.org/web/20071011001118id_/http://samui-samui.de:80/"
+    },
+    "type": "title",
+    "value": "Samui Samui"
+  },
+  {
+    "dateKind": "observation",
+    "from": "2008-02-12",
+    "note": "„Leben auf Koh Samui“ steht im Dokumenttitel; daraus lässt sich kein sichtbarer Untertitel ableiten.",
+    "precision": "day",
+    "source": {
+      "note": "Sichtbare Hauptüberschrift mit Frage- und Ausrufezeichen.",
+      "type": "wayback",
+      "url": "https://web.archive.org/web/20080212065345id_/http://samui-samui.de/"
+    },
+    "type": "title",
+    "value": "Samui? Samui!"
+  },
+  {
+    "dateKind": "observation",
+    "from": "2011-05-12",
+    "note": "Der Dokumenttitel verwendet die Kurzform Samui?!. Sie ist nicht mit der sichtbaren Wortmarke gleichzusetzen.",
+    "precision": "day",
+    "source": {
+      "note": "Sichtbarer Titel des Blogs.",
+      "type": "wayback",
+      "url": "https://web.archive.org/web/20110512222915id_/http://samui-samui.de/"
+    },
+    "type": "title",
+    "value": "Samui? Samui!"
+  },
+  {
+    "dateKind": "observation",
+    "from": "2011-05-12",
+    "precision": "day",
+    "source": {
+      "note": "Sichtbarer Untertitel im Kopfbereich.",
+      "type": "wayback",
+      "url": "https://web.archive.org/web/20110512222915id_/http://samui-samui.de/"
+    },
+    "type": "subtitle",
+    "value": "Geschichten von der Insel"
+  },
+  {
+    "dateKind": "observation",
+    "from": "2014-02-09",
+    "precision": "day",
+    "source": {
+      "note": "Sichtbarer Untertitel im Kopfbereich.",
+      "type": "wayback",
+      "url": "https://web.archive.org/web/20140209150232id_/http://samui-samui.de/"
+    },
+    "type": "subtitle",
+    "value": "Über das Leben als Auswanderer auf Koh Samui, Thailand"
+  },
+  {
+    "alt": "Historisches Kopfbild mit einem Palmenhain.",
+    "dateKind": "observation",
+    "from": "2018-03-19",
+    "note": "Im ersten Git-Quellstand als Kopfbild eingerichtet. Am 7. Juni 2019 durch das heutige Elefantenbild ersetzt. Fotograf, Ort und ursprünglicher Einsatzbeginn sind unbekannt.",
+    "precision": "day",
+    "source": {
+      "note": "static/header.jpg; im damaligen Header-Stylesheet als Hintergrund des Titels eingebunden.",
+      "reference": "ac64504edaa999146302ede12ff0aac78d0231bf",
+      "type": "git"
+    },
+    "type": "image",
+    "value": "/assets/header/history/palms-header.jpg"
   }
 ]

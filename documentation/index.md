@@ -68,6 +68,7 @@
 * [About the author](features/about-author.md) documents the unlinked author-page draft, its indexing controls, and the later editorial launch checklist.
 * [Contact form](features/contact-form.md) documents contact-form rendering, the `/api/contact` Worker endpoint, its secrets, and Turnstile disclaimer styling.
 * [IUMAS](features/iumas.md) documents the four-lane title/subtitle/logo/image history graph at `/iumas/` (formerly `/taglines/`).
+* [IUMAS history research](features/iumas-history-research.md) records recovered header images, predecessor domains, archived title observations, and date/provenance limits.
 * [Interactive maps](features/maps.md) records the MapLibre/OpenFreeMap map stack and data contracts.
 * [Life timeline map](features/life-timeline.md) documents the experimental `/timeline/` animated life-timeline map, its sparse-year data schema, and the 2005 plane-journey animation.
 * [Life timeline authoring guide](features/life-timeline-authoring.md) is a copy-paste-driven guide to registering places and authoring real timeline entries (simple years, periods, multi-location years, journeys, the finale).
