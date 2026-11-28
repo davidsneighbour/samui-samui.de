@@ -329,6 +329,67 @@ test('the prototype exclamation spans both lines on hover and keyboard focus', a
     .toBe('1');
 });
 
+test('the first line grows to the second line size on hover and keyboard focus', async ({
+  page,
+}) => {
+  await page.goto('/tests/masthead-frame');
+  const bounds = (selector: string) =>
+    page.locator(selector).evaluate((element) => {
+      const shape = element as SVGGraphicsElement;
+      const box = shape.getBBox();
+      const matrix = shape.getScreenCTM()!;
+      const topLeft = new DOMPoint(box.x, box.y).matrixTransform(matrix);
+      const bottomRight = new DOMPoint(
+        box.x + box.width,
+        box.y + box.height,
+      ).matrixTransform(matrix);
+      return {
+        bottom: bottomRight.y,
+        left: topLeft.x,
+        right: bottomRight.x,
+        top: topLeft.y,
+      };
+    });
+  const height = (box: { bottom: number; top: number }) => box.bottom - box.top;
+  const question = '.masthead__word--question';
+  const answer = await bounds('.masthead__word--answer');
+  const before = await bounds(question);
+  expect(height(before) / height(answer)).toBeCloseTo(1.92645 / 2, 3);
+
+  await page.locator('.masthead__link').hover();
+  await expect
+    .poll(async () => height(await bounds(question)) / height(answer))
+    .toBeCloseTo(1, 3);
+  const grown = await bounds(question);
+  expect(grown.left).toBeCloseTo(answer.left, 1);
+  expect(grown.right).toBeCloseTo(answer.right, 1);
+  expect(grown.top).toBeCloseTo(before.top, 1);
+  expect(grown.bottom).toBeLessThan(answer.top);
+  await expect
+    .poll(async () => (await bounds('.masthead__exclamation')).left)
+    .toBeGreaterThan(grown.right);
+  const veil = await bounds('.masthead__question-veil');
+  for (const edge of ['bottom', 'left', 'right', 'top'] as const) {
+    expect(veil[edge]).toBeCloseTo(grown[edge], 1);
+  }
+
+  await page.mouse.move(0, 0);
+  await expect
+    .poll(async () => height(await bounds(question)) / height(before))
+    .toBeCloseTo(1, 3);
+  await page.locator('.masthead__link').focus();
+  await expect
+    .poll(async () => height(await bounds(question)) / height(answer))
+    .toBeCloseTo(1, 3);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect
+    .poll(async () => height(await bounds(question)) / height(before))
+    .toBeCloseTo(1, 3);
+  const veilAtRest = await bounds('.masthead__question-veil');
+  expect(veilAtRest.left).toBeCloseTo(before.left, 1);
+  expect(height(veilAtRest)).toBeCloseTo(height(before), 1);
+});
+
 test('only the homepage uses the unchanged masthead as its main heading', async ({
   page,
 }) => {

@@ -425,6 +425,35 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
       translate(-221.44646px, -23.80606px);
   }
 
+  /* "Samui?" letters grow to the scale-2 size of "Samui!" while the question
+     mark fades and the exclamation takes both lines. The top-left corner stays
+     fixed, so the left edge aligns with the second line and the top edge with
+     the enlarged exclamation. The resting value repeats the transform
+     attribute. */
+  .masthead__word--question {
+    transform: translate(294.30657px, 45.46975px) scale(1.92645);
+    transition: transform 700ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .masthead__link:focus-visible .masthead__word--question {
+    transform: translate(294.24px, 45.46975px) scale(2);
+  }
+
+  /* The <use> copy does not match the hover and focus selectors, so the veil
+     gets the same growth as a transform relative to the resting placement:
+     scale 2 / 1.92645 about the line's top-left corner. Both states use the
+     same function list, so the veil tracks the letters during the
+     transition. */
+  .masthead__question-veil {
+    transform: translate(294.30657px, 45.46975px) scale(1)
+      translate(-294.30657px, -45.46975px);
+  }
+
+  .masthead__link:focus-visible .masthead__question-veil {
+    transform: translate(294.24px, 45.46975px) scale(1.03818)
+      translate(-294.30657px, -45.46975px);
+  }
+
   .masthead__photo {
     transform-box: fill-box;
     transform-origin: center;
@@ -448,6 +477,15 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
     .masthead__link:hover .masthead__exclamation {
       transform: translate(758.2981px, 156.6px) scale(4.56773)
         translate(-221.44646px, -23.80606px);
+    }
+
+    .masthead__link:hover .masthead__word--question {
+      transform: translate(294.24px, 45.46975px) scale(2);
+    }
+
+    .masthead__link:hover .masthead__question-veil {
+      transform: translate(294.24px, 45.46975px) scale(1.03818)
+        translate(-294.30657px, -45.46975px);
     }
 
     .masthead__link:hover .masthead__photo {
@@ -484,6 +522,15 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
     .masthead__link:hover .masthead__exclamation {
       transform: translate(737.13293px, 219.08187px) scale(2)
         translate(-221.44646px, -23.80606px);
+    }
+    .masthead__link:focus-visible .masthead__word--question,
+    .masthead__link:hover .masthead__word--question {
+      transform: translate(294.30657px, 45.46975px) scale(1.92645);
+    }
+    .masthead__link:focus-visible .masthead__question-veil,
+    .masthead__link:hover .masthead__question-veil {
+      transform: translate(294.30657px, 45.46975px) scale(1)
+        translate(-294.30657px, -45.46975px);
     }
   }
 
