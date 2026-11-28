@@ -8,15 +8,6 @@
     "provider": "youtube",
     "url": "https://www.youtube.com/watch?v=_BM3zCMRPcw"
   },
-  "youtube:081NOLjBD3k": {
-    "availability": "unavailable",
-    "consecutiveFailures": 9,
-    "files": ["src/content/posts/2017/01/kinder-und-lehrertag/index.md"],
-    "id": "081NOLjBD3k",
-    "lastChecked": "2026-11-28T09:48:25.807Z",
-    "provider": "youtube",
-    "url": "https://www.youtube.com/watch?v=081NOLjBD3k"
-  },
   "youtube:3lOhzMGfnOo": {
     "availability": "unavailable",
     "consecutiveFailures": 9,
@@ -34,6 +25,15 @@
     "lastChecked": "2026-11-28T09:48:27.752Z",
     "provider": "youtube",
     "url": "https://www.youtube.com/watch?v=5v9dniq2N60"
+  },
+  "youtube:081NOLjBD3k": {
+    "availability": "unavailable",
+    "consecutiveFailures": 9,
+    "files": ["src/content/posts/2017/01/kinder-und-lehrertag/index.md"],
+    "id": "081NOLjBD3k",
+    "lastChecked": "2026-11-28T09:48:25.807Z",
+    "provider": "youtube",
+    "url": "https://www.youtube.com/watch?v=081NOLjBD3k"
   },
   "youtube:OHviopSflwc": {
     "availability": "unavailable",
