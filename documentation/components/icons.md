@@ -8,7 +8,7 @@ All icons render as inline SVG. No icon is loaded from another host.
 | --- | --- | --- |
 | `@lucide/astro` | Icons in Astro components (header, footer, weather, `iumas`, and others). | Astro components, rendered at build time. |
 | `lucide-react` | Icons inside React islands (`PlaybackControls.tsx`, the popup close button in `src/components/ui/map.tsx`). | `@lucide/astro` components cannot render inside React. |
-| `lucide` | Icon node data in browser scripts (`ThemeToggle.astro` passes `Moon` and `Sun` to morphicons) and in the footnote rehype plugin (`CornerLeftUp`). | Tree-shakable named exports: the browser bundle gets only the icons it imports. |
+| `lucide` | Icon node data in browser scripts (`ThemeToggle.astro` passes `Moon` and `Sun` to morphicons) and in the footnote rehype plugin (`Footprints`, `ClefTreble`, `EighthNote`, and `HalfNote` for the heading, `CornerLeftUp` for return links). | Tree-shakable named exports: the browser bundle gets only the icons it imports. |
 | `lucide-static` | Notice icons chosen by name in content (`src/utils/notices/icons.ts`). | Its `icon-nodes.json` holds exactly the 2,140 canonical kebab-case names. |
 | `simple-icons` | Brand logos: footer social links and the Dropbox link on `/kontakt/`, through `src/components/ui/BrandIcon.astro`. | Lucide has no brand logos. |
 

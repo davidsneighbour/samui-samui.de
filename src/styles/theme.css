@@ -833,12 +833,20 @@ p {
   line-height: 1.5;
 }
 
-.prose section[data-footnotes] .footnotes__heading::before {
-  width: 2rem;
-  height: 1px;
+/* "Fuß-Noten": footprints, treble clef, eighth note, and half note lead the
+   heading in the link colour. The group is decorative (aria-hidden). */
+.prose section[data-footnotes] .footnotes__icons {
+  display: inline-flex;
   flex-shrink: 0;
-  content: "";
-  background-color: var(--color-link);
+  align-items: center;
+  gap: 0.125rem;
+  color: var(--color-link);
+}
+
+.prose section[data-footnotes] .footnotes__icons svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
 }
 
 .prose section[data-footnotes] ol {

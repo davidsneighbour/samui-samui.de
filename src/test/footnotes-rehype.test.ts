@@ -1,4 +1,5 @@
 import { toHtml } from 'hast-util-to-html';
+import { ClefTreble, EighthNote, Footprints, HalfNote } from 'lucide';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
@@ -21,9 +22,25 @@ describe('post footnotes', () => {
       'First.[^src-example] Again.[^src-example]\n\n[^src-example]: [Source](https://example.com/article).',
     );
     expect(html).toContain('aria-labelledby="footnote-label"');
-    expect(html).toContain(
-      'class="footnotes__heading" id="footnote-label">Fußnoten</h2>',
+    expect(html).toMatch(
+      /class="footnotes__heading" id="footnote-label"><span aria-hidden="true" class="footnotes__icons">(<svg [^>]*>.*?<\/svg>){4}<\/span>Fußnoten<\/h2>/,
     );
+    const heading = html.slice(0, html.indexOf('</h2>'));
+    const rendered = [...heading.matchAll(/<svg [^>]*>(.*?)<\/svg>/g)].map(
+      (match) => match[1],
+    );
+    const expected = [Footprints, ClefTreble, EighthNote, HalfNote].map(
+      (icon) =>
+        toHtml(
+          icon.map(([tagName, properties]) => ({
+            children: [],
+            properties,
+            tagName,
+            type: 'element' as const,
+          })),
+        ),
+    );
+    expect(rendered).toEqual(expected);
     expect(html).not.toContain('sr-only');
     expect(html).toContain('href="https://example.com/article"');
     expect(html.match(/<li id=/g)).toHaveLength(1);
@@ -31,7 +48,8 @@ describe('post footnotes', () => {
     expect(html).toContain('href="#user-content-fnref-src-example-2"');
     expect(html).toContain('aria-label="Zurück zur Textstelle 1"');
     expect(html).toContain('aria-label="Zurück zur Textstelle 1-2"');
-    expect(html.match(/<svg /g)).toHaveLength(2);
+    // Four heading icons and two return icons.
+    expect(html.match(/<svg /g)).toHaveLength(6);
     expect(html).toContain('aria-hidden="true"');
     expect(html).toContain('d="M14 9 9 4 4 9"');
     expect(html).toContain('d="M20 20h-7a4 4 0 0 1-4-4V4"');
