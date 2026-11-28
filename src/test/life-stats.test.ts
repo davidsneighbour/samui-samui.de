@@ -1,4 +1,10 @@
-import { formatSamuiDaySentence, getSamuiDayNumber } from '@utils/life-stats';
+import {
+  formatPostAge,
+  formatSamuiDayClause,
+  formatSamuiDaySentence,
+  getPostCalendarDate,
+  getSamuiDayNumber,
+} from '@utils/life-stats';
 import { describe, expect, it } from 'vitest';
 
 describe('Samui day number', () => {
@@ -36,6 +42,48 @@ describe('Samui day sentence', () => {
     );
     expect(formatSamuiDaySentence(-6)).toBe(
       'Dieser Beitrag entstand 7 Tage vor der Ankunft auf Samui.',
+    );
+  });
+});
+
+describe('post age', () => {
+  it('words days, years, and their combinations in German', () => {
+    const today = '2026-11-28';
+    expect(formatPostAge('2026-11-28', today)).toBe('heute');
+    expect(formatPostAge('2026-11-27', today)).toBe('gestern');
+    expect(formatPostAge('2026-11-13', today)).toBe('vor 15 Tagen');
+    expect(formatPostAge('2025-11-29', today)).toBe('vor 364 Tagen');
+    expect(formatPostAge('2025-11-28', today)).toBe('vor einem Jahr');
+    expect(formatPostAge('2025-11-27', today)).toBe(
+      'vor einem Jahr und einem Tag',
+    );
+    expect(formatPostAge('2023-11-16', today)).toBe(
+      'vor 3 Jahren und 12 Tagen',
+    );
+    expect(formatPostAge('2005-01-07', today)).toBe(
+      'vor 21 Jahren und 325 Tagen',
+    );
+  });
+
+  it('counts a 29 February anniversary on 28 February in other years', () => {
+    expect(formatPostAge('2024-02-29', '2025-02-28')).toBe('vor einem Jahr');
+    expect(formatPostAge('2024-02-29', '2025-03-01')).toBe(
+      'vor einem Jahr und einem Tag',
+    );
+  });
+
+  it('returns nothing for a future post date or malformed input', () => {
+    expect(formatPostAge('2026-11-29', '2026-11-28')).toBeUndefined();
+    expect(formatPostAge('', '2026-11-28')).toBeUndefined();
+    expect(formatPostAge('2026-11-28', 'today')).toBeUndefined();
+  });
+
+  it('uses the Thailand calendar date of the post', () => {
+    expect(getPostCalendarDate(new Date('2012-01-24T17:31:43+00:00'))).toBe(
+      '2012-01-25',
+    );
+    expect(formatSamuiDayClause(7612)).toBe(
+      'Dieser Beitrag entstand an Tag 7.612 auf Samui',
     );
   });
 });

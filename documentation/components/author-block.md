@@ -21,4 +21,10 @@ The sentence has `data-pagefind-ignore`. The site indexes the whole page body, s
 
 The day number depends only on the post's date, so it builds deterministically. The rest of the life bar (total days, days on Samui) changes with the build day, as before.
 
+## How long ago
+
+The same sentence also says how long ago the post was written, for example "Dieser Beitrag entstand an Tag 686 auf Samui, also vor 20 Jahren und 4 Tagen." The wording is "heute", "gestern", "vor 15 Tagen", "vor einem Jahr", "vor einem Jahr und einem Tag", or "vor 3 Jahren und 12 Tagen". Years count from the post's date each year; a 29 February post has its anniversary on 28 February in other years.
+
+This part is written in the browser, not at build time. A build-time value would be wrong the day after each deploy and would change every post page on every build. The HTML holds only the post's Thailand calendar date (`data-post-age`) and the sentence without its full stop (`data-post-clause`), next to the plain sentence. The script in `SamuiLifeBar.astro` compares that date with today's date in Thailand time (`getPostCalendarDate()`) and replaces the text with the clause, ", also", a `<time datetime>` element from `formatPostAge()`, and a full stop. It runs on load and on `astro:page-load`. Without JavaScript, or when the device clock lies before the post date, the plain sentence stays.
+
 Visual details (marker size, colours, type sizes) are in DESIGN.md, "Author block life bar".

@@ -7,7 +7,9 @@ import { ScanSquare } from '@lucide/astro';
 import {
   formatNumberDE,
   formatPercentDE,
+  formatSamuiDayClause,
   formatSamuiDaySentence,
+  getPostCalendarDate,
 } from '@utils/life-stats';
 
 interface Props {
@@ -22,6 +24,11 @@ interface Props {
    * post pages. Adds a marker on the bar and a sentence below it.
    */
   postDay?: number | undefined;
+  /**
+   * The current post's date, set on single post pages. The browser adds how
+   * long ago that was ("vor 3 Jahren und 12 Tagen") to the post-day sentence.
+   */
+  postDate?: Date | undefined;
 }
 
 const {
@@ -32,7 +39,12 @@ const {
   hasSamuiMajority,
   daysUntilOrSinceSamuiMajority,
   postDay,
+  postDate,
 } = Astro.props;
+
+// Only the post's own calendar date goes into the HTML, so pages build
+// deterministically; the browser compares it with today's Thailand date.
+const postCalendarDate = postDate ? getPostCalendarDate(postDate) : undefined;
 
 // Days since birth on the post's day; the bar runs from birth (0 %) to today
 // (100 %), so the marker sits where the post falls in that span.
@@ -135,7 +147,43 @@ const majorityText = hasSamuiMajority
         stroke-width={2.5}
         aria-hidden="true"
       />
-      {formatSamuiDaySentence(postDay)}
+      <span
+        data-post-age={postCalendarDate}
+        data-post-clause={formatSamuiDayClause(postDay)}
+      >
+        {formatSamuiDaySentence(postDay)}
+      </span>
     </p>
   )}
 </div>
+
+<script>
+  import { formatPostAge, getPostCalendarDate } from '@utils/life-stats';
+
+  // Add "vor 3 Jahren und 12 Tagen" from the visitor's clock, in Thailand
+  // calendar days. A build-time value would go stale between deploys and
+  // change every page on every build, so the HTML holds only the post's
+  // date and the plain sentence. Without JavaScript, or with a clock before
+  // the post date, the plain sentence stays.
+  function showPostAge(): void {
+    const today = getPostCalendarDate(new Date());
+    for (const element of document.querySelectorAll<HTMLElement>(
+      '[data-post-age][data-post-clause]',
+    )) {
+      const postDate = element.dataset['postAge'] ?? '';
+      const age = formatPostAge(postDate, today);
+      if (!age) continue;
+      const time = document.createElement('time');
+      time.dateTime = postDate;
+      time.textContent = age;
+      element.replaceChildren(
+        `${element.dataset['postClause']}, also `,
+        time,
+        '.',
+      );
+    }
+  }
+
+  document.addEventListener('astro:page-load', showPostAge);
+  showPostAge();
+</script>

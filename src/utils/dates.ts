@@ -206,6 +206,27 @@ export function getDateDurationParts(
   };
 }
 
+/**
+ * Whole years plus the days since the last anniversary, for phrases such as
+ * "vor 3 Jahren und 12 Tagen". A 29 February start counts its anniversary on
+ * 28 February in other years, like the month arithmetic above.
+ */
+export function getYearDayDurationParts(
+  sinceDate: Date | string,
+  untilDate: Date | string = new Date(),
+): { years: number; days: number } {
+  const since = parseDateInput(sinceDate, 'sinceDate');
+  const until = parseDateInput(untilDate, 'untilDate');
+  const { years } = getDateDurationParts(since, until);
+  const anniversary = addUtcMonths(since, years * 12);
+  return {
+    days: Math.floor(
+      (until.valueOf() - anniversary.valueOf()) / millisecondsPerDay,
+    ),
+    years,
+  };
+}
+
 export function formatDateDuration({
   format,
   sinceDate,

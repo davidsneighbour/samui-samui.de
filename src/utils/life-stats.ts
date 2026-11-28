@@ -3,7 +3,7 @@
 // personal facts confirmed by Patrick, not editorial content -- do not infer
 // or adjust them from other sources such as src/data/life-timeline.json,
 // which is deliberately only year-precise for the map feature.
-import { getPostDateParts } from '@utils/dates';
+import { getPostDateParts, getYearDayDurationParts } from '@utils/dates';
 
 const MS_PER_DAY = 86_400_000;
 
@@ -29,15 +29,54 @@ export function getSamuiDayNumber(date: Date): number {
   );
 }
 
-/** German sentence for the article author block, e.g. "Dieser Beitrag entstand an Tag 7.612 auf Samui." */
-export function formatSamuiDaySentence(samuiDay: number): string {
+/** German clause for the article author block, e.g. "Dieser Beitrag entstand an Tag 7.612 auf Samui" (no full stop). */
+export function formatSamuiDayClause(samuiDay: number): string {
   if (samuiDay >= 1) {
-    return `Dieser Beitrag entstand an Tag ${formatNumberDE(samuiDay)} auf Samui.`;
+    return `Dieser Beitrag entstand an Tag ${formatNumberDE(samuiDay)} auf Samui`;
   }
   const daysBefore = 1 - samuiDay;
   const amount =
     daysBefore === 1 ? 'einen Tag' : `${formatNumberDE(daysBefore)} Tage`;
-  return `Dieser Beitrag entstand ${amount} vor der Ankunft auf Samui.`;
+  return `Dieser Beitrag entstand ${amount} vor der Ankunft auf Samui`;
+}
+
+/** German sentence for the article author block, e.g. "Dieser Beitrag entstand an Tag 7.612 auf Samui." */
+export function formatSamuiDaySentence(samuiDay: number): string {
+  return `${formatSamuiDayClause(samuiDay)}.`;
+}
+
+/** The post's Thailand calendar date as YYYY-MM-DD. */
+export function getPostCalendarDate(date: Date): string {
+  const { dayPadded, monthPadded, year } = getPostDateParts(date);
+  return `${year}-${monthPadded}-${dayPadded}`;
+}
+
+/**
+ * How long ago a post was written, in German: "heute", "gestern",
+ * "vor 15 Tagen", "vor einem Jahr", or "vor 3 Jahren und 12 Tagen".
+ * Both dates are Thailand calendar dates (YYYY-MM-DD). Returns undefined
+ * for malformed input and when the post date lies after `today` (for
+ * example a wrong device clock).
+ */
+export function formatPostAge(
+  postDate: string,
+  today: string,
+): string | undefined {
+  const calendarDate = /^\d{4}-\d{2}-\d{2}$/;
+  if (!calendarDate.test(postDate) || !calendarDate.test(today))
+    return undefined;
+  if (postDate > today) return undefined;
+  const { days, years } = getYearDayDurationParts(postDate, today);
+  if (years === 0) {
+    if (days === 0) return 'heute';
+    if (days === 1) return 'gestern';
+    return `vor ${formatNumberDE(days)} Tagen`;
+  }
+  const yearText =
+    years === 1 ? 'einem Jahr' : `${formatNumberDE(years)} Jahren`;
+  if (days === 0) return `vor ${yearText}`;
+  const dayText = days === 1 ? 'einem Tag' : `${formatNumberDE(days)} Tagen`;
+  return `vor ${yearText} und ${dayText}`;
 }
 
 export interface LifeStats {
