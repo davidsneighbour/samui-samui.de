@@ -91,9 +91,12 @@ const {
       );
     };
 
+    let currentTheme = 'dark';
+
     const applyTheme = (theme, persist = true) => {
       const nextTheme = theme === 'light' ? 'light' : 'dark';
       const isDark = nextTheme === 'dark';
+      currentTheme = nextTheme;
 
       root.classList.toggle('dark', isDark);
       root.dataset.theme = nextTheme;
@@ -130,6 +133,13 @@ const {
     };
 
     applyTheme(getStoredTheme(), false);
+
+    // This inline script runs once per session. A client-router swap copies
+    // the new page's <html> attributes (class="dark", no data-theme), so
+    // apply the current theme again before the new page is shown.
+    document.addEventListener('astro:after-swap', () =>
+      applyTheme(currentTheme, false),
+    );
   })();
 </script>
 

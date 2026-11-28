@@ -15,6 +15,8 @@ The button has no `aria-pressed`. A toggle button must keep the same label in bo
 
 The component script uses one processed module with delegated click handling and an `astro:page-load` resync because the site uses Astro view transitions. That keeps package imports available while still updating each newly swapped-in button after a page swap.
 
+The theme itself is applied by the inline script in `BaseHead.astro`, which runs once per session. A client-router swap copies the new page's `<html>` attributes (`class="dark"`, no `data-theme`), so that script listens for `astro:after-swap` and applies the current theme again before the new page is shown. Without it, a light theme fell back to dark after every client-side navigation until the next full load.
+
 Morphicons is configured with `reducedMotion="user"` so visitors who request reduced motion receive the library's reduced-motion behavior instead of the full spring morph.
 
 ## Hover and focus cue
