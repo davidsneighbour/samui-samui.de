@@ -18,6 +18,7 @@ import {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { localiseMapLabels } from './map-language';
 
 MapLibreGL.setWorkerUrl(mapLibreWorkerUrl);
 
@@ -198,12 +199,18 @@ export const MapCanvas = forwardRef<MapRef, MapProps>(function MapCanvas(
       if (!hasLoadedOnce) setHasError(true);
     };
 
+    // `style.load` fires for the first style and again after every
+    // `setStyle()` (theme switch), which replaces the label layers.
+    const styleLoadHandler = () => localiseMapLabels(map);
+
+    map.on('style.load', styleLoadHandler);
     map.on('load', loadHandler);
     map.on('move', moveHandler);
     map.on('error', errorHandler);
     setMapInstance(map);
 
     return () => {
+      map.off('style.load', styleLoadHandler);
       map.off('load', loadHandler);
       map.off('move', moveHandler);
       map.off('error', errorHandler);

@@ -10,6 +10,10 @@ When the map island unmounts (for example on a view-transition navigation away f
 
 Import MapLibre through a namespace import (`import * as MapLibreGL from 'maplibre-gl'`) plus type-only named imports. MapLibre 6 no longer exposes the old default export shape used by earlier versions. The component also imports `maplibre-gl/dist/maplibre-gl-worker.mjs?url` and passes it to `MapLibreGL.setWorkerUrl()` so Vite serves a real module-worker asset instead of relying on MapLibre's default `import.meta.url` worker lookup inside an optimized dependency.
 
+## Map label language
+
+All interactive maps show German place names. The hosted OpenFreeMap "liberty" style labels features with English names (`name_en`) and adds the native script for non-Latin names. After every style load (`style.load`, which also fires after the theme switch calls `setStyle()`), `MapCanvas` calls `localiseMapLabels()` from `src/components/ui/map-language.ts`. It replaces the `text-field` of every symbol layer that shows a name with `["coalesce", ["get", "name:de"], ["get", "name_de"], ["get", "name:latin"], ["get", "name"]]`: the German name from the OpenMapTiles data, then the Latin-script name, then the local name. Layers that show other values, such as road numbers, keep their expression. This needs no extra request; it only uses fields that are already in the vector tiles.
+
 Map coordinates in data files are stored as named `latitude` and `longitude` fields, but MapLibre calls must always receive coordinates in `[longitude, latitude]` order.
 
 Example:
