@@ -43,13 +43,12 @@ describe('footer build byline', () => {
   });
 
   it('keeps an unpublished development hash as text without broken links', async () => {
-    delete info.releaseTag;
     info.commitPublished = false;
     info.versionLabel = 'v2.4.1-dev';
     const html = await renderByline();
     expect(html).toContain('v2.4.1-dev');
     expect(html).toContain('a7f3c2e');
-    expect(html).not.toContain('/releases/tag/');
+    expect(html).toContain('/releases/tag/v2.4.1');
     expect(html).not.toContain('/commit/');
   });
 

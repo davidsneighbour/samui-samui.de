@@ -69,11 +69,14 @@ describe('build provenance', () => {
     writeFileSync(join(directory, 'source.txt'), 'release');
     commit();
     git('tag', 'v2.4.1');
+    git('remote', 'add', 'origin', `${REPOSITORY_URL}.git`);
+    git('update-ref', 'refs/remotes/origin/main', 'HEAD');
     writeFileSync(join(directory, 'source.txt'), 'next change');
     const hash = commit();
     expect(readBuildInfo(directory, '2.4.1')).toEqual({
       commitHash: hash,
       commitPublished: false,
+      releaseTag: 'v2.4.1',
       version: '2.4.1',
       versionLabel: 'v2.4.1-dev',
     });

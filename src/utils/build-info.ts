@@ -29,6 +29,28 @@ export function readBuildInfo(
       timeout: 2000,
     }).trim();
 
+  const isPublished = (ref: string): boolean => {
+    try {
+      const origin = git('remote', 'get-url', 'origin')
+        .replace(/^git@github\.com:/, 'https://github.com/')
+        .replace(/\.git$/, '');
+      return (
+        origin === REPOSITORY_URL &&
+        git(
+          'for-each-ref',
+          `--contains=${ref}`,
+          '--format=%(refname)',
+          'refs/remotes/origin/',
+        ).length > 0
+      );
+    } catch {
+      return false;
+    }
+  };
+  const releaseTag = `v${packageVersion}`;
+  // Release notes describe the package version even when HEAD has moved on.
+  if (isPublished(`refs/tags/${releaseTag}`)) info.releaseTag = releaseTag;
+
   try {
     const hash = git('rev-parse', '--verify', 'HEAD');
     if (!/^[a-f0-9]{40}$/.test(hash)) return info;
@@ -39,24 +61,11 @@ export function readBuildInfo(
     info.commitHash = hash;
     // Only link commits known in the public origin's remote-tracking refs.
     // Unpushed local builds must not produce a GitHub 404.
-    info.commitPublished = false;
-    const origin = git('remote', 'get-url', 'origin')
-      .replace(/^git@github\.com:/, 'https://github.com/')
-      .replace(/\.git$/, '');
-    info.commitPublished =
-      origin === REPOSITORY_URL &&
-      git(
-        'for-each-ref',
-        `--contains=${hash}`,
-        '--format=%(refname)',
-        'refs/remotes/origin/',
-      ).length > 0;
-    const releaseTag = `v${packageVersion}`;
+    info.commitPublished = isPublished(hash);
     if (
       info.commitPublished &&
       git('tag', '--points-at', 'HEAD').split('\n').includes(releaseTag)
     ) {
-      info.releaseTag = releaseTag;
       info.versionLabel = releaseTag;
     }
   } catch {
