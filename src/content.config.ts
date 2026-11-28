@@ -124,6 +124,11 @@ const posts = defineCollection({
       orte: z.array(reference('orte')).default([]),
       personen: z.array(reference('personen')).default([]),
       publisher: publisherFrontmatter,
+      // Hand-picked "Verwandte Beiträge", shown before the automatic
+      // taxonomy matches (documentation/features/related-posts.md). Post
+      // IDs are folder paths such as 2006/11/fu-noi. reference() does not
+      // check that the post exists; src/utils/related-posts-manual.ts does.
+      related: z.array(reference('posts')).max(4).default([]),
       relevance: z
         .enum(['enduring', 'contextual', 'moment', 'ephemeral'])
         .optional(),

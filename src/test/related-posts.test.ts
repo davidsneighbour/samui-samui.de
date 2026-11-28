@@ -1,6 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { describe, expect, it } from 'vitest';
 import { createRelatedPostLookup } from '../utils/related-posts';
+import { manualRelatedIssues } from '../utils/related-posts-manual';
 
 function post(
   id: string,
@@ -16,6 +17,7 @@ function post(
       options: { featured: true },
       orte: [],
       personen: [],
+      related: [],
       themen: [],
       title: id,
       ...data,
@@ -79,5 +81,71 @@ describe('related posts', () => {
     ]);
     expect(posts).toEqual(original);
     expect(createRelatedPostLookup(posts)(post('untagged'))).toEqual([]);
+  });
+
+  it('shows frontmatter entries first, in order, and fills the rest with taxonomy matches', () => {
+    const current = post('current', {
+      related: ['manual-b', { collection: 'posts', id: 'manual-a' }],
+      themen: ['topic'],
+    });
+    const posts = [
+      current,
+      post('manual-a'),
+      post('manual-b', { themen: ['topic'] }),
+      ...['t1', 't2', 't3'].map((id) => post(id, { themen: ['topic'] })),
+    ];
+    expect(createRelatedPostLookup(posts)(current).map((p) => p.id)).toEqual([
+      'manual-b',
+      'manual-a',
+      't1',
+      't2',
+    ]);
+  });
+
+  it('fails the build for an invalid frontmatter entry', () => {
+    const relic = post('relic', {
+      relic: { reason: 'lost-content', reviewed: new Date(), status: 'relic' },
+    });
+    for (const related of [['missing'], ['current'], ['relic']]) {
+      const current = post('current', { related });
+      expect(() => createRelatedPostLookup([current, relic])(current)).toThrow(
+        /Related posts: 1 issue/,
+      );
+    }
+  });
+});
+
+describe('related posts frontmatter rules', () => {
+  const posts = new Map([
+    ['2006/11/fu-noi', { relic: false }],
+    ['2006/11/other', { relic: false }],
+    ['2005/01/relic', { relic: true }],
+  ]);
+
+  it('accepts existing, distinct, promotable post IDs', () => {
+    expect(
+      manualRelatedIssues('2006/11/fu-noi', ['2006/11/other'], posts),
+    ).toEqual([]);
+  });
+
+  it('reports unknown, self, repeated, relic, and too many entries', () => {
+    const issues = manualRelatedIssues(
+      '2006/11/fu-noi',
+      [
+        '2006/11/other',
+        '2006/11/other',
+        '2006/11/fu-noi',
+        '2005/01/relic',
+        'fu-noi',
+      ],
+      posts,
+    );
+    expect(issues.map((issue) => issue.message)).toEqual([
+      'lists 5 related posts; the maximum is 4',
+      'is listed more than once',
+      'is the post itself',
+      'is a digital relic',
+      expect.stringContaining('is not a post ID'),
+    ]);
   });
 });

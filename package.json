@@ -158,9 +158,10 @@
     "thumbnails:fetch": "node src/scripts/content/fetch-video-thumbnails.ts",
     "thumbnails:verify": "node src/scripts/content/fetch-video-thumbnails.ts --verify",
     "upgrade": "npx @astrojs/upgrade",
-    "validate": "npm run validate:package && npm run validate:content && npm run validate:taxonomies && npm run validate:worker",
+    "validate": "npm run validate:package && npm run validate:content && npm run validate:taxonomies && npm run validate:related-posts && npm run validate:worker",
     "validate:content": "astro check",
     "validate:package": "node src/packages/generate-package.ts --check",
+    "validate:related-posts": "node src/scripts/validate-related-posts.ts",
     "validate:taxonomies": "node src/scripts/validate-taxonomies.ts",
     "validate:worker": "wrangler types src/workers/api/worker-configuration.d.ts --check && tsc --project src/workers/api/tsconfig.json"
   },
