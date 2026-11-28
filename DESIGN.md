@@ -455,6 +455,10 @@ Every keyboard focus uses one two-tone indicator: a 2px `ring-contrast` cream ba
 
 ## Components
 
+### Footer build byline
+
+The signature "Auf Samui entwickelt." inherits the footer's 14px `body-sm` text and `foreground/70` colour. A decorative Lucide palm and Simple Icons GitHub logo use the existing 16px icon size and `currentColor`. The version uses weight 600 (`font-semibold`); the seven-character commit hash deliberately uses the system monospace stack (`font-mono`) for source identifiers. A middle dot separates the tagline from the build details, and a slash separates version and hash when the hash is available. The line uses the existing 12px top spacing (`mt-3`), 6px horizontal gap (`gap-x-1.5`), and 4px wrapping gap (`gap-y-1`). The version/hash group stays together while the overall line wraps naturally. Links use `link` on hover, an underline, and the shared two-tone focus indicator. There are no badges, surfaces, borders, or added motion. See [Footer](documentation/components/footer.md#build-byline) for build provenance and fallback rules.
+
 ### Back-to-top button
 
 A floating 44px square in the bottom-right corner (16px inset, 32px from `sm`, inside the safe area) with the base radius. It inverts the page colours: `foreground` fill, `background` icon, and a 2px `background` border. Content alternates between `background` and `card`; the fill contrasts with `background` and the border with `card`, so the edge stays visible on both without a shadow. This border is the documented way to separate a floating control from the page; do not add a `box-shadow`. Hover uses the `primary` fill with `primary-foreground`. It stays at `z-index: 30`, below the sticky navigation and tooltips. On touch devices it shows only while the visitor scrolls up or near the end of the page, so it does not cover text while reading. From a section marked with `data-back-to-top-start` (the homepage's "Weitere aktuelle Beiträge") downwards it always shows. See [Back-to-top button](documentation/components/back-to-top.md).

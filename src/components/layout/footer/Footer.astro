@@ -2,11 +2,11 @@
 import Analytics from '@components/features/analytics/Analytics.astro';
 import WeatherWidget from '@components/features/weather/WeatherWidget.astro';
 import BackToTop from '@components/layout/footer/BackToTop.astro';
+import BuildByline from '@components/layout/footer/BuildByline.astro';
 import BrandIcon from '@components/ui/BrandIcon.astro';
 import Tooltip from '@components/ui/tooltip.astro';
 import { SOCIAL_NETWORKS } from '@config/social';
 import { Copyright, Landmark, Scale, Volume2, VolumeX } from '@lucide/astro';
-import { version } from '../../../../package.json';
 
 interface Props {
   // Opt out of the weather widget for pages that intentionally render no
@@ -17,9 +17,6 @@ interface Props {
 
 const { hideWeather = false } = Astro.props as Props;
 const today = new Date();
-// The released version: release-it bumps package.json before the deploy
-// builds, and the deploy checks that dist/ carries this exact value.
-const releaseUrl = `https://github.com/davidsneighbour/samui-samui.de/releases/tag/v${version}`;
 ---
 
 {!hideWeather && <WeatherWidget />}
@@ -190,17 +187,7 @@ const releaseUrl = `https://github.com/davidsneighbour/samui-samui.de/releases/t
       Kommentarrichtlinien
     </a>
   </nav>
-  <p
-    class="mt-3 text-xs"
-    data-site-version={version}
-  >
-    <a
-      href={releaseUrl}
-      class="hover:text-link hover:underline"
-    >
-      Version {version}
-    </a>
-  </p>
+  <BuildByline />
 </footer>
 
 <!-- data-astro-rerun: rebinds the click listener on every view-transition

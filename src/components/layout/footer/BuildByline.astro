@@ -1,0 +1,63 @@
+---
+import BrandIcon from '@components/ui/BrandIcon.astro';
+import { TreePalm } from '@lucide/astro';
+import { buildInfo, REPOSITORY_URL } from '@utils/build-info';
+import { siGithub } from 'simple-icons';
+
+const { version, versionLabel, releaseTag, commitHash, commitPublished } =
+  buildInfo;
+const linkClass = 'hover:text-link hover:underline focus-visible:focus-ring';
+---
+
+<p
+  class="mt-3 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1"
+  data-site-version={version}
+>
+  <span class="inline-flex items-center gap-1.5">
+    <TreePalm
+      aria-hidden="true"
+      class="size-4 shrink-0"
+    />
+    Auf Samui entwickelt.
+  </span>
+  <span aria-hidden="true">·</span>
+  <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+    {releaseTag ? (
+      <a
+        href={`${REPOSITORY_URL}/releases/tag/${releaseTag}`}
+        aria-label={`Versionshinweise zu ${version} auf GitHub`}
+        class:list={[linkClass, 'font-semibold']}
+      >
+        {versionLabel}
+      </a>
+    ) : (
+      <span class="font-semibold">{versionLabel}</span>
+    )}
+    {commitHash && (
+      <>
+        <span aria-hidden="true">/</span>
+        {commitPublished ? (
+          <a
+            href={`${REPOSITORY_URL}/commit/${commitHash}`}
+            aria-label="Quellcode dieses Builds auf GitHub"
+            class:list={[linkClass, 'font-mono']}
+          >
+            {commitHash.slice(0, 7)}
+          </a>
+        ) : (
+          <span class="font-mono">{commitHash.slice(0, 7)}</span>
+        )}
+      </>
+    )}
+    <a
+      href={REPOSITORY_URL}
+      aria-label="Projekt auf GitHub"
+      class:list={[linkClass, 'inline-flex items-center']}
+    >
+      <BrandIcon
+        icon={siGithub}
+        class="size-4 shrink-0"
+      />
+    </a>
+  </span>
+</p>

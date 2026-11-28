@@ -138,7 +138,7 @@ To check an origin directly, for example a local Apache serving `dist/`: `npm ru
 
 ## Version check
 
-The footer shows the release version from `package.json` (see [Footer](../components/footer.md#version-marker)). To make sure the live site never shows a different version:
+The footer byline uses the package version and local Git metadata from the built checkout (see [Footer](../components/footer.md#build-byline)). Release builds link to their matching release; development builds show an explicit development suffix. To make sure the live site never shows a different package version:
 
 * `npm run deploy -- --release` runs release-it before the build, so the build contains the new version.
 * `--release` together with `--skip-build` is refused, because a reused `dist/` would still show the old version.
