@@ -327,8 +327,10 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
   import { getInstanceManager } from '@pagefind/component-ui';
   import { trackPagefindSearch } from '@scripts/analytics/track-pagefind-search';
   import { installStickyNavigation } from '@scripts/header-navigation';
+  import { installMastheadPointerMemory } from '@scripts/masthead-pointer';
 
   installStickyNavigation();
+  installMastheadPointerMemory();
 
   trackPagefindSearch(getInstanceManager().getInstance('default'));
 </script>
@@ -471,32 +473,39 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .masthead__link:hover .masthead__question-mark {
+    .masthead__link:hover .masthead__question-mark,
+    .masthead__link[data-pointer-over] .masthead__question-mark {
       opacity: 0;
     }
-    .masthead__link:hover .masthead__exclamation {
+    .masthead__link:hover .masthead__exclamation,
+    .masthead__link[data-pointer-over] .masthead__exclamation {
       transform: translate(758.2981px, 156.6px) scale(4.56773)
         translate(-221.44646px, -23.80606px);
     }
 
-    .masthead__link:hover .masthead__word--question {
+    .masthead__link:hover .masthead__word--question,
+    .masthead__link[data-pointer-over] .masthead__word--question {
       transform: translate(294.24px, 45.46975px) scale(2);
     }
 
-    .masthead__link:hover .masthead__question-veil {
+    .masthead__link:hover .masthead__question-veil,
+    .masthead__link[data-pointer-over] .masthead__question-veil {
       transform: translate(294.24px, 45.46975px) scale(1.03818)
         translate(-294.30657px, -45.46975px);
     }
 
-    .masthead__link:hover .masthead__photo {
+    .masthead__link:hover .masthead__photo,
+    .masthead__link[data-pointer-over] .masthead__photo {
       transform: translate(-8px, -3px) scale(1.04);
     }
 
-    .masthead__link:hover .masthead__dusk {
+    .masthead__link:hover .masthead__dusk,
+    .masthead__link[data-pointer-over] .masthead__dusk {
       opacity: 0.55;
     }
 
-    .masthead__link:hover .masthead__question-veil {
+    .masthead__link:hover .masthead__question-veil,
+    .masthead__link[data-pointer-over] .masthead__question-veil {
       opacity: 0.35;
     }
   }
@@ -515,20 +524,24 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
 
   @media (prefers-reduced-motion: reduce) {
     .masthead__link:focus-visible .masthead__question-mark,
-    .masthead__link:hover .masthead__question-mark {
+    .masthead__link:hover .masthead__question-mark,
+    .masthead__link[data-pointer-over] .masthead__question-mark {
       opacity: 1;
     }
     .masthead__link:focus-visible .masthead__exclamation,
-    .masthead__link:hover .masthead__exclamation {
+    .masthead__link:hover .masthead__exclamation,
+    .masthead__link[data-pointer-over] .masthead__exclamation {
       transform: translate(737.13293px, 219.08187px) scale(2)
         translate(-221.44646px, -23.80606px);
     }
     .masthead__link:focus-visible .masthead__word--question,
-    .masthead__link:hover .masthead__word--question {
+    .masthead__link:hover .masthead__word--question,
+    .masthead__link[data-pointer-over] .masthead__word--question {
       transform: translate(294.30657px, 45.46975px) scale(1.92645);
     }
     .masthead__link:focus-visible .masthead__question-veil,
-    .masthead__link:hover .masthead__question-veil {
+    .masthead__link:hover .masthead__question-veil,
+    .masthead__link[data-pointer-over] .masthead__question-veil {
       transform: translate(294.30657px, 45.46975px) scale(1)
         translate(-294.30657px, -45.46975px);
     }

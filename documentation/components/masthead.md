@@ -35,6 +35,14 @@ When a visitor hovers the home link with a fine pointer, or focuses it with the 
 
 The alpha `mask` sits on a `<g>` that wraps the photograph and the dusk rectangle, not on the `<image>`. A mask on a transformed element moves with that element, which would shift the cut-out shapes together with the photograph. An alpha mask supports a real opacity fade of the question-mark cut-out, which a clip path does not. The effect uses only `transform` and `opacity`; Safari does not support CSS `filter` on SVG child elements. Touch devices get no hover state. The global reduced-motion rule in `theme.css` makes the change instant.
 
+### Cursor already on the masthead
+
+Browsers recompute `:hover` only on the next pointer event. Without help, a masthead that appears under a cursor that does not move stays at rest. This happens after a click on the masthead itself: the homepage does not use `<ClientRouter />`, so the click is a full page load, and a new document does not know where the cursor is. It also happens after a reload.
+
+`src/scripts/masthead-pointer.ts` (installed from `Header.astro`) keeps the last mouse position in memory. On `pagehide` it writes that position, the viewport size, and a timestamp to `sessionStorage` under `samui-masthead-pointer`. The next document reads the entry once and deletes it. It uses the position only when the entry is at most 10 seconds old and the viewport size is the same. After two animation frames, so that the resting state renders first and the CSS transition plays, the script checks `document.elementFromPoint()`. If the position is on the masthead link, it sets `data-pointer-over`, which the CSS treats like `:hover` inside the fine-pointer media query and in the reduced-motion reset. The first `pointermove` removes the attribute, and the browser's own hover state takes over. The same check runs on `astro:page-load` after client-router swaps; there Chromium usually updates `:hover` itself, and the check then does nothing. Touch and pen input clear the remembered position. A cursor that leaves the window clears it too.
+
+The privacy policy lists this `sessionStorage` entry in its browser-storage list. A change to the entry's contents or lifetime MUST update that text in the same change.
+
 ## Development preview
 
 The dev server exposes `/tests/masthead` for visual checks. It shows boxed iframe previews at common viewport widths, so each preview has its own media query environment. The frame URL is `/tests/masthead-frame`.

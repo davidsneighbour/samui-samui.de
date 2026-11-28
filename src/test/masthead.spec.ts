@@ -390,6 +390,36 @@ test('the first line grows to the second line size on hover and keyboard focus',
   expect(height(veilAtRest)).toBeCloseTo(height(before), 1);
 });
 
+test('a page swap under a still cursor plays the masthead hover response', async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 900, width: 1280 });
+  await page.goto('/kontakt/');
+  const link = page.locator('.masthead__link');
+  const scale = () =>
+    page
+      .locator('.masthead__word--question')
+      .evaluate(
+        (element) => new DOMMatrix(getComputedStyle(element).transform).a,
+      );
+  const box = await link.boundingBox();
+  if (!box) throw new Error('Expected a visible masthead link.');
+  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height / 2);
+  await link.click();
+  await page.waitForURL('/');
+  await expect(link).toHaveAttribute('data-pointer-over', '');
+  await expect.poll(scale).toBeCloseTo(2, 3);
+  await page.mouse.move(0, 0);
+  await expect(link).not.toHaveAttribute('data-pointer-over');
+  await expect.poll(scale).toBeCloseTo(1.92645, 3);
+
+  await page.locator('[data-navigation-links] a[href="/kontakt/"]').click();
+  await page.waitForURL('/kontakt/');
+  await page.waitForTimeout(300);
+  await expect(link).not.toHaveAttribute('data-pointer-over');
+  expect(await scale()).toBeCloseTo(1.92645, 3);
+});
+
 test('only the homepage uses the unchanged masthead as its main heading', async ({
   page,
 }) => {
