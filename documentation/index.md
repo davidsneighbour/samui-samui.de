@@ -4,6 +4,7 @@
 ## Components
 
 * [Analytics](components/analytics.md) links the official Matomo JavaScript and HTTP Tracking API references used by `Analytics.astro`.
+* [Author block](components/author-block.md) documents the article author block, its life bar, and the "Tag X auf Samui" marker for the post's date.
 * [Blog list previews](components/blog-list-previews.md) documents rendered HTML excerpts and featured-card behavior in `BlogList.astro`.
 * [Component structure](components/structure.md) defines the topic-based `src/components/` folder layout.
 * [Currency amounts](components/currency.md) documents explicit THB/EUR authoring, shared reference-rate caching, privacy, and legacy migration.

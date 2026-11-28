@@ -21,6 +21,6 @@ Rules for that work:
 * The page is thematic and narrative, not a CV. The chronology belongs to `/timeline/`; the About page does not repeat it year by year.
 * A timeline teaser derives its data from `src/data/life-timeline.json` and `src/data/map-points.json`. There is no second chronology dataset. Do not embed `/timeline/` (no iframe, no full player) and do not load MapLibre on the About page.
 * The timeline intentionally starts in 1974, one year before the birth year 1975 (`AUTHOR_BIRTH_DATE` in `src/utils/life-stats.ts`), so that it opens with a moment "before" the author.
-* The article author block stays short and is authored separately in `src/content/sitewide/authorfooter/`.
+* The article author block stays short and is authored separately in `src/content/sitewide/authorfooter/`; see [Author block](../components/author-block.md).
 * Do not render unfinished sections as placeholder content.
 * Tone: first person, dry humour, specific rather than generic, personal rather than promotional. Avoid "passionate about", "my journey", "digital nomad", and paradise clichés that are not deliberately undercut. The footer line "Dipl. Ing. (FH), soviel Zeit muss sein" is the tonal benchmark.

@@ -12,7 +12,11 @@ lastmod: 2023-09-10T22:19:20+07:00
 ---
 
 import SamuiLifeBar from '@components/content/SamuiLifeBar.astro';
-import { formatNumberDE, getLifeStats } from '@utils/life-stats';
+import {
+  formatNumberDE,
+  getLifeStats,
+  getSamuiDayNumber,
+} from '@utils/life-stats';
 
 export const stats = getLifeStats();
 
@@ -31,4 +35,5 @@ Er schreibt hier auf [Samui? Samui!](https://samui-samui.de/) über das ganz all
   samuiSharePercent={stats.samuiSharePercent}
   hasSamuiMajority={stats.hasSamuiMajority}
   daysUntilOrSinceSamuiMajority={stats.daysUntilOrSinceSamuiMajority}
+  postDay={props.postDate ? getSamuiDayNumber(props.postDate) : undefined}
 />

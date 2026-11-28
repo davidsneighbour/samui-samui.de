@@ -578,6 +578,12 @@ The `/timeline/` map draws its markers from named styles in `src/config/life-tim
 
 Without a style, a marker keeps its earlier look: a 16px `primary` dot with a 6px `primary-foreground` centre, `muted` for the `context` role, and the endless ping on the present-day finale. A style overrides only the parts it sets. Every marker sits in a 32px button that carries the accessible name, so icons and effects are decorative and never the only carrier of information.
 
+### Author block life bar
+
+The article author block ends with a proportional life bar (`src/components/content/SamuiLifeBar.astro`): a 10px fully rounded track in `muted`, with segments for the days before Samui (`muted-foreground` at 40%), the days still needed for a Samui majority (`primary` at 40%), and the days on Samui (`primary`). A 1px `card-foreground` line at 50% opacity marks the halfway point. The labels below use the 12px `label-xs` size in `muted-foreground`, with the Samui values in `card-foreground`.
+
+On single post pages, a 2px `card-foreground` marker at full opacity shows the post's date on the bar. It is fully rounded and reaches 4px above and below the track, so it reads as different from the thinner, fainter halfway line. A sentence below the labels names the day ("Dieser Beitrag entstand an Tag 7.612 auf Samui."), in the 14px `body-sm` size at medium weight in `card-foreground`, led by an inline 2px by 16px copy of the marker that ties the sentence to the bar. The bar is decorative (`aria-hidden`); the sentence carries the information. No new colour, size, or radius token is involved.
+
 ## Do's and don'ts
 
 * **Do** treat the live site
