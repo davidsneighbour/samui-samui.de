@@ -33,7 +33,7 @@ The [suspected relic guidance in `ss-review`](../ss-review/SKILL.md#suspected-di
 * Read the whole post: frontmatter (`cover`, `relic`, `themen`, `publisher`) and every body embed (`<dnb-youtube videoid="…">`, `<dnb-vimeo videoid="…">`).
 * Read the `video-media.json` entry: last known title, author, description, publication date, and the cached thumbnail path.
 * Check whether a poster exists under `src/assets/images/video-thumbnails/<provider>/`.
-* Read the post history with `git log --follow -p -- <file>` for earlier captions, titles, or links to the video.
+* Read the post history with `git log --follow -p -- <file>` for earlier captions, titles, or links to the video. Many covers were body embeds before the July 2026 cover migration; note where the video originally sat. Old WordPress versions may also name a local preview image (`/wp-content/imagecache/<id>-hqdefault.jpg`), which is worth a CDX lookup.
 * Note what the post text says about the video, and which claims depend on it.
 
 ### 1.3 Confirm the status once
@@ -127,11 +127,11 @@ Start only after the owner chose an option for the item from step 1. An instruct
 * Never write the literal `<dnb-youtube` or `<dnb-vimeo` tag inside a preserved comment. The reference parser (`src/utils/video-references.ts`) matches those tags anywhere in the file, including in comments. Describe the old embed in words, or write the frontmatter form (`cover:` / `type:` / `video:`), which the parser reads only from the real frontmatter.
 * Public wording is German. Explain in one or two plain sentences what was there and where to find it now, for example: "Hier war ursprünglich ein Video … eingebunden. Es ist auf YouTube nicht mehr verfügbar, die [YouTube-Seite des Videos](<wayback-url>) ist aber in der Wayback Machine archiviert."
 * Link the archived watch page with a fixed capture timestamp, not a wildcard URL.
-* Cite sources with named footnotes (`[^src-<source>-<yyyymmdd>-<topic>]`) and German dates, including `abgerufen am <date>`, as described in [Source citations](../../../documentation/content/source-citations.md).
+* Cite sources with named footnotes (`[^src-<source>-<yyyymmdd>-<topic>]`) and German dates, including `abgerufen am <date>`, as described in [Source citations](../../../documentation/content/source-citations.md). When only a quotation of the original survives, name the original and link the quoting page, for example `The Nation: "…", 12. Mai 2016, zitiert nach [Asia Fire News](…)`.
 * Add or update `lastmod` in the fixed format `YYYY-MM-DDTHH:mm:ss+07:00` (Bangkok time, `TZ=Asia/Bangkok date +%Y-%m-%dT%H:%M:%S+07:00`).
 * Never rewrite the original statement to match facts that became known later. Add a dated editorial note next to it instead, as `<dnb-notice title="Nachtrag" icon="file-pen-line" variant="correction" description="… (Ergänzt am <date>.)"></dnb-notice>`. Put the text, with any links, in the `description` attribute: links in the element body are dropped ([#1931](https://github.com/davidsneighbour/samui-samui.de/issues/1931)). Footnote references do not work inside a notice, so link the source inline.
-* Add new proper nouns that cspell does not know to a `<!-- cspell:ignore … -->` comment in the post. `Wayback` is already in the project dictionary.
-* `check:language` also checks the original text. Fix its findings in the post, and fix obvious house-orthography errors in the paragraphs you touch (for example `weiss` → `weiß`, `Ausser` → `Außer`). Do not "correct" traditional loanword spellings such as `Photo`.
+* Add new proper nouns that cspell does not know to a `<!-- cspell:ignore … -->` comment in the post. `Wayback` is already in the project dictionary. cspell also reads the preserved comment and may split the video ID into fragments (for example `dniq` from `5v9dniq2N60`); add the flagged fragment to the ignore list.
+* `check:language` also checks the original text. Fix its findings in the post, and fix obvious house-orthography errors in the paragraphs you touch (for example `weiss` → `weiß`, `Ausser` → `Außer`). Do not "correct" traditional loanword spellings such as `Photo`. For `AUSLASSUNGSPUNKTE_LEERZEICHEN`, write a no-break space (U+00A0) followed by `…`, as [German orthography and grammar](../../../documentation/content/german-orthography-and-grammar.md) describes.
 * Do not change taxonomies unless the owner asks. If a `video` topic no longer fits, mention it in the report.
 
 ### Option A: replace
@@ -144,7 +144,7 @@ Start only after the owner chose an option for the item from step 1. An instruct
 
 1. Remove the cover block or the embed tag.
 2. Preserve the old reference in a comment.
-3. For C, add `<dnb-lost-content type="video"></dnb-lost-content>` followed by the German note, at the place where the video was or next to the text that refers to it.
+3. For C, add `<dnb-lost-content type="video"></dnb-lost-content>` followed by the German note, at the place where the video originally was (check the git history for a cover that was migrated from the body) or next to the text that refers to it.
 4. For B, link the working video or article in the note.
 
 ### Option D: relic
@@ -186,3 +186,4 @@ Add a short entry after each video handled, when it teaches something that makes
 
 * [#1928](https://github.com/davidsneighbour/samui-samui.de/issues/1928): `youtube:081NOLjBD3k`, post `2017/01/kinder-und-lehrertag`. The archived watch page showed an RT upload with "NO RE-UPLOAD, NO REUSE" terms, and the Wayback Machine held the MP4. The owner dropped the re-upload idea and chose removal with a note, a Wayback link, a Bangkok Post footnote, and a link to The Aviationist article, which still embeds a working Thairath TV video. The post then became a partial relic with reason `missing-media`. Lesson: read the archived description for licence terms before discussing any re-upload.
 * [#1930](https://github.com/davidsneighbour/samui-samui.de/issues/1930): `youtube:3lOhzMGfnOo`, post `2017/01/die-sache-mit-dem-krokodil`. No archive had anything, and the ID was unknown on the web. Step 1 found a possible match (the Bueng Boraphet crocodile show attack, reported by Inquisitr on 4 January 2017) but rated it unlikely, because the injury reports contradicted the post. The owner recognised the clip and confirmed it: the reports of a broken arm came out after the post. Step 2 removed the cover, added a `LostContent` note, a dated `Nachtrag` notice with the Inquisitr link, a Khaosod English footnote for a side note, and the partial relic review. Lessons: when the post and later reports disagree, the reports may simply be newer, so let the owner decide; links inside a notice need the `description` attribute.
+* [#1932](https://github.com/davidsneighbour/samui-samui.de/issues/1932): `youtube:5v9dniq2N60`, post `2016/05/berg-unter-feuer`. Nothing was archived, and no other video of the night fire was found. Git history showed the video had been a supplementary body embed after "Hier noch ein Video …" before the cover migration. Step 1 recommended option C without a relic, because the text stands on its own; the owner chose C plus a partial relic. Step 2 placed the `LostContent` note at the original position and sourced the post's claims with the Bangkok Post report and The Nation report quoted by Asia Fire News. Lessons: news posts about local events are usually easy to source even when the video is gone, so spend the search effort on sources; the owner may classify a post as a relic even when the text stands alone.
