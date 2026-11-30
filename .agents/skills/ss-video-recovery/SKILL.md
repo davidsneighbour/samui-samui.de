@@ -68,6 +68,8 @@ curl -sSI -L 'https://web.archive.org/web/2/http://wayback-fakeurl.archive.org/y
 
 `content-type: video/mp4` with a length means a copy exists. Note the size and, if known, the duration.
 
+Also check the Wayback captures of the post itself (`samui-samui.de/<yyyy>/<mm>/<slug>*`). Older versions of the site sometimes show an embed title or a link that the current source no longer has.
+
 ### 1.5 Search the web
 
 Search for the video ID, the archived title, the uploader, and the event or subject. Look for:
@@ -77,7 +79,9 @@ Search for the video ID, the archived title, the uploader, and the event or subj
 * articles that embedded or reported on the video (they may still embed a working video, and they can serve as sources);
 * reliable reporting that supports the post's factual claims, for a source footnote.
 
-Record the URL, publisher, title, and publication date of each useful source. Verify dates from the page itself (`datePublished`, `article:published_time`, or the visible date). If a site blocks direct requests, try its Wayback capture.
+Record the URL, publisher, title, and publication date of each useful source. Verify dates from the page itself (`datePublished`, `article:published_time`, JSON-LD, or the visible date). Many news sites answer scripted requests with a Cloudflare challenge (`<title>Just a moment...`). Then fetch the raw Wayback copy instead: `https://web.archive.org/web/<year>id_/<url>`.
+
+If nothing names the video, try to identify the clip from what the post says about it (event, place, date) and compare the details. Report a possible match as unverified, list what fits and what does not, and ask the owner: they may recognise the clip. Never present a guessed identity as fact.
 
 ### 1.6 Assess the post without the video
 
@@ -125,7 +129,9 @@ Start only after the owner chose an option for the item from step 1. An instruct
 * Link the archived watch page with a fixed capture timestamp, not a wildcard URL.
 * Cite sources with named footnotes (`[^src-<source>-<yyyymmdd>-<topic>]`) and German dates, including `abgerufen am <date>`, as described in [Source citations](../../../documentation/content/source-citations.md).
 * Add or update `lastmod` in the fixed format `YYYY-MM-DDTHH:mm:ss+07:00` (Bangkok time, `TZ=Asia/Bangkok date +%Y-%m-%dT%H:%M:%S+07:00`).
-* Add new proper nouns that cspell does not know to a `<!-- cspell:ignore … -->` comment in the post.
+* Never rewrite the original statement to match facts that became known later. Add a dated editorial note next to it instead, as `<dnb-notice title="Nachtrag" icon="file-pen-line" variant="correction" description="… (Ergänzt am <date>.)"></dnb-notice>`. Put the text, with any links, in the `description` attribute: links in the element body are dropped ([#1931](https://github.com/davidsneighbour/samui-samui.de/issues/1931)). Footnote references do not work inside a notice, so link the source inline.
+* Add new proper nouns that cspell does not know to a `<!-- cspell:ignore … -->` comment in the post. `Wayback` is already in the project dictionary.
+* `check:language` also checks the original text. Fix its findings in the post, and fix obvious house-orthography errors in the paragraphs you touch (for example `weiss` → `weiß`, `Ausser` → `Außer`). Do not "correct" traditional loanword spellings such as `Photo`.
 * Do not change taxonomies unless the owner asks. If a `video` topic no longer fits, mention it in the report.
 
 ### Option A: replace
@@ -155,6 +161,8 @@ Start only after the owner chose an option for the item from step 1. An instruct
 
 4. Do not change anniversary curation.
 
+Keeping the reference is the default. If the owner asks to remove the video as well, remove it as in option C (preserved comment, `LostContent` note), then run the relic review. The cache entry in `video-media.json` keeps the old `files` list, so the history stays.
+
 ### Verify
 
 1. `npm run check:language -- <post-file>` passes with no findings.
@@ -171,6 +179,9 @@ Start only after the owner chose an option for the item from step 1. An instruct
 
 State the option applied, the exact changes, the checks run and their results, the commit hash, and any follow-up decisions. Then offer step 1 for the next item in the list.
 
-## Worked example
+## Worked examples
 
-[#1928](https://github.com/davidsneighbour/samui-samui.de/issues/1928) (`youtube:081NOLjBD3k`, post `2017/01/kinder-und-lehrertag`). The archived watch page showed an RT upload with "NO RE-UPLOAD, NO REUSE" terms, and the Wayback Machine held the MP4. The owner dropped the re-upload idea, chose removal with a note, a Wayback link, a Bangkok Post footnote, and a link to The Aviationist article (which still embeds a working Thairath TV video), and then classified the post as a partial relic with reason `missing-media`.
+Add a short entry after each video handled, when it teaches something that makes later runs easier.
+
+* [#1928](https://github.com/davidsneighbour/samui-samui.de/issues/1928): `youtube:081NOLjBD3k`, post `2017/01/kinder-und-lehrertag`. The archived watch page showed an RT upload with "NO RE-UPLOAD, NO REUSE" terms, and the Wayback Machine held the MP4. The owner dropped the re-upload idea and chose removal with a note, a Wayback link, a Bangkok Post footnote, and a link to The Aviationist article, which still embeds a working Thairath TV video. The post then became a partial relic with reason `missing-media`. Lesson: read the archived description for licence terms before discussing any re-upload.
+* [#1930](https://github.com/davidsneighbour/samui-samui.de/issues/1930): `youtube:3lOhzMGfnOo`, post `2017/01/die-sache-mit-dem-krokodil`. No archive had anything, and the ID was unknown on the web. Step 1 found a possible match (the Bueng Boraphet crocodile show attack, reported by Inquisitr on 4 January 2017) but rated it unlikely, because the injury reports contradicted the post. The owner recognised the clip and confirmed it: the reports of a broken arm came out after the post. Step 2 removed the cover, added a `LostContent` note, a dated `Nachtrag` notice with the Inquisitr link, a Khaosod English footnote for a side note, and the partial relic review. Lessons: when the post and later reports disagree, the reports may simply be newer, so let the owner decide; links inside a notice need the `description` attribute.

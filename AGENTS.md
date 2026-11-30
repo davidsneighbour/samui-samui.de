@@ -109,6 +109,15 @@ Read [PRODUCT.md](PRODUCT.md) for confirmed product context. The comp-first pref
 * Each `ss-*` skill's frontmatter `name` MUST match its folder name, and prompt
   helpers in that folder SHOULD invoke the same `ss-*` name. See
   [`documentation/repo-local-skills.md`](documentation/repo-local-skills.md).
+* Every `.agents/skills/ss-*` skill MUST also have a relative symlink
+  `.claude/skills/ss-<name>` → `../../.agents/skills/ss-<name>`, so Claude Code
+  finds it as a project skill. Create the link in the same change that adds a
+  new `ss-*` skill. `.claude/skills/` is git-ignored, so recreate missing links
+  locally with the command in
+  [`documentation/repo-local-skills.md`](documentation/repo-local-skills.md#project-skill-links).
+  Only `ss-*` skills are linked; other skills under `.claude/skills/` (for
+  example `impeccable`) are separate per-tool installs and MUST NOT be replaced
+  by links.
 
 ## Taxonomies
 
