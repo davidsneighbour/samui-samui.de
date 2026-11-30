@@ -127,7 +127,7 @@ Deploys run from the maintainer's terminal only. There is no CI deployment: the 
 
 `npm run test:smoke` (also run after every deploy) checks:
 
-* home, newest post (from `rss.xml`), oldest post, `/archiv/`, `/archiv/2005/`, `/seite/2/`, a taxonomy page, and `/kontakt/`: status 200, `text/html`, canonical URL equals the request URL, CSP and `nosniff` present, and (in production) `cf-ray` and `cf-cache-status` present but `Cache-Tag` and `Cloudflare-CDN-Cache-Control` not visible to visitors;
+* home, newest post (from `rss.xml`), oldest post, `/archiv/`, `/archiv/2005/`, `/seite/2/`, a taxonomy page, and `/kontakt/`: status 200, `text/html`, canonical URL equals the request URL, CSP and `nosniff` present, no Cloudflare Web Analytics beacon (`static.cloudflareinsights.com`) in the HTML, and (in production) `cf-ray` and `cf-cache-status` present but `Cache-Tag` and `Cloudflare-CDN-Cache-Control` not visible to visitors. Pages are requested with a browser-like `Accept: text/html` header, because Cloudflare injects the beacon only into such responses (see [architecture](architecture.md#known-constraints));
 * a random missing URL returns the 404 page with status 404;
 * `rss.xml` and `sitemap-index.xml` return XML;
 * the CSS and JS from `/assets/` that the home page references return 200 with `immutable`, plus an image;

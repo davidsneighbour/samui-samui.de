@@ -23,6 +23,14 @@ interface Check {
 
 const CANONICAL_PATTERN = /<link rel="canonical" href="([^"]+)"/;
 
+// Cloudflare Web Analytics (RUM) injects its beacon at the edge, and only into
+// responses to requests that accept text/html. Pages are therefore requested
+// like a browser requests them, so an enabled injection becomes visible here.
+// The site uses Matomo only; the privacy policy names no Cloudflare analytics.
+const BROWSER_ACCEPT =
+  'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
+const CLOUDFLARE_BEACON_PATTERN = /cloudflareinsights\.com|data-cf-beacon/;
+
 function firstDir(dir: string): string | null {
   if (!fs.existsSync(dir)) {
     return null;
@@ -85,9 +93,10 @@ export async function runSmokeTests(options: SmokeOptions): Promise<boolean> {
   const get = async (
     urlPath: string,
     method = 'GET',
+    headers: HeadersInit = {},
   ): Promise<Probe | null> => {
     try {
-      return await probe(`${base}${urlPath}`, { method });
+      return await probe(`${base}${urlPath}`, { headers, method });
     } catch (error) {
       add(
         `${method} ${urlPath}`,
@@ -99,7 +108,7 @@ export async function runSmokeTests(options: SmokeOptions): Promise<boolean> {
   };
 
   const expectPage = async (label: string, urlPath: string) => {
-    const response = await get(urlPath);
+    const response = await get(urlPath, 'GET', { Accept: BROWSER_ACCEPT });
     if (!response) {
       return null;
     }
@@ -127,6 +136,11 @@ export async function runSmokeTests(options: SmokeOptions): Promise<boolean> {
         'Cache-Tag / Cloudflare-CDN-Cache-Control must not reach visitors',
       );
     }
+    add(
+      `${label} has no Cloudflare Web Analytics beacon`,
+      !CLOUDFLARE_BEACON_PATTERN.test(response.body),
+      'static.cloudflareinsights.com beacon injected; disable Web Analytics for the zone',
+    );
     add(
       `${label} has security headers`,
       Boolean(response.headers.get('content-security-policy')) &&
