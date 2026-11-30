@@ -1,5 +1,53 @@
 # Changelog
 
+## [3.10.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.9.0...v3.10.0) (2026-11-30)
+
+### Content
+
+* **fix:** classify the Kinder- und Lehrertag post as a partial relic ([0bdc11d](https://github.com/davidsneighbour/samui-samui.de/commit/0bdc11d6729d69b5e04ef7d86e0d2f898d8587e8)), references [#1928](https://github.com/davidsneighbour/samui-samui.de/issues/1928)
+* **fix:** replace the lost 2001/M83 video in In diesem Sinne with Vimeo ([a6acc8e](https://github.com/davidsneighbour/samui-samui.de/commit/a6acc8ec38636e288206433aec5ef90a2a6cc232)), closes [#1935](https://github.com/davidsneighbour/samui-samui.de/issues/1935)
+* **fix:** replace the lost RT video in the Kinder- und Lehrertag post ([90e8fa1](https://github.com/davidsneighbour/samui-samui.de/commit/90e8fa13fcf6d2c1c733bd5f269abd17d24859ee)), closes [#1928](https://github.com/davidsneighbour/samui-samui.de/issues/1928)
+* **fix:** replace the private meteor video in Meteor über Bangkok ([d3d3fe3](https://github.com/davidsneighbour/samui-samui.de/commit/d3d3fe35efb725beacd61025203ff3183ddaff10)), closes [#1933](https://github.com/davidsneighbour/samui-samui.de/issues/1933)
+* **fix:** retire the lost crocodile show video as a partial relic ([378f93f](https://github.com/davidsneighbour/samui-samui.de/commit/378f93f34e56c4c4db04226dd9842eed301a4302)), closes [#1930](https://github.com/davidsneighbour/samui-samui.de/issues/1930)
+* **fix:** retire the lost duck video as a partial relic ([242c157](https://github.com/davidsneighbour/samui-samui.de/commit/242c15793328b914cac54aa212a631358d139347)), closes [#1934](https://github.com/davidsneighbour/samui-samui.de/issues/1934)
+* **fix:** retire the lost fire video in Berg unter Feuer as a partial relic ([4a0a084](https://github.com/davidsneighbour/samui-samui.de/commit/4a0a0845219625b66ef480f9a8f156137dddde59)), closes [#1932](https://github.com/davidsneighbour/samui-samui.de/issues/1932)
+
+### Feat
+
+* **relics:** link a relic icon in the post byline to the relic notice ([9c8c7b9](https://github.com/davidsneighbour/samui-samui.de/commit/9c8c7b96afd8c89fb437fd480b4a29bc14f543bb)), closes [#1936](https://github.com/davidsneighbour/samui-samui.de/issues/1936), references [#digitales-relikt](https://github.com/davidsneighbour/samui-samui.de/issues/digitales-relikt)
+* **thumbnails:** list broken videos with post files and local URLs ([7ab6f44](https://github.com/davidsneighbour/samui-samui.de/commit/7ab6f444ad46db7802b8b3056806e5b2681874b4)), references [#1707](https://github.com/davidsneighbour/samui-samui.de/issues/1707)
+
+### Instructions
+
+* add the 2001/M83 run to ss-video-recovery ([2d6bfaf](https://github.com/davidsneighbour/samui-samui.de/commit/2d6bfafaada89432b9d988dc21dae42817b67048)), references [#1935](https://github.com/davidsneighbour/samui-samui.de/issues/1935) [#1929](https://github.com/davidsneighbour/samui-samui.de/issues/1929)
+* add the Berg unter Feuer run to ss-video-recovery ([46994f8](https://github.com/davidsneighbour/samui-samui.de/commit/46994f8bf4a40383fe6ddd7599574da03d2cc6c3)), references [#1932](https://github.com/davidsneighbour/samui-samui.de/issues/1932) [#1929](https://github.com/davidsneighbour/samui-samui.de/issues/1929)
+* add the duck video run to ss-video-recovery ([f8e81f6](https://github.com/davidsneighbour/samui-samui.de/commit/f8e81f6f2661daee154d75909b22ffa5c5a06baf)), references [#1934](https://github.com/davidsneighbour/samui-samui.de/issues/1934) [#1929](https://github.com/davidsneighbour/samui-samui.de/issues/1929)
+* add the meteor replacement run to ss-video-recovery ([1788075](https://github.com/davidsneighbour/samui-samui.de/commit/17880756c404f8483869ad9d2fde1b0a965c7d71)), references [#1933](https://github.com/davidsneighbour/samui-samui.de/issues/1933) [#1929](https://github.com/davidsneighbour/samui-samui.de/issues/1929)
+* add the ss-video-recovery skill for broken videos ([91e8d29](https://github.com/davidsneighbour/samui-samui.de/commit/91e8d29101893b441c64120a268a568900a7d5d4)), closes [#1929](https://github.com/davidsneighbour/samui-samui.de/issues/1929), references [#1928](https://github.com/davidsneighbour/samui-samui.de/issues/1928)
+* exclude UK tabloid media in ss-video-recovery ([ff17599](https://github.com/davidsneighbour/samui-samui.de/commit/ff175995dd99fecc5d16a3da90985f9b38c7e292)), references [#1929](https://github.com/davidsneighbour/samui-samui.de/issues/1929)
+* link ss-* skills for Claude Code and record recovery lessons ([4c03f16](https://github.com/davidsneighbour/samui-samui.de/commit/4c03f16d4950160c4d83f7cd602ede2ee21bae05)), references [#1930](https://github.com/davidsneighbour/samui-samui.de/issues/1930) [#1931](https://github.com/davidsneighbour/samui-samui.de/issues/1931) [#1929](https://github.com/davidsneighbour/samui-samui.de/issues/1929)
+* note git add -f for ss-video-recovery updates ([27a7909](https://github.com/davidsneighbour/samui-samui.de/commit/27a79098d6f9f3b77c1df3322cda1862325dce69)), references [#1929](https://github.com/davidsneighbour/samui-samui.de/issues/1929)
+* record the first ss-video-recovery session in the skill ([f8207fd](https://github.com/davidsneighbour/samui-samui.de/commit/f8207fddc9d0180faff017641cd51a4387d61c68)), references [#1929](https://github.com/davidsneighbour/samui-samui.de/issues/1929)
+
+### Fix
+
+* **footnotes:** tighten music icon spacing ([aefdc6b](https://github.com/davidsneighbour/samui-samui.de/commit/aefdc6ba4a4b59185c7f90c09be8c05ddbf4c411)), references [#1913](https://github.com/davidsneighbour/samui-samui.de/issues/1913)
+
+### Docs
+
+* **hosting:** record that the Cloudflare Web Analytics site is deleted ([84cd927](https://github.com/davidsneighbour/samui-samui.de/commit/84cd92756992d2136a1930798ca3a013018f1798)), references [#1923](https://github.com/davidsneighbour/samui-samui.de/issues/1923)
+
+### Test
+
+* **smoke:** fail when Cloudflare injects the Web Analytics beacon ([815d877](https://github.com/davidsneighbour/samui-samui.de/commit/815d877a9424d45cb6d5c0675342e082a6b740f9)), references [#1923](https://github.com/davidsneighbour/samui-samui.de/issues/1923)
+
+### Chore
+
+* **content:** retain weekly media observations ([737dae6](https://github.com/davidsneighbour/samui-samui.de/commit/737dae67e743910e511247cbee00748f84c2b98d)), references [#1868](https://github.com/davidsneighbour/samui-samui.de/issues/1868)
+* **thumbnails:** record the video availability check of 2026-11-30 ([38be078](https://github.com/davidsneighbour/samui-samui.de/commit/38be078424783304098c9d52b9f88eb4bf4af32f)), references [#1928](https://github.com/davidsneighbour/samui-samui.de/issues/1928)
+* **thumbnails:** record the video check after the recovery session ([9cd4870](https://github.com/davidsneighbour/samui-samui.de/commit/9cd4870b3090be99b5da8d5a23e827238723bafa)), references [#1929](https://github.com/davidsneighbour/samui-samui.de/issues/1929)
+* **thumbnails:** restore merged failure counts in the media cache ([a35c7aa](https://github.com/davidsneighbour/samui-samui.de/commit/a35c7aaef0e8c1b7f02389e99d989af45f3cddaf)), references [#1868](https://github.com/davidsneighbour/samui-samui.de/issues/1868)
+
 ## [3.9.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.8.0...v3.9.0) (2026-11-30)
 
 ### Content
