@@ -39,7 +39,7 @@ Restoration sets `status: not-relic` with a new review date. Do not remove the b
 
 ## Public presentation
 
-`RelicNotice.astro` contains the German explanation and review date; `RelicIndicator.astro` contains the compact German label and the Lucide `mound-shovel` icon. They use existing muted-panel design tokens. The notice sits below the surviving article body and media and is ignored by Pagefind. Notes are escaped as text.
+`RelicNotice.astro` contains the German explanation and review date; `RelicIndicator.astro` contains the compact German label and the Lucide `mound-shovel` icon. They use existing muted-panel design tokens. The notice sits below the surviving article body and media and is ignored by Pagefind. Notes are escaped as text. The notice carries the id `digitales-relikt` (`relic-notice-id.ts`). On post pages, the metadata row below the title (`BlogPostMeta`) shows the `mound-shovel` icon as a link to that id, after the date, reading time, and update icon. Its tooltip and accessible name are "Digitales Relikt: zum Hinweis springen", and Pagefind ignores it. Blog-list cards keep the text indicator instead, because the notice is not on those pages.
 
 Relics remain at their original URLs and in chronological and topic/entity archives, with a visible label. `/archiv/relikte/` lists all relics. `/digitale-archaeologie/` is a normal, initially empty MDX page reserved for the future explanation.
 

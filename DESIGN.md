@@ -511,7 +511,9 @@ Generated Markdown footnotes use a separate "Fußnoten" section with 32px of spa
   row beneath post titles. It includes a clock with estimated full-post reading time after the published date, plus `+ Video` when applicable, using the existing metadata typography, icon size, colour, and spacing. Metadata groups can wrap on narrow screens. It owns published/updated dates and optional tag
   badges. The published date appears inline with a `CalendarDays` icon; when an
   updated date exists, a `CalendarCheck` icon follows it and reveals the
-  "Aktualisiert" timestamp via the shared `Tooltip` component. The date
+  "Aktualisiert" timestamp via the shared `Tooltip` component. On digital
+  relic post pages, a 16px `MoundShovel` icon in the same muted colour and 24px
+  hit area follows as a link to the relic notice, with the same tooltip. The date
   line is a centered flex row so both icons and date text share the same visual
   middle. The row stacks left-aligned date and tags on small screens, then
   places dates on the left and tag badges on the right from the `sm` breakpoint

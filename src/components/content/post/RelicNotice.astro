@@ -2,6 +2,7 @@
 import { formatDate } from '@utils/dates';
 import type { RelicReview } from '@utils/relic';
 import RelicIndicator from './RelicIndicator.astro';
+import { RELIC_NOTICE_ID } from './relic-notice-id';
 
 interface Props {
   review: RelicReview;
@@ -10,6 +11,7 @@ const { review } = Astro.props;
 ---
 
 <aside
+  id={RELIC_NOTICE_ID}
   aria-label="Digitales Relikt"
   class="my-8 rounded-(--radius) border border-primary/60 bg-muted p-4 text-card-foreground"
   data-pagefind-ignore

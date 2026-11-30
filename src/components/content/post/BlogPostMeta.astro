@@ -2,10 +2,11 @@
 import FormattedDate from '@components/content/date/FormattedDate.astro';
 import ThemaBadges from '@components/content/taxonomy/ThemaBadges.astro';
 import Tooltip from '@components/ui/tooltip.astro';
-import { CalendarCheck, CalendarDays, Clock } from '@lucide/astro';
+import { CalendarCheck, CalendarDays, Clock, MoundShovel } from '@lucide/astro';
 import { cn } from '@utils/cn';
 import { formatDate } from '@utils/dates';
 import type { PostReadingTime } from '@utils/reading-time';
+import { RELIC_NOTICE_ID } from './relic-notice-id';
 
 interface Props {
   readingTime?: PostReadingTime | undefined;
@@ -13,6 +14,9 @@ interface Props {
   updatedDate?: Date | undefined;
   themen?: string[] | undefined;
   extended?: boolean | undefined;
+  // Shows the relic icon, linked to the relic notice below the post.
+  // Set only where that notice renders on the same page (post pages).
+  relic?: boolean | undefined;
   class?: string | undefined;
 }
 
@@ -22,10 +26,12 @@ const {
   updatedDate,
   themen,
   extended = false,
+  relic = false,
   class: className,
 } = Astro.props as Props;
 const hasThemen = themen && themen.length > 0;
-const hasDates = date || updatedDate || readingTime;
+const hasDates = date || updatedDate || readingTime || relic;
+const RELIC_LINK_LABEL = 'Digitales Relikt: zum Hinweis springen';
 const hasMeta = hasDates || hasThemen;
 const updatedDateLabel = updatedDate
   ? `Aktualisiert am ${formatDate(updatedDate, { extended })}`
@@ -64,6 +70,25 @@ const updatedDateLabel = updatedDate
           <Tooltip content={updatedDateLabel} triggerClass="size-6">
             <CalendarCheck slot="trigger" class="size-4" aria-hidden="true" />
           </Tooltip>
+        )}
+        {relic && (
+          <span class="inline-flex" data-pagefind-ignore>
+            <Tooltip
+              content={RELIC_LINK_LABEL}
+              triggerClass="before:pointer-events-none"
+              interactive
+            >
+              <a
+                slot="trigger"
+                href={`#${RELIC_NOTICE_ID}`}
+                aria-label={RELIC_LINK_LABEL}
+                class="inline-flex size-6 items-center justify-center rounded-[calc(var(--radius)-4px)] leading-none text-muted-foreground transition-[color,scale] duration-150 ease-out hover:text-card-foreground focus-visible:focus-ring active:scale-[0.96] [&>svg]:block"
+                data-relic-link
+              >
+                <MoundShovel class="size-4" aria-hidden="true" />
+              </a>
+            </Tooltip>
+          </span>
         )}
       </div>
     )}

@@ -6,7 +6,9 @@ import path from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { afterEach, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
+import BlogPostMeta from '../components/content/post/BlogPostMeta.astro';
 import RelicNotice from '../components/content/post/RelicNotice.astro';
+import { RELIC_NOTICE_ID } from '../components/content/post/relic-notice-id';
 import { orderPostsForHomepage } from '../utils/homepage-posts';
 import {
   availabilityFromStatus,
@@ -146,6 +148,26 @@ describe('digital relic editorial lifecycle', () => {
     });
     expect(html).toContain('Teile dieses Beitrags');
     expect(html).not.toContain('Der wesentliche Inhalt');
+  });
+  it('links the byline relic icon to the relic notice', async () => {
+    const container = await AstroContainer.create();
+    const notice = await container.renderToString(RelicNotice, {
+      props: { review },
+    });
+    expect(notice).toContain(`id="${RELIC_NOTICE_ID}"`);
+    const date = new Date('2005-03-01T10:00:00+07:00');
+    const meta = await container.renderToString(BlogPostMeta, {
+      props: { date, relic: true },
+    });
+    expect(meta).toContain(`href="#${RELIC_NOTICE_ID}"`);
+    expect(meta).toContain(
+      'aria-label="Digitales Relikt: zum Hinweis springen"',
+    );
+    expect(meta).toContain('mound-shovel');
+    const regular = await container.renderToString(BlogPostMeta, {
+      props: { date },
+    });
+    expect(regular).not.toContain(`#${RELIC_NOTICE_ID}`);
   });
   it('excludes relics from promotion while retaining the input archive', () => {
     const posts = [post('relic', true), post('regular')];
