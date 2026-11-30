@@ -164,7 +164,7 @@ Start only after the owner chose an option for the item from step 1. An instruct
 
 4. Do not change anniversary curation.
 
-Keeping the reference is the default. If the owner asks to remove the video as well, remove it as in option C (preserved comment, `LostContent` note), then run the relic review. The cache entry in `video-media.json` keeps the old `files` list, so the history stays.
+Keeping the reference is the documented default. In practice the owner chose removal plus a partial relic for every lost video without a replacement (four of four in the first session), so offer "C + partial relic" as the recommended combination when nothing replaces the video. If the owner asks to remove the video as well, remove it as in option C (preserved comment, `LostContent` note), then run the relic review. The cache entry in `video-media.json` keeps the old `files` list, so the history stays.
 
 ### Verify
 
@@ -177,11 +177,31 @@ Keeping the reference is the default. If the owner asks to remove the video as w
 * Commit the post (and the new poster for option A) as `content(fix): <imperative summary>`, explain why, and end with `closes #<issue>`. Pre-commit hooks may also stage `src/data/video-media.json`. If that file already had unrelated changes before you started, commit them separately first.
 * When you update this skill (for example a new worked example), stage it with `git add -f`. `.gitignore` ignores `.agents/`, and a plain `git add` exits with an error, which stops any `&&` chain after it.
 * Add a comment to the issue with the decision and the commit hash.
-* Do not push or deploy. Tell the owner that the issue closes on push and then needs `resolution:completed`, with the `status:*`, `prio:*`, and `meta:*` labels removed.
+* Do not push or deploy unless the owner asks. Tell the owner that the issue closes on push and then needs `resolution:completed`, with the `status:*`, `prio:*`, and `meta:*` labels removed. Issues closed by an earlier push of the owner also need these labels; check them at the start of the next run.
 
 ### Report
 
 State the option applied, the exact changes, the checks run and their results, the commit hash, and any follow-up decisions. Then offer step 1 for the next item in the list.
+
+## Finishing a session
+
+When the owner asks to wrap up after several items:
+
+1. `git fetch` and check `git log HEAD..origin/main` before pushing. The weekly workflow commits its observations to `src/data/video-media.json`, so a pull may conflict with local commits that changed the same file.
+2. Never resolve a `video-media.json` conflict by taking one side. Merge it entry by entry against the common ancestor: an entry that one side left unchanged takes the other side's value; otherwise the observation with the later `lastChecked` is current, `firstChecked` keeps the earliest value, `lastAvailable` the latest, text fields (title, author, thumbnail) survive from either side, and when both sides added consecutive failures on top of the ancestor, add both increments. Check a few counters by hand afterwards, then confirm that everything except this file matches the local work before the pull.
+3. Push, then set `resolution:completed` on every issue the push closed and remove its `status:*`, `prio:*`, and `meta:*` labels.
+4. Run `npm run thumbnails:verify` once (the owner asked for fresh observations), confirm that `npm run thumbnails:verify:list` reports 0 broken videos, and commit the updated cache as `chore(thumbnails): …`. The run also fills the empty `files` lists of replacement videos.
+5. Add the session's worked examples and lessons to this skill and commit them with `git add -f`.
+
+## Owner preferences
+
+Learned in the first session (30 November 2026). Ask again when a case does not fit.
+
+* No re-upload or re-hosting of third-party footage, even when the Wayback Machine has the file.
+* No UK tabloid media as sources or replacement videos.
+* A lost video without a replacement: remove it with a preserved comment and a `LostContent` note, and classify the post as a partial relic with reason `missing-media`, even when the text stands on its own.
+* A working copy of the same footage, or the same montage on another provider: replace the video (option A), credit the uploader in the caption, and explain the change in a dated `Nachtrag`. Link further working videos in that note.
+* The owner may recognise or find the video. Offer candidates with their evidence, and check the owner's candidates as carefully as your own (date, content, uploader).
 
 ## Worked examples
 
@@ -193,3 +213,5 @@ Add a short entry after each video handled, when it teaches something that makes
 * [#1933](https://github.com/davidsneighbour/samui-samui.de/issues/1933): `youtube:Ls1cfDPDGDI`, post `2015/11/meteor-ueber-bangkok`. The list item was `restricted`; the watch page showed it was private, not deleted, and the owner's login did not help. The archived watch page named the uploader, and the post's dead Nation link had a Wayback copy that linked the same upload. Contemporary articles (The Watchers, Khaosod English) embedded two other dashcam clips of the same fireball that were still public. The owner chose option A: the RAMA9 - 159 clip as the new cover with a credit caption, a `Nachtrag` linking the second clip, and the Nation link moved to its archived copy. Lessons: `restricted` items can often be replaced rather than retired; news coverage of the event is the best place to find alternative uploads; the list order changes as items are fixed, so re-read it instead of announcing the next item from an old list.
 * [#1934](https://github.com/davidsneighbour/samui-samui.de/issues/1934): `youtube:OHviopSflwc`, post `2014/06/tausende-enten-auf-der-strasse`. The archived watch page showed the dead video was itself a re-upload ("This isn't my video"), so the archived MP4 had no usable rights. News coverage named the person who filmed it (Jack Saranthat). The only live candidate, a 2019 Metro UK upload, showed a different event; comparing the archived 2014 thumbnail (`i.ytimg.com/vi/<id>/hqdefault.jpg` via CDX) with the candidate's thumbnail settled that without watching either video. The owner chose C plus a partial relic and ruled out UK tabloid media as sources. Lessons: check the archived description for re-upload notes, compare thumbnails to rule out look-alike footage, and name the footage's origin in the note when it is known.
 * [#1935](https://github.com/davidsneighbour/samui-samui.de/issues/1935): `youtube:_BM3zCMRPcw`, post `2020/12/in-diesem-sinne`. The post had almost no text, but its `m83` topic pointed to M83. The owner's first guess (an official M83 video) was published a year after the post, so it was ruled out by date. The archived watch page named the real video: a fan edit of "2001: A Space Odyssey" set to "Lower Your Eyelids to Die with the Sun". Step 1 offered the band's official video for the track; the owner then found a Vimeo upload of the same montage, and step 2 switched the cover to `type: vimeo` with a caption and a `Nachtrag`. Lessons: taxonomies can hint at the content of a lost video; search Vimeo as well as YouTube; check candidate dates against the post date; `vimeo` is now in the German project dictionary.
+
+Session summary (30 November 2026): six videos handled, four retired as partial relics (#1928, #1930, #1932, #1934) and two replaced (#1933 on YouTube, #1935 on Vimeo). A final `thumbnails:verify` found all 39 referenced videos available.
