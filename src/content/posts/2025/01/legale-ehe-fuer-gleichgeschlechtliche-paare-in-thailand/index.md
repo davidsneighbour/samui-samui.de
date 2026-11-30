@@ -24,7 +24,7 @@ Die wesentlichen Änderungen im Hinblick auf die Rechte und Pflichten gleichgesc
 
 1.  **Geschlechtsneutrale Begriffe**
     
-    Gesetzliche und behördliche Dokumente ersetzen geschlechtsspezifische Begriffe wie “Ehemann” und “Ehefrau” durch geschlechtsneutrale Begriffe wie “Ehepartner”. Auch “Mann” und “Frau” werden durch “Personen” ersetzt, um die Gleichstellung aller Geschlechter zu gewährleisten.
+    Gesetzliche und behördliche Dokumente ersetzen geschlechtsspezifische Begriffe wie "Ehemann" und "Ehefrau" durch geschlechtsneutrale Begriffe wie "Ehepartner". Auch "Mann" und "Frau" werden durch "Personen" ersetzt, um die Gleichstellung aller Geschlechter zu gewährleisten.
     
 2.  **Heiratsrecht für gleichgeschlechtliche Paare**
     
@@ -53,3 +53,5 @@ Die wesentlichen Änderungen im Hinblick auf die Rechte und Pflichten gleichgesc
 Das geänderte Zivil- und Handelsgesetzbuch gilt nicht für spezielle gesetzliche Regelungen zu Familie oder Erbschaften, die in anderen spezifischen Gesetzen geregelt sind.
 
 Die Einführung der gleichgeschlechtlichen Ehe ist ein historischer Schritt für Thailand und ein bedeutendes Signal für die Region. Mit diesem Gesetz beweist Thailand einmal mehr seinen Fortschritt in Sachen Gleichberechtigung und Menschenrechte.
+
+<!-- grammar-ignore GERMAN_WORD_REPEAT_BEGINNING_RULE Die -->

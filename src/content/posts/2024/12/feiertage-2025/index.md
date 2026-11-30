@@ -15,9 +15,11 @@ publisher:
   covermigration: true
 ---
 
+<!-- cspell:words Satun Pflugzeremonie Visakha Suthida Asahna Khao Phansa -->
+
 Thailand hat auch im Jahr 2025 eine Vielzahl an Feiertagen, die nicht nur kulturell spannend sind, sondern auch die Reiseplanung beeinflussen können. Öffentliche Feiertage bieten eine Gelegenheit, traditionelle Feste mitzuerleben, können aber auch Auswirkungen auf Öffnungszeiten und Verkehr haben. In diesem Beitrag findest du eine Übersicht der wichtigsten Feiertage in Thailand 2025, einschließlich Tipps, wie du diese Tage optimal nutzen kannst, egal ob du auf Koh Samui oder in anderen Teilen des Landes bist.
 
-Dieses Post wird regelmäßig aktualisiert, um sicherzustellen, dass du immer über die neuesten Feiertage in Thailand informiert bist. Wenn du Fragen zu den Feiertagen in Thailand hast oder weitere Informationen benötigst, hinterlasse einfach einen Kommentar am Ende des Beitrags.
+Dieser Post wird regelmäßig aktualisiert, um sicherzustellen, dass du immer über die neuesten Feiertage in Thailand informiert bist. Wenn du Fragen zu den Feiertagen in Thailand hast oder weitere Informationen benötigst, hinterlasse einfach einen Kommentar am Ende des Beitrags.
 
 | Datum | Feiertag | Hinweise |
 | --- | --- | --- |
@@ -37,13 +39,13 @@ Dieses Post wird regelmäßig aktualisiert, um sicherzustellen, dass du immer ü
 | 9\. Mai 2025 | Königliche Pflugzeremonie | Nur im Regierungssektor gefeiert; Datum wird noch bestätigt |
 | 11\. Mai 2025 | Visakha Bucha | Gedenkt an die Geburt, Erleuchtung und den Tod Buddhas |
 | 12\. Mai 2025 | Ersatzfeiertag für Visakha Bucha | Ersatzfeiertag, da der 11. Mai auf einen Sonntag fällt |
-| 2\. Juni 2025 | Zusätzlicher Feiertag[1](#fn:1) | Für den Tourismus erklärt; schafft ein verlängertes Wochenende mit dem 3. Juni |
+| 2\. Juni 2025 | Zusätzlicher Feiertag[1](#quellen) | Für den Tourismus erklärt; schafft ein verlängertes Wochenende mit dem 3. Juni |
 | 3\. Juni 2025 | Geburtstag von Königin Suthida | Nationaler Feiertag |
 | 1\. Juli 2025 | Bankfeiertag | Banken bleiben geschlossen |
 | 10\. Juli 2025 | Asahna Bucha | Buddhistische Feier, die Buddhas erste Predigt würdigt |
 | 11\. Juli 2025 | Khao Phansa | Beginn der buddhistischen Fastenzeit; nur im Regierungssektor gefeiert |
 | 28\. Juli 2025 | Geburtstag von König Vajiralongkorn | Nationaler Feiertag |
-| 11\. August 2025 | Zusätzlicher Feiertag[1](#fn:1) | Für den Tourismus erklärt; schafft ein verlängertes Wochenende mit dem 12. August |
+| 11\. August 2025 | Zusätzlicher Feiertag[1](#quellen) | Für den Tourismus erklärt; schafft ein verlängertes Wochenende mit dem 12. August |
 | 12\. August 2025 | Geburtstag der Königinmutter | Auch als Muttertag in Thailand gefeiert |
 | 13\. Oktober 2025 | Gedenken an den verstorbenen König | Ehrt den Tod von König Bhumibol Adulyadej |
 | 23\. Oktober 2025 | Chulalongkorn-Tag | Gedenkt König Chulalongkorn (Rama V) |
@@ -51,7 +53,7 @@ Dieses Post wird regelmäßig aktualisiert, um sicherzustellen, dass du immer ü
 | 10\. Dezember 2025 | Verfassungstag | Feiert die Einführung der ersten permanenten Verfassung im Jahr 1932 |
 | 31\. Dezember 2025 | Silvester | Nationaler Feiertag |
 | 1\. Januar 2026 | Neujahr | Nationaler Feiertag |
-| 2\. Januar 2026 | Zusätzlicher Feiertag[1](#fn:1) | Für den Tourismus erklärt; verlängert die Neujahrsfeierlichkeiten auf fünf Tage |
+| 2\. Januar 2026 | Zusätzlicher Feiertag[1](#quellen) | Für den Tourismus erklärt; verlängert die Neujahrsfeierlichkeiten auf fünf Tage |
 
 ## Quellen
 

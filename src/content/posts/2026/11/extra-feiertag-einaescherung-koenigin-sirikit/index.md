@@ -37,8 +37,8 @@ Die Meldung spricht ausdrücklich von einem besonderen Feiertag für die staatli
 
 Die historische Aufnahme stammt aus dem Stadtarchiv Bad Kissingen und ist über Wikimedia Commons verfügbar.[^src-commons-sirikit-photo]
 
-[^src-commons-sirikit-photo]: Wikimedia Commons: [„Apolant-Sirikit-1960.jpg“](https://commons.wikimedia.org/wiki/File:Apolant-Sirikit-1960.jpg), Aufnahme von 1960, Photograph unbekannt, Quelle: Stadtarchiv Bad Kissingen; dort als gemeinfrei gekennzeichnet (abgerufen am 12. November 2026).
+[^src-commons-sirikit-photo]: Wikimedia Commons: ["Apolant-Sirikit-1960.jpg"](https://commons.wikimedia.org/wiki/File:Apolant-Sirikit-1960.jpg), Aufnahme von 1960, Photograph unbekannt, Quelle: Stadtarchiv Bad Kissingen; dort als gemeinfrei gekennzeichnet (abgerufen am 12. November 2026).
 
-[^src-thaipbsworld-20261110-feiertag-sirikit]: Thai PBS World: [„Cabinet declares December 16 a public holiday for Royal Cremation of the late Queen Mother“](https://www.thaipbsworld.com/around-thailand/572510), 10. November 2026 (Englisch; abgerufen am 12. November 2026).
-[^src-prd-20251025-biographie-sirikit]: Government Public Relations Department: [„Biography of Her Majesty Queen Sirikit The Queen Mother“](https://thailand.prd.go.th/en/content/category/detail/id/44/iid/434454), 25. Oktober 2025 (offizielle Biographie, Englisch; abgerufen am 12. November 2026).
-[^src-prd-20251025-tod-sirikit]: Government Public Relations Department: [„Her Majesty Queen Sirikit The Queen Mother Has Passed Away“](https://thailand.prd.go.th/en/content/page/index/id/434416), 25. Oktober 2025 (Mitteilung zur Bekanntgabe des Königshauses, Englisch; abgerufen am 12. November 2026).
+[^src-thaipbsworld-20261110-feiertag-sirikit]: Thai PBS World: ["Cabinet declares December 16 a public holiday for Royal Cremation of the late Queen Mother"](https://www.thaipbsworld.com/around-thailand/572510), 10. November 2026 (Englisch; abgerufen am 12. November 2026).
+[^src-prd-20251025-biographie-sirikit]: Government Public Relations Department: ["Biography of Her Majesty Queen Sirikit The Queen Mother"](https://thailand.prd.go.th/en/content/category/detail/id/44/iid/434454), 25. Oktober 2025 (offizielle Biographie, Englisch; abgerufen am 12. November 2026).
+[^src-prd-20251025-tod-sirikit]: Government Public Relations Department: ["Her Majesty Queen Sirikit The Queen Mother Has Passed Away"](https://thailand.prd.go.th/en/content/page/index/id/434416), 25. Oktober 2025 (Mitteilung zur Bekanntgabe des Königshauses, Englisch; abgerufen am 12. November 2026).

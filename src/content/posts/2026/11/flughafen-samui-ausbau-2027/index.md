@@ -30,5 +30,5 @@ Gleichzeitig hat Bangkok Airways im November internationale Verbindungen ab Samu
 
 Sechs Millionen Passagiere sind doppelt so viele Menschen auf denselben Straßen, an denselben Stränden und im selben Abwassersystem. Wie gut das System schon heute funktioniert, hat der Regen am 12. November gezeigt: [Straßen unter Wasser, Pumpen auf voller Leistung](/2026/11/samui-november-unter-wasser/). Ein Flughafenausbau ist eine Entscheidung eines Unternehmens. Die Folgen trägt die Insel.
 
-[^src-nationthailand-20261123-bangkokairways-samui]: The Nation (Nongluck Ajanapanya): [„Bangkok Airways Scales Back U-Tapao Phase One to Unlock Ecosystem Growth“](https://www.nationthailand.com/business/corporate/40073822), 23. November 2026 (Englisch; abgerufen am 27. November 2026).
-[^src-aeroroutes-20261102-samui-reductions]: AeroRoutes (Jim Liu): [„Bangkok Airways Nov 2026 Koh Samui International Service Reductions“](https://www.aeroroutes.com/eng/261106-pgnov26usm), 2. November 2026 (Englisch; abgerufen am 27. November 2026).
+[^src-nationthailand-20261123-bangkokairways-samui]: The Nation (Nongluck Ajanapanya): ["Bangkok Airways Scales Back U-Tapao Phase One to Unlock Ecosystem Growth"](https://www.nationthailand.com/business/corporate/40073822), 23. November 2026 (Englisch; abgerufen am 27. November 2026).
+[^src-aeroroutes-20261102-samui-reductions]: AeroRoutes (Jim Liu): ["Bangkok Airways Nov 2026 Koh Samui International Service Reductions"](https://www.aeroroutes.com/eng/261106-pgnov26usm), 2. November 2026 (Englisch; abgerufen am 27. November 2026).

@@ -29,8 +29,8 @@ Move post-leading media into optional `cover` frontmatter so single posts and li
 
 ## Sample posts
 
-* Image: `src/content/posts/2026/blogdepression-version-2026/index.md`
-* YouTube: `src/content/posts/2024/the-white-lotus-trailer/index.md`
+* Image: `src/content/posts/2026/07/blogdepression-version-2026/index.md`
+* YouTube: `src/content/posts/2024/12/the-white-lotus-trailer/index.md`
 * Vimeo: `src/content/posts/2021/03/thailand-vermisst-dich/index.md`
 
 The video samples should not keep duplicate body embeds after the cover renderer is active.

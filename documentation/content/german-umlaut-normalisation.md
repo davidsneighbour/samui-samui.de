@@ -20,7 +20,7 @@ Both commands call `src/scripts/normalize-german-characters.ts`. Without path ar
 
 ```bash
 node src/scripts/normalize-german-characters.ts --check src/content/posts/2026
-node src/scripts/normalize-german-characters.ts --write src/content/posts/2026/post/index.md
+node src/scripts/normalize-german-characters.ts --write src/content/posts/2026/11/post/index.md
 ```
 
 ## Replacement set

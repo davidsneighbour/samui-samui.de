@@ -80,8 +80,8 @@ Use the cover helper to audit and migrate historical posts:
 
 ```bash
 npm run covers -- audit --all --summary
-npm run covers -- migrate --path=2024/the-white-lotus-trailer --dry-run
-npm run covers -- migrate --path=2024/the-white-lotus-trailer
+npm run covers -- migrate --path=2024/12/the-white-lotus-trailer --dry-run
+npm run covers -- migrate --path=2024/12/the-white-lotus-trailer
 npm run covers -- migrate --all --review --mark-missing --dry-run
 ```
 

@@ -66,7 +66,7 @@ This is the tag to use directly inside post content (`src/content/posts/**/index
 * [`src/components/content/embeds/YoutubeScript.astro`](../../src/components/content/embeds/YoutubeScript.astro) — the `dnb-youtube` custom element definition (TypeScript, inside a `<script>` block).
 * [`src/layouts/BlogPost.astro`](../../src/layouts/BlogPost.astro) and `src/pages/[...slug].astro` — where the post-body scan and conditional `<YoutubeScript />` rendering happens.
 * Ported from [paulirish/lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed), specifically [`lite-yt-embed.js`](https://github.com/paulirish/lite-youtube-embed/blob/master/src/lite-yt-embed.js) and [`lite-yt-embed.css`](https://github.com/paulirish/lite-youtube-embed/blob/master/src/lite-yt-embed.css).
-* Demonstrated in [`src/content/posts/2024/the-white-lotus-trailer/index.md`](../../src/content/posts/2024/the-white-lotus-trailer/index.md).
+* Demonstrated in [`src/content/posts/2024/12/the-white-lotus-trailer/index.md`](../../src/content/posts/2024/12/the-white-lotus-trailer/index.md).
 * See also [`vimeo.md`](vimeo.md) for the sibling component this one mirrors.
 
 ## Privacy note on the placeholder

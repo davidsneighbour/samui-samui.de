@@ -4,7 +4,7 @@ Dates in German post citations use a day followed by a full German month name: `
 
 ## Checks
 
-`npm run lint:german-dates -- src/content/posts/2026/example/index.md` checks one post without changing it. With no paths, `npm run lint:german-dates` audits all content Markdown and MDX. Findings include the source file, line, column, original date, and a suggested German spelling. Findings cause a non-zero exit status; corrections remain editorial decisions.
+`npm run lint:german-dates -- src/content/posts/2026/11/example/index.md` checks one post without changing it. With no paths, `npm run lint:german-dates` audits all content Markdown and MDX. Findings include the source file, line, column, original date, and a suggested German spelling. Findings cause a non-zero exit status; corrections remain editorial decisions.
 
 The pre-commit lint-staged content task runs this check on edited Markdown and MDX. `npm run lint` (and so `npm run check`) also runs the whole-content audit. The last inherited English dates were normalised in [#1739](https://github.com/davidsneighbour/samui-samui.de/issues/1739), so any new finding fails the gate.
 

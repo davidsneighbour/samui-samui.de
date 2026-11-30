@@ -1,5 +1,7 @@
 # Markdown typography
 
+New and edited posts use straight ASCII quotation marks (`"`) and apostrophes (`'`) in prose, frontmatter, and source titles. Do not introduce curly quotation marks or apostrophes when drafting or editing posts. The 30 November 2026 cleanup normalised all posts dated 2026; it did not apply a blanket punctuation rewrite to the historical archive.
+
 Post Markdown uses a local remark plugin, `src/scripts/remark/typography.ts`, to restore Hugo-style prose shortcuts that are not part of CommonMark itself:
 
 | Source text | Rendered character |

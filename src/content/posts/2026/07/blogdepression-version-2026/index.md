@@ -19,6 +19,8 @@ publisher:
   seo: true
 ---
 
+<!-- cspell:words Blogdepression gabrielle vhtzz unsplash Blogmüdigkeit Redaktionsplan Blogsystem -->
+
 Es gibt Menschen, die behaupten, auf Koh Samui müsse man nur vor die Tür gehen, um etwas zu erleben. Traumstrände, tropische Stürme, Schlangen im Badezimmer, Touristen auf Motorrollern und gelegentlich ein Tierartenvertreter, der eine stark befahrene Straße mit mehr Übersicht überquert als die meisten Verkehrsteilnehmer.
 
 Material für einen Eintrag sollte also ausreichend vorhanden sein.
@@ -53,7 +55,7 @@ Nach zwei Wochen Pause kann man irgendeine kleine Beobachtung veröffentlichen. 
 
 Das ist doch Unsinn.
 
-Niemand sitzt seit Jahren vor samui-samui.de und drückt alle zehn Minuten auf Aktualisieren. Wahrscheinlich. Und falls doch, möchte ich mich an dieser Stelle entschuldigen und darauf hin weisen, dass es Hilfe gibt ;]
+Niemand sitzt seit Jahren vor samui-samui.de und drückt alle zehn Minuten auf Aktualisieren. Wahrscheinlich. Und falls doch, möchte ich mich an dieser Stelle entschuldigen und darauf hinweisen, dass es Hilfe gibt ;]
 
 Die eigentliche Hürde ist nicht der fehlende Stoff. Es ist die Vorstellung, dass ein neuer Beitrag die lange Pause rechtfertigen müsse. Aus einem simplen Blogeintrag wird dadurch ein Staatsakt. Und Staatsakte neigen dazu, verschoben zu werden.
 
@@ -67,7 +69,7 @@ Nicht jeder Text muss ein umfassender Reiseführer über Thailand sein.
 
 Ein kaputter Strommast, eine neue Ampel, ein ungewöhnliches Essen oder ein Hund, der seit drei Tagen denselben schattigen Parkplatz bewacht, können ausreichen. Blogs leben nicht nur von großen Ereignissen. Sie leben von Beobachtungen.
 
-Gerade auf Koh Samui sind die kleinen Veränderungen oft interessanter als die nächste Liste der zehn schönsten Strände. Übrigens sind die nur solange die schönsten Strände bis sie jemand listet und dann alle dort hin gehen.
+Gerade auf Koh Samui sind die kleinen Veränderungen oft interessanter als die nächste Liste der zehn schönsten Strände. Übrigens sind die nur solange die schönsten Strände bis sie jemand listet und dann alle dorthin gehen.
 
 ### 2. Schreiben und Veröffentlichen wieder trennen
 
@@ -143,3 +145,6 @@ Der Blog soll wieder ein Ort werden, an dem nicht nur Feiertagslisten, alte Meld
 Ob daraus jede Woche ein neuer Beitrag wird, verspreche ich nicht.
 
 Aber nach mehreren Jahren ist bereits ein zweiter Beitrag innerhalb desselben Jahrzehnts ein realistischer Fortschritt und wir befinden uns statistisch noch voll in diesem Durchschnitt.
+
+<!-- grammar-ignore GERMAN_WORD_REPEAT_BEGINNING_RULE Nach -->
+<!-- grammar-ignore UNPAIRED_BRACKETS ] -->

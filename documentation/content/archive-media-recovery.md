@@ -1164,9 +1164,9 @@ The following table is the remaining closure work list, including failures in po
 | [2019/07/papst-franziskus-in-thailand](../../src/content/posts/2019/07/papst-franziskus-in-thailand/index.md), line 32 | `https://www.bangkokpost.com/learning/learning-news/369531/pope-francis-accepts-pm-invitation-to-visit-Thailand` | TIMEOUT | Request timed out |
 | [2019/07/schnell-und-wuetend](../../src/content/posts/2019/07/schnell-und-wuetend/index.md), line 30 | `https://www.nationmultimedia.com/detail/around_thailand/30371065` | ERROR | Connection failed. Check network connectivity and firewall settings |
 | [2019/10/hausputz-1](../../src/content/posts/2019/10/hausputz-1/index.md), line 27 | `https://www.spiegel.de/panorama/gesellschaft/thailand-koenig-maha-vajiralongkorn-entzieht-geliebter-titel-a-1292591.html#ref=rss` | ERROR | Cannot find fragment |
-| [2024/feiertage-2025](../../src/content/posts/2024/feiertage-2025/index.md), line 40 | `file:///home/patrick/github.com/davidsneighbour/samui-samui.de/src/content/posts/2024/feiertage-2025/index.md#fn:1` | ERROR | Cannot find fragment |
-| [2024/feiertage-2025](../../src/content/posts/2024/feiertage-2025/index.md), line 46 | `file:///home/patrick/github.com/davidsneighbour/samui-samui.de/src/content/posts/2024/feiertage-2025/index.md#fn:1` | ERROR | Cannot find fragment |
-| [2024/feiertage-2025](../../src/content/posts/2024/feiertage-2025/index.md), line 54 | `file:///home/patrick/github.com/davidsneighbour/samui-samui.de/src/content/posts/2024/feiertage-2025/index.md#fn:1` | ERROR | Cannot find fragment |
+| [2024/feiertage-2025](../../src/content/posts/2024/12/feiertage-2025/index.md), line 40 | `file:///home/patrick/github.com/davidsneighbour/samui-samui.de/src/content/posts/2024/feiertage-2025/index.md#fn:1` | ERROR | Cannot find fragment |
+| [2024/feiertage-2025](../../src/content/posts/2024/12/feiertage-2025/index.md), line 46 | `file:///home/patrick/github.com/davidsneighbour/samui-samui.de/src/content/posts/2024/feiertage-2025/index.md#fn:1` | ERROR | Cannot find fragment |
+| [2024/feiertage-2025](../../src/content/posts/2024/12/feiertage-2025/index.md), line 54 | `file:///home/patrick/github.com/davidsneighbour/samui-samui.de/src/content/posts/2024/feiertage-2025/index.md#fn:1` | ERROR | Cannot find fragment |
 
 ## Photo restoration verification
 

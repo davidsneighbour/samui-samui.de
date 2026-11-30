@@ -14,6 +14,8 @@ cover:
 date: 2026-10-06T15:21:54+07:00
 ---
 
+<!-- cspell:words Duean asian Sart Duen thailandnow tham Preta Khanom Phong Deesum gepufftem Krayasat thailandfoundation sart duen Tempelgelände geordnetere -->
+
 Einmal im Jahr öffnet sich, so der Glaube, die Grenze zwischen der Welt der Lebenden und der Welt der Toten. Verstorbene Familienmitglieder dürfen zurückkehren, ihre Angehörigen besuchen und an den Verdiensten teilhaben, die ihnen die Lebenden widmen.
 
 Im Süden Thailands heißt diese Zeit Sat Duean Sip (สารทเดือนสิบ), das Fest des zehnten Mondmonats. In englischen Texten findet man häufig die Schreibweise *Sart Duen Sip*. Der zehnte Monat bezieht sich auf den thailändischen Mondkalender. Deshalb findet das Fest je nach Jahr im September oder Oktober statt.
@@ -60,7 +62,7 @@ Ein Teil der Gaben ist für Pret bestimmt, die keine Angehörigen mehr haben, di
 
 Dafür werden Süßigkeiten und andere Gaben auf dem Tempelgelände ausgelegt. Dieser Teil heißt Tang Pret. Mancherorts gibt es dafür ein eigenes Gerüst oder einen kleinen Pavillon, den Sala Pret.
 
-Nach Abschluss der religiösen Zeremonie beginnt Ching Pret (ชิงเปรต). „Ching“ bedeutet hier konkurrieren oder wegschnappen. Kinder, traditionell auch Erwachsene, stürzen sich auf die vorher für die Geister ausgelegten Speisen und versuchen, möglichst viel davon zu erwischen. Wer davon isst, soll wiederum Verdienste und Glück erhalten.
+Nach Abschluss der religiösen Zeremonie beginnt Ching Pret (ชิงเปรต). "Ching" bedeutet hier konkurrieren oder wegschnappen. Kinder, traditionell auch Erwachsene, stürzen sich auf die vorher für die Geister ausgelegten Speisen und versuchen, möglichst viel davon zu erwischen. Wer davon isst, soll wiederum Verdienste und Glück erhalten.
 
 In manchen Tempeln wurde daraus ein regelrechter Wettkampf: Die Gaben lagen auf hohen oder schwierig zu erklimmenden Konstruktionen. Moderne Veranstaltungen haben das teilweise entschärft und durch geordnetere Verfahren ersetzt. Auf die ernste Zeremonie für die Toten folgt also ein Wettrennen um deren übrig gebliebene Süßigkeiten.
 
@@ -78,3 +80,5 @@ Varianten von Ahnen- und Merit-Making-Festen zum thailändischen Sat gibt es auc
 
 [^src-thailandnow-20260923-festival-of-the-tenth-lunar-month]: Thailand Now: [The Festival of the Tenth Lunar Month](https://www.thailandnow.in.th/event/the-festival-of-the-tenth-lunar-month/), 23. September 2026 (abgerufen am 6. Oktober 2026).
 [^src-thailandfoundation-20220926-sart-duen-sip]: Thailand Foundation: [Sart Duen Sip: A Feast for the Dead](https://thailandfoundation.or.th/th/sart-duen-sip-a-feast-for-the-dead/), 26. September 2022 (abgerufen am 6. Oktober 2026).
+
+<!-- grammar-ignore GERMAN_WORD_REPEAT_BEGINNING_RULE Khanom -->

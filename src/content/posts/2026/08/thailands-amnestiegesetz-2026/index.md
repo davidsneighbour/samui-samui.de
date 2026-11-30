@@ -32,6 +32,8 @@ sources:
     src: "https://en.thairath.co.th/news/politic/2954710"
 ---
 
+<!-- cspell:words Djjg unsplash majeste offences Thairath PDRC Anutin Charnvirakul -->
+
 Seit dem 24. August 2026 gilt in Thailand ein neues Amnestiegesetz für zahlreiche Straftaten, die im Zusammenhang mit den politischen Auseinandersetzungen der vergangenen zwei Jahrzehnte stehen. Der offizielle Name ist etwas sperriger: **Peaceful Society Promotion Act B.E. 2569 (2026)**, also sinngemäß ein Gesetz zur Förderung einer friedlichen Gesellschaft.
 
 Das Gesetz wurde am 23. August in der Royal Gazette veröffentlicht und trat, wie darin ausdrücklich festgelegt, am folgenden Tag in Kraft. Es erfasst politische Versammlungen und politische Meinungsäußerungen aus dem Zeitraum **1. Januar 2005 bis 15. Juli 2025**.

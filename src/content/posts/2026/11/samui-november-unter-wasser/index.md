@@ -33,7 +33,7 @@ Am 25. November stellte das Katastrophenschutzamt DDPM fünfzehn Provinzen für 
 
 Und dann kommt der Dezember, und alle reden wieder vom Paradies.
 
-[^src-nationthailand-20261112-samui-flooding]: The Nation (Nuttapakron Ngamsopa): [„Koh Samui flooding prompts travel alert and emergency drainage“](https://www.nationthailand.com/news/general/40073409), 12. November 2026 (Englisch; abgerufen am 27. November 2026).
-[^src-nationthailand-20261118-tmd-heavy-rain]: The Nation: [„TMD expects heavy rain in seven southern provinces on Nov 19“](https://www.nationthailand.com/news/general/40073655), 18. November 2026 (Englisch; abgerufen am 27. November 2026).
-[^src-nationthailand-20261125-ddpm-flood-alert]: The Nation: [„DDPM puts 15 provinces on flood alert for November 27–30“](https://www.nationthailand.com/news/general/40073922), 25. November 2026 (Englisch; abgerufen am 27. November 2026).
-[^src-nationthailand-20261124-south-floods]: The Nation: [„South braces for another wave of heavy rain on November 27-30 as floods hit thousands of households“](https://www.nationthailand.com/news/general/40073854), 24. November 2026 (Englisch; abgerufen am 27. November 2026).
+[^src-nationthailand-20261112-samui-flooding]: The Nation (Nuttapakron Ngamsopa): ["Koh Samui flooding prompts travel alert and emergency drainage"](https://www.nationthailand.com/news/general/40073409), 12. November 2026 (Englisch; abgerufen am 27. November 2026).
+[^src-nationthailand-20261118-tmd-heavy-rain]: The Nation: ["TMD expects heavy rain in seven southern provinces on Nov 19"](https://www.nationthailand.com/news/general/40073655), 18. November 2026 (Englisch; abgerufen am 27. November 2026).
+[^src-nationthailand-20261125-ddpm-flood-alert]: The Nation: ["DDPM puts 15 provinces on flood alert for November 27–30"](https://www.nationthailand.com/news/general/40073922), 25. November 2026 (Englisch; abgerufen am 27. November 2026).
+[^src-nationthailand-20261124-south-floods]: The Nation: ["South braces for another wave of heavy rain on November 27-30 as floods hit thousands of households"](https://www.nationthailand.com/news/general/40073854), 24. November 2026 (Englisch; abgerufen am 27. November 2026).
