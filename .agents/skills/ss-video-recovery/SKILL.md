@@ -79,7 +79,7 @@ Search for the video ID, the archived title, the uploader, and the event or subj
 * articles that embedded or reported on the video (they may still embed a working video, and they can serve as sources);
 * reliable reporting that supports the post's factual claims, for a source footnote.
 
-Record the URL, publisher, title, and publication date of each useful source. Verify dates from the page itself (`datePublished`, `article:published_time`, JSON-LD, or the visible date). Many news sites answer scripted requests with a Cloudflare challenge (`<title>Just a moment...`). Then fetch the raw Wayback copy instead: `https://web.archive.org/web/<year>id_/<url>`.
+Do not use UK tabloid media (for example Daily Mail, The Sun, Mirror, Express, Metro, Daily Star) as sources or as replacement videos; the owner rejected them. Prefer the original uploader, Thai media, wire services, and established newspapers or broadcasters. Record the URL, publisher, title, and publication date of each useful source. Verify dates from the page itself (`datePublished`, `article:published_time`, JSON-LD, or the visible date). Many news sites answer scripted requests with a Cloudflare challenge (`<title>Just a moment...`). Then fetch the raw Wayback copy instead: `https://web.archive.org/web/<year>id_/<url>`.
 
 For a widely filmed event, collect candidate IDs from the embeds in contemporary news articles (search the raw HTML for `youtube.com/embed/<id>`), then check each with oEmbed and read the watch page for `publishDate`, `lengthSeconds`, `playableInEmbed`, and `shortDescription` (for reuse terms). Also check the post's own external links: a dead link may have a Wayback copy, and old news articles often name the original uploader.
 
