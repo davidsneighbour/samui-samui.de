@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.9.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.8.0...v3.9.0) (2026-11-30)
+
+### Content
+
+* **new:** put Samui’s rainy spell in perspective ([0c675af](https://github.com/davidsneighbour/samui-samui.de/commit/0c675aff3b28d1d19155cd18db7b491829632f21)), closes [#1926](https://github.com/davidsneighbour/samui-samui.de/issues/1926)
+* normalise post quotes and bundle paths ([2fc9b89](https://github.com/davidsneighbour/samui-samui.de/commit/2fc9b8923f7c9aa6735a46ad4098fdad29135e67)), closes [#1927](https://github.com/davidsneighbour/samui-samui.de/issues/1927)
+
 ## [3.8.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.7.0...v3.8.0) (2026-11-30)
 
 ### Content
