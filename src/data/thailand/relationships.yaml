@@ -1,0 +1,15 @@
+- source: thaksin-shinawatra
+  target: yingluck-shinawatra
+  type: sibling
+  label: Yingluck ist Thaksins jüngere Schwester.
+  reference: https://en.wikipedia.org/wiki/Yingluck_Shinawatra
+- source: thaksin-shinawatra
+  target: paetongtarn-shinawatra
+  type: child
+  label: Paetongtarn ist Thaksins Tochter.
+  reference: https://en.wikipedia.org/wiki/Paetongtarn_Shinawatra
+- source: thaksin-shinawatra
+  target: somchai-wongsawat
+  type: sibling-in-law
+  label: Somchai ist mit Thaksins Schwester Yaowapha verheiratet.
+  reference: https://en.wikipedia.org/wiki/Somchai_Wongsawat

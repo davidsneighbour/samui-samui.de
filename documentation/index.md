@@ -3,6 +3,8 @@
 
 ## Components
 
+* [Wide page layout](components/page-layout.md) documents the optional `wide-layout` frontmatter flag and preserved prose width.
+
 * [Analytics](components/analytics.md) links the official Matomo JavaScript and HTTP Tracking API references used by `Analytics.astro`.
 * [Author block](components/author-block.md) documents the article author block, its life bar, and the "Tag X auf Samui" marker for the post's date.
 * [Back-to-top button](components/back-to-top.md) documents the floating `Zum Seitenanfang` button, its desktop and touch visibility rules, focus handling, and show/hide animation.
@@ -59,6 +61,8 @@
 * [Video thumbnail cache](content/video-thumbnail-cache.md) documents the locally cached YouTube/Vimeo poster images, the fetch/verify script, and its lint-staged and GitHub Actions wiring.
 
 ## Features
+
+* [Information timelines](features/info-timeline.md) documents Infothek, the reusable timeline, source conventions, portraits, and future people integration.
 
 * [Homepage](features/homepage.md) documents the full lead article, ten recent previews, continuous pagination, and mixed editorial discovery.
 * [In-page scrolling](features/in-page-scrolling.md) documents the smooth glide for same-page jump links and why arrivals on a page stay instant.

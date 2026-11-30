@@ -23,6 +23,7 @@ import {
   serialiseHistoricalCurrency,
 } from '@utils/currency/historical';
 import { formatDate, getPostDateParts } from '@utils/dates';
+import { pageMainClasses } from '@utils/page-layout';
 import { proseClasses } from '@utils/prose';
 import type { PostReadingTime } from '@utils/reading-time';
 import {
@@ -43,6 +44,7 @@ const AuthorBio = authorFooter
   : undefined;
 
 type Props = {
+  wideLayout?: boolean | undefined;
   title: string;
   relic?: RelicReview | undefined;
   currency?: HistoricalCurrency | undefined;
@@ -94,6 +96,7 @@ const {
   relatedPosts = [],
   taxonomies = [],
   themen,
+  wideLayout = false,
   hasVimeo = false,
   hasYoutube = false,
 } = Astro.props as Props;
@@ -145,7 +148,7 @@ const publishedYear = publishedOn
     <main
       id="main"
       tabindex="-1"
-      class="mx-auto max-w-4xl px-4 py-8"
+      class={pageMainClasses(wideLayout)}
     >
       <article
         data-relic={relic?.status === 'relic' ? 'true' : undefined}

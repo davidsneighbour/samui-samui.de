@@ -2,6 +2,7 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { historicalCurrencySchema } from './utils/currency/historical-schema';
+import { wideLayoutSchema } from './utils/page-layout';
 import { relicReviewSchema } from './utils/relic';
 import { staticMapsSchema } from './utils/static-maps/schema';
 import { eventDateSchema } from './utils/taxonomies/event-dates';
@@ -146,6 +147,7 @@ const posts = defineCollection({
       themen: z.array(z.string()).default([]),
       url: z.string().optional(),
       video: z.string().optional(),
+      'wide-layout': wideLayoutSchema,
     })
     .loose(),
 });

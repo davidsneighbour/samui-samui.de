@@ -1,0 +1,324 @@
+---
+import { getCollection } from 'astro:content';
+import Timeline from '@components/features/info-timeline/Timeline.astro';
+import { primeMinisters, relationships } from '@data/thailand/prime-ministers';
+import PageLayout from '@layouts/PageLayout.astro';
+import {
+  formatHistoricalDate as date,
+  statusLabels,
+} from '@utils/info-timeline/schema';
+
+const { people, checkedThrough, source } = primeMinisters;
+const existingPeople = new Set(
+  (await getCollection('personen')).map((p) => p.id),
+);
+const frontmatter = {
+  description:
+    'Thailands Regierungschefs auf einer Zeitachse: offizielle Nummern, Amtszeiten, Vertretungen, Parteien und familiäre Verbindungen.',
+  title: 'Thailands Premierminister seit 1932',
+  'wide-layout': true,
+};
+const id = 'thailand-pm';
+const relatedPeople = new Set(
+  relationships.flatMap((r) => [r.source, r.target]),
+);
+const items = people
+  .flatMap((p) =>
+    p.terms.map((t) => ({
+      caption: `${date(t.start)} – ${t.end ? date(t.end) : `offen (Stand ${date(checkedThrough)})`}`,
+      end: t.end,
+      family: relatedPeople.has(p.id),
+      id: `${p.id}-${t.start}`,
+      image: p.portrait.src,
+      number: p.number,
+      party: t.party,
+      person: p.id,
+      start: t.start,
+      status: t.status,
+      statusLabel:
+        t.status === 'regular'
+          ? 'Premierminister'
+          : t.status === 'acting'
+            ? 'Vertretung'
+            : 'Militärführung',
+      subtitle: p.died
+        ? `${p.born.slice(0, 4)}–${p.died.slice(0, 4)}`
+        : `geb. ${p.born.slice(0, 4)}`,
+      title: p.name,
+    })),
+  )
+  .sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+---
+
+<PageLayout frontmatter={frontmatter}>
+  <a
+    slot="breadcrumbs"
+    href="/info/"
+    class="block mb-4 text-link underline"
+    >Infothek</a
+  >
+  <p class="mb-4 mx-auto max-w-(--reading-measure)">
+    Von der ersten Regierung nach dem Ende der absoluten Monarchie bis zu Anutin
+    Charnvirakul: Diese Zeitachse zeigt die offiziell gezählten Premierminister
+    sowie Vertretungen und Militärführungen zwischen den Regierungen.
+  </p>
+  <p class="mb-8 text-sm mx-auto max-w-(--reading-measure)">
+    Datenstand: {date(checkedThrough)}. „Offen“ bedeutet: zum angegebenen
+    Datenstand im Amt. Die Darstellung ist keine laufende Nachrichtenquelle.
+    <a
+      href="#quellen"
+      class="text-link underline"
+      >Quellen und Datumsregeln</a
+    >
+  </p>
+  <Timeline
+    id={id}
+    items={items}
+    through={checkedThrough}
+    numberingNote="Nummern bezeichnen Personen, nicht Kabinette. Vertretungen und Militärführungen erhalten keine eigene offizielle Nummer."
+    legend="Durchgezogen: PM-Amt · gestrichelt: Vertretung · gepunktet: Militärführung. Parallele Balken markieren Vertretungen während einer Beurlaubung oder Suspendierung."
+  >
+    <section
+      class="timeline-layers mx-auto max-w-(--reading-measure)"
+      aria-label="Zusätzliche Ebenen"
+    >
+      <h2 class="text-2xl mb-4">Parteien und Familie</h2>
+      <div
+        class="flex flex-wrap gap-4"
+        data-enhance-only
+        hidden
+      >
+        <label
+          ><input
+            type="checkbox"
+            data-layer="party"
+          >
+          Parteien einblenden</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            data-layer="family"
+          >
+          Familiäre Verbindungen einblenden</label
+        >
+      </div>
+      <div
+        data-layer-content="party"
+        hidden
+      >
+        <p>
+          Die Karten zeigen die Partei oder politische Zuordnung während des
+          jeweiligen Zeitraums. „Militär“ und „parteilos“ sind keine Parteien.
+          Ein Pfeil bezeichnet einen Wechsel; die Jahresangaben geben keine
+          tagesgenauen Parteigrenzen vor. Nähe zu einer Partei ist keine
+          Mitgliedschaft.
+        </p>
+      </div>
+      <div
+        data-layer-content="family"
+        hidden
+      >
+        <p>
+          Markiert sind Thaksin und drei mit ihm verwandte oder verschwägerte
+          Premierminister. Daraus folgt keine Aussage über alle politischen
+          Verbündeten oder eine Mehrheit der jüngsten Regierungschefs.
+        </p>
+        <ul class="list-disc pl-8 my-4">
+          {relationships.map((r) => (
+            <li>
+              {r.label}{' '}
+              <a class="text-link underline" href={r.reference}>
+                Beleg
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <noscript
+        ><p>
+          Die Zusatzebenen benötigen JavaScript. Parteien stehen auch in der
+          Liste. Thaksin ist Yinglucks Bruder, Paetongtarns Vater und Somchais
+          Schwager. Die Belege stehen unter <a href="#quellen">Quellen</a>.
+        </p></noscript
+      >
+    </section>
+    <section
+      class="mx-auto max-w-(--reading-measure)"
+      id={`${id}-list`}
+      aria-labelledby={`${id}-list-title`}
+    >
+      <h2
+        id={`${id}-list-title`}
+        class="text-2xl mb-4"
+      >
+        Listenansicht
+      </h2>
+      <label
+        data-search-label
+        data-enhance-only
+        hidden
+        >Person, Nummer oder Partei suchen<input
+          type="search"
+          data-search
+          placeholder="Name, Nr. 23, Pheu Thai …"
+        ></label
+      >
+      <p
+        data-results
+        role="status"
+      >
+        {people.length} Personen
+      </p>
+      {people.map((p) => (
+        <article
+          class="timeline-person"
+          id={`${id}-person-${p.id}`}
+          data-detail={p.id}
+          data-leute={p.leute}
+        >
+          <img
+            src={p.portrait.src}
+            alt={`Porträt von ${p.name}`}
+            width="96"
+            height="120"
+            loading="lazy"
+          />
+          <h3>
+            {p.number !== null ? `Nr. ${p.number}: ` : ''}
+            {p.name}
+          </h3>
+          <p>
+            Geboren: {date(p.born)}
+            {p.died ? ` · Gestorben: ${date(p.died)}` : ''}
+          </p>
+          <ul>
+            {p.terms.map((t) => (
+              <li>
+                <strong>
+                  {date(t.start)} –{' '}
+                  {t.end
+                    ? date(t.end)
+                    : `offen (Stand ${date(checkedThrough)})`}
+                </strong>
+                <br />
+                {statusLabels[t.status]} · {t.party}
+                {t.note && <p>{t.note}</p>}
+                {t.source && <a href={t.source}>Beleg zur Amtszeit</a>}
+              </li>
+            ))}
+          </ul>
+          {p.note && <p>{p.note}</p>}
+          {relationships
+            .filter((r) => r.source === p.id || r.target === p.id)
+            .map((r) => (
+              <p>
+                {r.label} <a href={r.reference}>Beleg</a>
+              </p>
+            ))}
+          <p>
+            <a href={p.source}>Biographische Angaben und weitere Quellen</a>
+            {existingPeople.has(p.leute) && (
+              <>
+                {' '}
+                · <a href={`/archiv/personen/${p.leute}/`}>Person im Archiv</a>
+              </>
+            )}
+          </p>
+          <p class="text-sm">
+            Photo: {p.portrait.author} ·{' '}
+            <a href={p.portrait.licenceUrl}>{p.portrait.licence}</a> ·{' '}
+            <a href={p.portrait.commons}>Datei auf Wikimedia Commons</a>.{' '}
+            {p.portrait.modified} {p.portrait.credit}
+          </p>
+        </article>
+      ))}
+    </section>
+  </Timeline>
+  <section
+    id="quellen"
+    class="mt-10 space-y-4 mx-auto max-w-(--reading-measure)"
+  >
+    <h2 class="text-2xl">Quellen und Datumsregeln</h2>
+    <p>
+      Grundlage ist die
+      <a
+        class="text-link underline"
+        href={source}
+        >Wikipedia-Liste vom 20. November 2026</a
+      >
+      (CC BY-SA 4.0, Bearbeitungsverlauf dort verlinkt), ergänzt und geprüft
+      anhand der unten genannten Regierungsquellen und der verlinkten
+      Biographien. Lebensdaten erscheinen nur mit der in den Quellen belegten
+      Genauigkeit.
+    </p>
+    <p>
+      Die Nummern folgen der offiziellen Zählung nach Personen. Zusammenhängende
+      PM-Zeiträume werden über Kabinettswechsel hinweg zusammengefasst.
+      Getrennte Rückkehr ins Amt und Änderungen zwischen Militärführung,
+      Vertretung und regulärem Amt erhalten eigene Balken. Anutins erneute
+      Ernennung 2026 ist zusätzlich getrennt erfasst. Surayuds
+      Übergangsregierung zählt als offizielles PM-Amt.
+    </p>
+    <p>
+      Datumsgrenzen folgen der politischen Chronologie der Liste und, wo
+      gesondert belegt, dem Datum des Ernennungsbefehls. Vereidigung, Empfang
+      des Befehls und Amtszeit eines gesamten Kabinetts können auf andere Tage
+      fallen. Das Regierungsarchiv verwendet teilweise Kabinettszeiträume. Die
+      Darstellung behauptet daher keine einheitliche juristische Definition
+      aller historischen Amtsgrenzen.
+    </p>
+    <p>
+      Vertretungen während Thaksins Beurlaubung 2006 sowie der Suspendierungen
+      Prayuts 2022 und Paetongtarns 2025 liegen parallel zum nominellen PM-Amt.
+      Ein paralleler Balken bedeutet keine zweite offizielle Nummer.
+      Tagesgrenzen werden ohne Uhrzeiten dargestellt; kleine Lücken an
+      Übergängen werden nicht künstlich geschlossen.
+    </p>
+    <ul class="list-disc pl-8 space-y-2">
+      <li>
+        <a
+          class="text-link underline"
+          href="https://archives.thaigov.go.th/en/history/prime-minister"
+          >Regierungsarchiv: offizielle Personen und Kabinette</a
+        >
+      </li>
+      <li>
+        <a
+          class="text-link underline"
+          href="https://www.thaigov.go.th/en/cabinet/prime-minister"
+          >Regierungsseite: Anutin Charnvirakul</a
+        >
+      </li>
+      <li>
+        <a
+          class="text-link underline"
+          href="https://thailand.prd.go.th/en/content/page/index/id/316395"
+          >Paetongtarn: Ernennungsbefehl vom 16. August 2024, Empfang am 18.
+          August</a
+        >
+      </li>
+      <li>
+        <a
+          class="text-link underline"
+          href="https://thailand.prd.go.th/en/content/category/detail/id/48/iid/421551"
+          >Anutin: Ernennung am 7. September 2025</a
+        >
+      </li>
+      <li>
+        <a
+          class="text-link underline"
+          href="https://thailand.prd.go.th/en/content/category/detail/id/48/iid/487230"
+          >Anutin: zweite Ernennung am 19. März 2026, Empfang am 20. März</a
+        >
+      </li>
+      {relationships.map((r) => (
+        <li>
+          <a class="text-link underline" href={r.reference}>
+            {r.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</PageLayout>

@@ -1,0 +1,983 @@
+# Editorial snapshot. See documentation/features/info-timeline.md.
+checkedThrough: 2026-11-30
+source: https://en.wikipedia.org/w/index.php?title=List_of_prime_ministers_of_Thailand&oldid=1386761184
+people:
+  - id: manopakorn-nitithada
+    number: 1
+    name: Manopakorn Nitithada
+    born: 1884-07-15
+    died: 1948-10-01
+    source: https://en.wikipedia.org/wiki/Phraya_Manopakorn_Nitithada
+    leute: manopakorn-nitithada
+    portrait:
+      src: /assets/info/prime-ministers/manopakorn-nitithada.webp
+      commons: https://commons.wikimedia.org/wiki/File:Kon_Hutasing.jpg
+      author: Urheber unbekannt
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Kon_Hutasing.jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1932-06-28
+        end: 1933-06-20
+        status: regular
+        party: Parteilos
+  - id: phahon-phonphayuhasena
+    number: 2
+    name: Phahon Phonphayuhasena
+    born: 1887-03-29
+    died: 1947-02-14
+    source: https://en.wikipedia.org/wiki/Phraya_Phahonphonphayuhasena
+    leute: phahon-phonphayuhasena
+    portrait:
+      src: /assets/info/prime-ministers/phahon-phonphayuhasena.webp
+      commons: https://commons.wikimedia.org/wiki/File:Phraya_Pahol.jpg
+      author: Urheber unbekannt
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Phraya_Pahol.jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1933-06-21
+        end: 1938-12-16
+        status: regular
+        party: Khana Ratsadon
+  - id: plaek-phibunsongkhram
+    number: 3
+    name: Plaek Phibunsongkhram
+    born: 1897-07-14
+    died: 1964-06-11
+    source: https://en.wikipedia.org/wiki/Plaek_Phibunsongkhram
+    leute: plaek-phibunsongkhram
+    portrait:
+      src: /assets/info/prime-ministers/plaek-phibunsongkhram.webp
+      commons: https://commons.wikimedia.org/wiki/File:Plaek_Phibunsongkhram_(cropped).jpg
+      author: Ministry of Defence of Thailand
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Plaek_Phibunsongkhram_(cropped).jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1938-12-16
+        end: 1944-08-01
+        status: regular
+        party: Khana Ratsadon
+      - start: 1948-04-08
+        end: 1957-09-16
+        status: regular
+        party: Konservative Partei(bis 1955) → Seri Manangkhasila(ab 1955)
+  - id: khuang-aphaiwong
+    number: 4
+    name: Khuang Aphaiwong
+    born: 1902-05-17
+    died: 1968-03-15
+    source: https://en.wikipedia.org/wiki/Khuang_Aphaiwong
+    leute: khuang-aphaiwong
+    portrait:
+      src: /assets/info/prime-ministers/khuang-aphaiwong.webp
+      commons: https://commons.wikimedia.org/wiki/File:%E0%B8%84%E0%B8%A7%E0%B8%87_%E0%B8%AD%E0%B8%A0%E0%B8%B1%E0%B8%A2%E0%B8%A7%E0%B8%87%E0%B8%A8%E0%B9%8C_%E0%B8%AD%E0%B8%AA%E0%B8%8A_(cropped).jpg
+      author: Unknown photographer
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:%E0%B8%84%E0%B8%A7%E0%B8%87_%E0%B8%AD%E0%B8%A0%E0%B8%B1%E0%B8%A2%E0%B8%A7%E0%B8%87%E0%B8%A8%E0%B9%8C_%E0%B8%AD%E0%B8%AA%E0%B8%8A_(cropped).jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1944-08-01
+        end: 1945-08-31
+        status: regular
+        party: Khana Ratsadon
+      - start: 1946-01-31
+        end: 1946-03-24
+        status: regular
+        party: Khana Ratsadon
+      - start: 1947-11-10
+        end: 1948-04-08
+        status: regular
+        party: Demokratische Partei
+  - id: thawi-bunyaket
+    number: 5
+    name: Thawi Bunyaket
+    born: 1904-11-10
+    died: 1971-11-03
+    source: https://en.wikipedia.org/wiki/Thawi_Bunyaket
+    leute: thawi-bunyaket
+    portrait:
+      src: /assets/info/prime-ministers/thawi-bunyaket.webp
+      commons: https://commons.wikimedia.org/wiki/File:Tawee_Boonyaket.jpg
+      author: unkonwn
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Tawee_Boonyaket.jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1945-08-31
+        end: 1945-09-17
+        status: regular
+        party: Khana Ratsadon
+  - id: seni-pramoj
+    number: 6
+    name: Seni Pramoj
+    born: 1905-05-26
+    died: 1997-07-28
+    source: https://en.wikipedia.org/wiki/Seni_Pramoj
+    leute: seni-pramoj
+    portrait:
+      src: /assets/info/prime-ministers/seni-pramoj.webp
+      commons: https://commons.wikimedia.org/wiki/File:Seni_Pramot_1961_cropped.jpg
+      author: Joop van Bilsen for Anefo
+      licence: CC0
+      licenceUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1945-09-17
+        end: 1946-01-31
+        status: regular
+        party: Free Thai
+      - start: 1975-02-15
+        end: 1975-03-14
+        status: regular
+        party: Demokratische Partei
+      - start: 1976-04-20
+        end: 1976-10-06
+        status: regular
+        party: Demokratische Partei
+  - id: pridi-banomyong
+    number: 7
+    name: Pridi Banomyong
+    born: 1900-05-11
+    died: 1983-05-02
+    source: https://en.wikipedia.org/wiki/Pridi_Banomyong
+    leute: pridi-banomyong
+    portrait:
+      src: /assets/info/prime-ministers/pridi-banomyong.webp
+      commons: https://commons.wikimedia.org/wiki/File:Pridi_Banomyong_in_1946_(cropped).png
+      author: Thai government (รัฐบาลไทย)
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Pridi_Banomyong_in_1946_(cropped).png
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1946-03-24
+        end: 1946-08-23
+        status: regular
+        party: Sahachip
+  - id: thawan-thamrongnawasawat
+    number: 8
+    name: Thawan Thamrongnawasawat
+    born: 1901-11-21
+    died: 1988-12-03
+    source: https://en.wikipedia.org/wiki/Thawan_Thamrongnawasawat
+    leute: thawan-thamrongnawasawat
+    portrait:
+      src: /assets/info/prime-ministers/thawan-thamrongnawasawat.webp
+      commons: https://commons.wikimedia.org/wiki/File:Thawal_Thamrong_Navaswadhi_(cropped).jpg
+      author: Urheber unbekannt
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Thawal_Thamrong_Navaswadhi_(cropped).jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1946-08-23
+        end: 1947-11-08
+        status: regular
+        party: Verfassungsfront
+  - id: phin-choonhavan
+    number: null
+    name: Phin Choonhavan
+    born: 1891-08-14
+    died: 1973-01-26
+    source: https://en.wikipedia.org/wiki/Phin_Choonhavan
+    leute: phin-choonhavan
+    portrait:
+      src: /assets/info/prime-ministers/phin-choonhavan.webp
+      commons: https://commons.wikimedia.org/wiki/File:Phin_Choonhavan_(cropped).jpg
+      author: Urheber unbekannt
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Phin_Choonhavan_(cropped).jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1947-11-08
+        end: 1947-11-10
+        status: military
+        party: Militär
+  - id: sarit-thanarat
+    number: 11
+    name: Sarit Thanarat
+    born: 1908-06-16
+    died: 1963-12-08
+    source: https://en.wikipedia.org/wiki/Sarit_Thanarat
+    leute: sarit-thanarat
+    portrait:
+      src: /assets/info/prime-ministers/sarit-thanarat.webp
+      commons: https://commons.wikimedia.org/wiki/File:Sarit_Thanarat_in_1950s.jpg
+      author: Urheber unbekannt
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Sarit_Thanarat_in_1950s.jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1957-09-16
+        end: 1957-09-21
+        status: military
+        party: Militär
+      - start: 1958-10-20
+        end: 1959-02-09
+        status: military
+        party: Militär
+      - start: 1959-02-09
+        end: 1963-12-08
+        status: regular
+        party: Militär
+  - id: pote-sarasin
+    number: 9
+    name: Pote Sarasin
+    born: 1905-03-25
+    died: 2000-09-28
+    source: https://en.wikipedia.org/wiki/Pote_Sarasin
+    leute: pote-sarasin
+    portrait:
+      src: /assets/info/prime-ministers/pote-sarasin.webp
+      commons: https://commons.wikimedia.org/wiki/File:Pote_Sarasin,_Ambassador_of_Thailand.jpg
+      author: The creator compiled or maintained the parent series, Historic Photograph File of National Archives Events and Personnel, between 1935–1975.
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Pote_Sarasin,_Ambassador_of_Thailand.jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1957-09-21
+        end: 1958-01-01
+        status: regular
+        party: Parteilos
+  - id: thanom-kittikachorn
+    number: 10
+    name: Thanom Kittikachorn
+    born: 1911-08-11
+    died: 2004-06-16
+    source: https://en.wikipedia.org/wiki/Thanom_Kittikachorn
+    leute: thanom-kittikachorn
+    portrait:
+      src: /assets/info/prime-ministers/thanom-kittikachorn.webp
+      commons: https://commons.wikimedia.org/wiki/File:Prime_Minister_Thanom_Kittikachorn_(cropped).jpg
+      author: Joost Evers for Anefo
+      licence: CC0
+      licenceUrl: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1958-01-01
+        end: 1958-10-20
+        status: regular
+        party: Nationalsozialistische Partei
+      - start: 1963-12-09
+        end: 1971-11-17
+        status: regular
+        party: Militär(bis 1968) → United Thai People's(1968–1971)
+      - start: 1971-11-17
+        end: 1972-12-18
+        status: military
+        party: Militär(ab 1971)
+      - start: 1972-12-18
+        end: 1973-10-14
+        status: regular
+        party: Militär(ab 1971)
+  - id: sanya-dharmasakti
+    number: 12
+    name: Sanya Dharmasakti
+    born: 1907-04-05
+    died: 2002-01-06
+    source: https://en.wikipedia.org/wiki/Sanya_Dharmasakti
+    leute: sanya-dharmasakti
+    portrait:
+      src: /assets/info/prime-ministers/sanya-dharmasakti.webp
+      commons: https://commons.wikimedia.org/wiki/File:Sanya_Dharmasakti_1974_(cropped).jpg
+      author: Norman Peagam
+      licence: CC BY 2.0
+      licenceUrl: https://creativecommons.org/licenses/by/2.0
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1973-10-14
+        end: 1975-02-15
+        status: regular
+        party: Parteilos
+  - id: kukrit-pramoj
+    number: 13
+    name: Kukrit Pramoj
+    born: 1911-04-20
+    died: 1995-10-09
+    source: https://en.wikipedia.org/wiki/Kukrit_Pramoj
+    leute: kukrit-pramoj
+    portrait:
+      src: /assets/info/prime-ministers/kukrit-pramoj.webp
+      commons: https://commons.wikimedia.org/wiki/File:Kukrit_Pramoj_1974_(cropped-1).jpg
+      author: Norman Peagam
+      licence: CC BY 2.0
+      licenceUrl: https://creativecommons.org/licenses/by/2.0
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1975-03-14
+        end: 1976-04-20
+        status: regular
+        party: Social Action
+  - id: sangad-chaloryu
+    number: null
+    name: Sangad Chaloryu
+    born: 1916-03-04
+    died: 1980-11-23
+    source: https://en.wikipedia.org/wiki/Sangad_Chaloryu
+    leute: sangad-chaloryu
+    portrait:
+      src: /assets/info/prime-ministers/sangad-chaloryu.webp
+      commons: https://commons.wikimedia.org/wiki/File:%E0%B8%AA%E0%B8%87%E0%B8%B1%E0%B8%94_%E0%B8%8A%E0%B8%A5%E0%B8%AD%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88.webp
+      author: Urheber unbekannt
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:%E0%B8%AA%E0%B8%87%E0%B8%B1%E0%B8%94_%E0%B8%8A%E0%B8%A5%E0%B8%AD%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88.webp
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1976-10-06
+        end: 1976-10-08
+        status: military
+        party: Militär
+      - start: 1977-10-20
+        end: 1977-11-11
+        status: military
+        party: Militär
+  - id: thanin-kraivichien
+    number: 14
+    name: Thanin Kraivichien
+    born: 1927-04-05
+    died: 2025-02-23
+    source: https://en.wikipedia.org/wiki/Thanin_Kraivichien
+    leute: thanin-kraivichien
+    portrait:
+      src: /assets/info/prime-ministers/thanin-kraivichien.webp
+      commons: https://commons.wikimedia.org/wiki/File:Thanin_and_Whitehouse_(cropped).jpg
+      author: Norman Peagam
+      licence: CC BY 2.0
+      licenceUrl: https://creativecommons.org/licenses/by/2.0
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1976-10-08
+        end: 1977-10-20
+        status: regular
+        party: Parteilos
+  - id: kriangsak-chamanan
+    number: 15
+    name: Kriangsak Chamanan
+    born: 1917-12-17
+    died: 2003-12-23
+    source: https://en.wikipedia.org/wiki/Kriangsak_Chamanan
+    leute: kriangsak-chamanan
+    portrait:
+      src: /assets/info/prime-ministers/kriangsak-chamanan.webp
+      commons: https://commons.wikimedia.org/wiki/File:Kriangsak_Chomanan_1976_(cropped2).jpg
+      author: Norman Peagam
+      licence: CC BY 2.0
+      licenceUrl: https://creativecommons.org/licenses/by/2.0
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1977-11-11
+        end: 1980-03-03
+        status: regular
+        party: Militär(bis 1978) → Parteilos(ab 1978)
+  - id: prem-tinsulanonda
+    number: 16
+    name: Prem Tinsulanonda
+    born: 1920-08-26
+    died: 2019-05-26
+    source: https://en.wikipedia.org/wiki/Prem_Tinsulanonda
+    leute: prem-tinsulanonda
+    portrait:
+      src: /assets/info/prime-ministers/prem-tinsulanonda.webp
+      commons: https://commons.wikimedia.org/wiki/File:Prem_Tinsulanonda_1984.jpg
+      author: "Series: Reagan White House Photographs, 1/20/1981 - 1/20/1989 Collection: White House Photographic Collection, 1/20/1981 - 1/20/1989"
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Prem_Tinsulanonda_1984.jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1980-03-03
+        end: 1988-08-04
+        status: regular
+        party: Militär(bis 1981) → Parteilos(ab 1981)
+  - id: chatichai-choonhavan
+    number: 17
+    name: Chatichai Choonhavan
+    born: 1920-04-05
+    died: 1998-05-06
+    source: https://en.wikipedia.org/wiki/Chatichai_Choonhavan
+    leute: chatichai-choonhavan
+    portrait:
+      src: /assets/info/prime-ministers/chatichai-choonhavan.webp
+      commons: https://commons.wikimedia.org/wiki/File:Chatichai_Choonhavan_1990.jpg
+      author: European Communities
+      licence: CC BY 4.0
+      licenceUrl: https://creativecommons.org/licenses/by/4.0
+      credit: © European Union, 2026
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1988-08-04
+        end: 1991-02-23
+        status: regular
+        party: Thai Nation
+  - id: sunthorn-kongsompong
+    number: null
+    name: Sunthorn Kongsompong
+    born: 1931-08-01
+    died: 1999-08-02
+    source: https://en.wikipedia.org/wiki/Sunthorn_Kongsompong
+    leute: sunthorn-kongsompong
+    portrait:
+      src: /assets/info/prime-ministers/sunthorn-kongsompong.webp
+      commons: https://commons.wikimedia.org/wiki/File:GEN_Sunthorn_Kongsompong_(1990).jpg
+      author: "Scene Camera Operator: Al Chang"
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:GEN_Sunthorn_Kongsompong_(1990).jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1991-02-23
+        end: 1991-03-02
+        status: military
+        party: Militär
+  - id: anand-panyarachun
+    number: 18
+    name: Anand Panyarachun
+    born: 1932-08-09
+    died: null
+    source: https://en.wikipedia.org/wiki/Anand_Panyarachun
+    leute: anand-panyarachun
+    portrait:
+      src: /assets/info/prime-ministers/anand-panyarachun.webp
+      commons: https://commons.wikimedia.org/wiki/File:Anan_Panyarachun_1995_cropped.jpg
+      author: Universitätsarchiv St.Gallen | Regina Kühne | HSGN 028/01026 | CC-BY-SA 4.0
+      licence: CC BY-SA 4.0
+      licenceUrl: https://creativecommons.org/licenses/by-sa/4.0
+      credit: Universitätsarchiv St.Gallen | Regina Kühne | HSGN 028/01026 | CC-BY-SA 4.0
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1991-03-02
+        end: 1992-04-07
+        status: regular
+        party: Parteilos
+      - start: 1992-06-10
+        end: 1992-09-23
+        status: regular
+        party: Parteilos
+  - id: suchinda-kraprayoon
+    number: 19
+    name: Suchinda Kraprayoon
+    born: 1933-08-06
+    died: 2025-06-10
+    source: https://en.wikipedia.org/wiki/Suchinda_Kraprayoon
+    leute: suchinda-kraprayoon
+    portrait:
+      src: /assets/info/prime-ministers/suchinda-kraprayoon.webp
+      commons: https://commons.wikimedia.org/wiki/File:Suchinda_Kraprayoon_in_1992_(cropped).jpg
+      author: DarKFuReXZ
+      licence: CC BY-SA 4.0
+      licenceUrl: https://creativecommons.org/licenses/by-sa/4.0
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1992-04-07
+        end: 1992-05-24
+        status: regular
+        party: Parteilos
+  - id: meechai-ruchuphan
+    number: null
+    name: Meechai Ruchuphan
+    born: 1938-02-02
+    died: null
+    source: https://en.wikipedia.org/wiki/Meechai_Ruchuphan
+    leute: meechai-ruchuphan
+    portrait:
+      src: /assets/info/prime-ministers/meechai-ruchuphan.webp
+      commons: https://commons.wikimedia.org/wiki/File:Meechai_Ruchuphan.jpg
+      author: "© Communautes Europeennes 1998 - Source : PE"
+      licence: European Parliament
+      licenceUrl: https://www.europarl.europa.eu/legal-notice/
+      credit: © European Union
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1992-05-24
+        end: 1992-06-10
+        status: acting
+        party: Parteilos
+  - id: chuan-leekpai
+    number: 20
+    name: Chuan Leekpai
+    born: 1938-07-28
+    died: null
+    source: https://en.wikipedia.org/wiki/Chuan_Leekpai
+    leute: chuan-leekpai
+    portrait:
+      src: /assets/info/prime-ministers/chuan-leekpai.webp
+      commons: https://commons.wikimedia.org/wiki/File:Chuan_Likphai_1993_cropped.jpg
+      author: Ralph Alswang
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Chuan_Likphai_1993_cropped.jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1992-09-23
+        end: 1995-07-13
+        status: regular
+        party: Demokratische Partei
+      - start: 1997-11-09
+        end: 2001-02-09
+        status: regular
+        party: Demokratische Partei
+  - id: banharn-silpa-archa
+    number: 21
+    name: Banharn Silpa-archa
+    born: 1932-08-19
+    died: 2016-04-23
+    source: https://en.wikipedia.org/wiki/Banharn_Silpa-archa
+    leute: banharn-silpa-archa
+    portrait:
+      src: /assets/info/prime-ministers/banharn-silpa-archa.webp
+      commons: https://commons.wikimedia.org/wiki/File:Banharn_Silpa-Archa_1996.jpg
+      author: Christian Lambiotte, European Union
+      licence: CC BY 4.0
+      licenceUrl: https://creativecommons.org/licenses/by/4.0
+      credit: © European Union, 2026
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1995-07-13
+        end: 1996-11-25
+        status: regular
+        party: Thai Nation
+  - id: chavalit-yongchaiyudh
+    number: 22
+    name: Chavalit Yongchaiyudh
+    born: 1932-05-15
+    died: null
+    source: https://en.wikipedia.org/wiki/Chavalit_Yongchaiyudh
+    leute: chavalit-yongchaiyudh
+    portrait:
+      src: /assets/info/prime-ministers/chavalit-yongchaiyudh.webp
+      commons: https://commons.wikimedia.org/wiki/File:Chavalit_Yongchaiyudh.jpg
+      author: Thairath Online
+      licence: CC BY 3.0
+      licenceUrl: https://creativecommons.org/licenses/by/3.0
+      credit: Thairath Online
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 1996-11-25
+        end: 1997-11-09
+        status: regular
+        party: New Aspiration
+  - id: thaksin-shinawatra
+    number: 23
+    name: Thaksin Shinawatra
+    born: 1949-07-26
+    died: null
+    source: https://en.wikipedia.org/wiki/Thaksin_Shinawatra
+    leute: thaksin-shinawatra
+    portrait:
+      src: /assets/info/prime-ministers/thaksin-shinawatra.webp
+      commons: https://commons.wikimedia.org/wiki/File:Thaksin_DOD_20050915_(crop).jpg
+      author: DoD photo by Helene C. Stikkel
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Thaksin_DOD_20050915_(crop).jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2001-02-09
+        end: 2006-09-19
+        status: regular
+        party: Thai Rak Thai
+    note: Beurlaubt vom 5. April bis 23. Mai 2006; in diesem Zeitraum vertreten durch Chitchai Wannasathit.
+  - id: chitchai-wannasathit
+    number: null
+    name: Chitchai Wannasathit
+    born: 1946-08-13
+    died: null
+    source: https://en.wikipedia.org/wiki/Chitchai_Wannasathit
+    leute: chitchai-wannasathit
+    portrait:
+      src: /assets/info/prime-ministers/chitchai-wannasathit.webp
+      commons: https://commons.wikimedia.org/wiki/File:%E0%B8%8A%E0%B8%B4%E0%B8%94%E0%B8%8A%E0%B8%B1%E0%B8%A2_%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%AA%E0%B8%96%E0%B8%B4%E0%B8%95%E0%B8%A2%E0%B9%8C_%E0%B9%83%E0%B8%99%E0%B8%9B%E0%B8%B5_2568.jpg
+      author: SMART LIVE
+      licence: CC BY 4.0
+      licenceUrl: https://creativecommons.org/licenses/by/4.0
+      credit: SMART LIVE
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2006-04-05
+        end: 2006-05-23
+        status: acting
+        party: Thai Rak Thai
+  - id: sonthi-boonyaratglin
+    number: null
+    name: Sonthi Boonyaratglin
+    born: 1946-10-02
+    died: null
+    source: https://en.wikipedia.org/wiki/Sonthi_Boonyaratglin
+    leute: sonthi-boonyaratglin
+    portrait:
+      src: /assets/info/prime-ministers/sonthi-boonyaratglin.webp
+      commons: https://commons.wikimedia.org/wiki/File:Sonthi_Boonyaratglin_(cropped).png
+      author: The Official Site of The Prime Minister of Thailand Photo by พีรพัฒน์ วิมลรังครัตน์
+      licence: CC BY 2.0
+      licenceUrl: https://creativecommons.org/licenses/by/2.0
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2006-09-19
+        end: 2006-10-01
+        status: military
+        party: Militär
+  - id: surayud-chulanont
+    number: 24
+    name: Surayud Chulanont
+    born: 1943-08-28
+    died: null
+    source: https://en.wikipedia.org/wiki/Surayud_Chulanont
+    leute: surayud-chulanont
+    portrait:
+      src: /assets/info/prime-ministers/surayud-chulanont.webp
+      commons: https://commons.wikimedia.org/wiki/File:The_Union_Minister_of_External_Affairs,_Shri_Pranab_Mukherjee_meeting_with_the_Prime_Minister_of_the_Kingdom_of_Thailand,_Mr._General_Surayud_Chulanont,_in_New_Delhi_on_June_26,_2007_(cropped2).jpg
+      author: Ministry of External Affairs
+      licence: GODL-India
+      licenceUrl: https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf
+      credit: Ministry of External Affairs (GODL-India)
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2006-10-01
+        end: 2008-01-29
+        status: regular
+        party: Parteilos
+    note: Premierminister einer Übergangsregierung nach dem Militärputsch 2006. Offiziell als Nr. 24 gezählt, anders als die vorherige Militärführung.
+  - id: samak-sundaravej
+    number: 25
+    name: Samak Sundaravej
+    born: 1935-06-13
+    died: 2009-11-24
+    source: https://en.wikipedia.org/wiki/Samak_Sundaravej
+    leute: samak-sundaravej
+    portrait:
+      src: /assets/info/prime-ministers/samak-sundaravej.webp
+      commons: https://commons.wikimedia.org/wiki/File:President_George_W._Bush_with_Prime_Minister_Samak_Sundaravej_(cropped).jpg
+      author: White House photo by Chris Greenberg
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:President_George_W._Bush_with_Prime_Minister_Samak_Sundaravej_(cropped).jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2008-01-29
+        end: 2008-09-09
+        status: regular
+        party: People's Power
+  - id: somchai-wongsawat
+    number: 26
+    name: Somchai Wongsawat
+    born: 1947-08-31
+    died: null
+    source: https://en.wikipedia.org/wiki/Somchai_Wongsawat
+    leute: somchai-wongsawat
+    portrait:
+      src: /assets/info/prime-ministers/somchai-wongsawat.webp
+      commons: https://commons.wikimedia.org/wiki/File:The_Prime_Minister_of_Thailand,_Mr._Somchai_Wangsawat_meeting_the_Prime_Minister,_Dr._Manmohan_Singh,_in_New_Delhi_on_November_13,_2008_(cropped)_(cropped).jpg
+      author: Prime Minister's Office
+      licence: GODL-India
+      licenceUrl: https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf
+      credit: Prime Minister's Office (GODL-India)
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2008-09-09
+        end: 2008-09-18
+        status: acting
+        party: People's Power
+      - start: 2008-09-18
+        end: 2008-12-02
+        status: regular
+        party: People's Power
+  - id: chavarat-charnvirakul
+    number: null
+    name: Chavarat Charnvirakul
+    born: 1936-06-07
+    died: null
+    source: https://en.wikipedia.org/wiki/Chavarat_Charnvirakul
+    leute: chavarat-charnvirakul
+    portrait:
+      src: /assets/info/prime-ministers/chavarat-charnvirakul.webp
+      commons: https://commons.wikimedia.org/wiki/File:Chaovarat_Chanweerakul_(cropped).jpg
+      author: "Chaovarat_Chanweerakul.jpg: พีรพัฒน์ วิมลรังครัตน์ derivative work: Sodacan (talk)"
+      licence: CC BY 2.0
+      licenceUrl: https://creativecommons.org/licenses/by/2.0
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2008-12-02
+        end: 2008-12-17
+        status: acting
+        party: Parteilos
+  - id: abhisit-vejjajiva
+    number: 27
+    name: Abhisit Vejjajiva
+    born: 1964-08-03
+    died: null
+    source: https://en.wikipedia.org/wiki/Abhisit_Vejjajiva
+    leute: abhisit-vejjajiva
+    portrait:
+      src: /assets/info/prime-ministers/abhisit-vejjajiva.webp
+      commons: https://commons.wikimedia.org/wiki/File:Abhisit_Vejjajiva_2009_official.jpg
+      author: Government of Thailand
+      licence: CC BY 2.0
+      licenceUrl: https://creativecommons.org/licenses/by/2.0
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2008-12-17
+        end: 2011-08-05
+        status: regular
+        party: Demokratische Partei
+  - id: yingluck-shinawatra
+    number: 28
+    name: Yingluck Shinawatra
+    born: 1967-06-21
+    died: null
+    source: https://en.wikipedia.org/wiki/Yingluck_Shinawatra
+    leute: yingluck-shinawatra
+    portrait:
+      src: /assets/info/prime-ministers/yingluck-shinawatra.webp
+      commons: https://commons.wikimedia.org/wiki/File:9153ri-Yingluck_Shinawatra.jpg
+      author: Gerd Seidel (Rob Irgendwer)
+      licence: CC BY-SA 3.0
+      licenceUrl: https://creativecommons.org/licenses/by-sa/3.0
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2011-08-05
+        end: 2014-05-07
+        status: regular
+        party: Pheu Thai
+  - id: niwatthamrong-boonsongpaisan
+    number: null
+    name: Niwatthamrong Boonsongpaisan
+    born: 1948-01-25
+    died: null
+    source: https://en.wikipedia.org/wiki/Niwatthamrong_Boonsongpaisan
+    leute: niwatthamrong-boonsongpaisan
+    portrait:
+      src: /assets/info/prime-ministers/niwatthamrong-boonsongpaisan.webp
+      commons: https://commons.wikimedia.org/wiki/File:Niwatthamrong_Boonsongpaisan_at_Ministerial_Conference_2013_crop.jpg
+      author: World Trade Organization from Switzerland
+      licence: CC BY-SA 2.0
+      licenceUrl: https://creativecommons.org/licenses/by-sa/2.0
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2014-05-07
+        end: 2014-05-22
+        status: acting
+        party: Pheu Thai
+  - id: prayut-chan-o-cha
+    number: 29
+    name: Prayut Chan-o-cha
+    born: 1954-03-21
+    died: null
+    source: https://en.wikipedia.org/wiki/Prayut_Chan-o-cha
+    leute: prayuth-chan-ocha
+    portrait:
+      src: /assets/info/prime-ministers/prayut-chan-o-cha.webp
+      commons: https://commons.wikimedia.org/wiki/File:Fumio_Kishida_and_Prayut_Chan-o-cha_at_the_Prime_Minister%27s_Office_2022_(1)_(cropped).jpg
+      author: 内閣官房内閣広報室
+      licence: CC BY 4.0
+      licenceUrl: https://creativecommons.org/licenses/by/4.0
+      credit: 首相官邸ホームページ
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2014-05-22
+        end: 2014-08-24
+        status: military
+        party: Militär(bis 2014)
+      - start: 2014-08-24
+        end: 2023-08-22
+        status: regular
+        party: Parteilos (2014–2023) → United Thai Nation (2023) → Parteilos (ab 2023)
+    note: Militärführung ab Mai 2014, anschließend offiziell gezählter Premierminister. Suspendiert vom 24. August bis 30. September 2022; vertreten durch Prawit Wongsuwon. Die Kandidatur für Palang Pracharath 2019 war keine Parteimitgliedschaft.
+  - id: prawit-wongsuwon
+    number: null
+    name: Prawit Wongsuwon
+    born: 1945-08-11
+    died: null
+    source: https://en.wikipedia.org/wiki/Prawit_Wongsuwon
+    leute: prawit-wongsuwan
+    portrait:
+      src: /assets/info/prime-ministers/prawit-wongsuwon.webp
+      commons: https://commons.wikimedia.org/wiki/File:Prawit_Wongsuwan_(2018)_cropped.jpg
+      author: https://www.flickr.com/people/68842444@N03
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Prawit_Wongsuwan_(2018)_cropped.jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2022-08-24
+        end: 2022-09-30
+        status: acting
+        party: Palang Pracharath
+  - id: srettha-thavisin
+    number: 30
+    name: Srettha Thavisin
+    born: 1962-02-15
+    died: null
+    source: https://en.wikipedia.org/wiki/Srettha_Thavisin
+    leute: srettha-thavisin
+    portrait:
+      src: /assets/info/prime-ministers/srettha-thavisin.webp
+      commons: https://commons.wikimedia.org/wiki/File:Srettha_Thavisin_21_May_2024_(cropped).jpg
+      author: MGR Online VDO
+      licence: CC BY 3.0
+      licenceUrl: https://creativecommons.org/licenses/by/3.0
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2023-08-22
+        end: 2024-08-14
+        status: regular
+        party: Pheu Thai
+  - id: phumtham-wechayachai
+    number: null
+    name: Phumtham Wechayachai
+    born: 1953-12-05
+    died: null
+    source: https://en.wikipedia.org/wiki/Phumtham_Wechayachai
+    leute: phumtham-wechayachai
+    portrait:
+      src: /assets/info/prime-ministers/phumtham-wechayachai.webp
+      commons: https://commons.wikimedia.org/wiki/File:Phumthum_Wechayachai,_5_January_2024.jpg
+      author: U.S. Embassy, Bangkok
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Phumthum_Wechayachai,_5_January_2024.jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2024-08-14
+        end: 2024-08-16
+        status: acting
+        party: Pheu Thai
+      - start: 2025-07-03
+        end: 2025-09-07
+        status: acting
+        party: Pheu Thai
+  - id: paetongtarn-shinawatra
+    number: 31
+    name: Paetongtarn Shinawatra
+    born: 1986-08-21
+    died: null
+    source: https://en.wikipedia.org/wiki/Paetongtarn_Shinawatra
+    leute: paetongtarn-shinawatra
+    portrait:
+      src: /assets/info/prime-ministers/paetongtarn-shinawatra.webp
+      commons: https://commons.wikimedia.org/wiki/File:Paetongtarn_Shinawatra_June_2025.jpg
+      author: U.S. Embassy, Bangkok
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Paetongtarn_Shinawatra_June_2025.jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2024-08-16
+        end: 2025-08-29
+        status: regular
+        party: Pheu Thai
+        source: https://thailand.prd.go.th/en/content/page/index/id/316395
+    note: Ernennungsbefehl vom 16. August 2024; Empfang des Befehls am 18. August. Suspendiert ab 1. Juli 2025, entlassen am 29. August 2025.
+  - id: suriya-juangroongruangkit
+    number: null
+    name: Suriya Juangroongruangkit
+    born: 1954-12-10
+    died: null
+    source: https://en.wikipedia.org/wiki/Suriya_Juangroongruangkit
+    leute: suriya-juangroongruangkit
+    portrait:
+      src: /assets/info/prime-ministers/suriya-juangroongruangkit.webp
+      commons: https://commons.wikimedia.org/wiki/File:Suriya_Juangroongruangkit,_13_January_2023.jpg
+      author: Ministry of Economy, Trade and Industry, Japan
+      licence: CC BY 4.0
+      licenceUrl: https://creativecommons.org/licenses/by/4.0
+      credit: 経済産業省ウェブサイト
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2025-07-01
+        end: 2025-07-03
+        status: acting
+        party: Pheu Thai
+  - id: anutin-charnvirakul
+    number: 32
+    name: Anutin Charnvirakul
+    born: 1966-09-13
+    died: null
+    source: https://en.wikipedia.org/wiki/Anutin_Charnvirakul
+    leute: anutin-charnvirakul
+    portrait:
+      src: /assets/info/prime-ministers/anutin-charnvirakul.webp
+      commons: https://commons.wikimedia.org/wiki/File:Anutin_Charnvirakul_in_2025.jpg
+      author: Daniel Torok / The White House
+      licence: Gemeinfrei
+      licenceUrl: https://commons.wikimedia.org/wiki/File:Anutin_Charnvirakul_in_2025.jpg
+      credit: ""
+      modified: Verkleinert, als WebP gespeichert und für die Anzeige zugeschnitten.
+      checked: 2026-11-30
+    terms:
+      - start: 2025-09-07
+        end: 2026-03-19
+        status: regular
+        party: Bhumjaithai
+        source: https://thailand.prd.go.th/en/content/category/detail/id/48/iid/421551
+      - start: 2026-03-19
+        end: null
+        status: regular
+        party: Bhumjaithai
+        note: "Zweite Ernennung: Befehl vom 19. März, Empfang am 20. März 2026. Die vorherige geschäftsführende Phase wird nicht als eigenes PM-Amt gezählt."
+        source: https://thailand.prd.go.th/en/content/category/detail/id/48/iid/487230

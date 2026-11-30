@@ -3,8 +3,10 @@ import { ClientRouter } from 'astro:transitions';
 import Footer from '@components/layout/footer/Footer.astro';
 import BaseHead from '@components/layout/head/BaseHead.astro';
 import Header from '@components/layout/header/Header.astro';
+import { pageMainClasses, wideLayoutSchema } from '@utils/page-layout';
 
 interface Props {
+  'wide-layout'?: boolean;
   title?: string;
   description?: string | undefined;
   noindex?: boolean | undefined;
@@ -12,7 +14,11 @@ interface Props {
   hideWeather?: boolean | undefined;
   // Set when this layout is used via an MDX page's own `<PageLayout>` JSX
   // wrapper and passed `frontmatter` from that file's YAML frontmatter.
-  frontmatter?: { title: string; description?: string };
+  frontmatter?: {
+    title: string;
+    description?: string;
+    'wide-layout'?: boolean;
+  };
 }
 
 const {
@@ -22,6 +28,9 @@ const {
   noindex = false,
   hideWeather = false,
 } = Astro.props as Props;
+const wideLayout = wideLayoutSchema.parse(
+  frontmatter?.['wide-layout'] ?? Astro.props['wide-layout'],
+);
 const pageTitle = frontmatter?.title ?? title ?? '';
 const pageDescription = frontmatter?.description ?? description;
 ---
@@ -45,7 +54,7 @@ const pageDescription = frontmatter?.description ?? description;
     <main
       id="main"
       tabindex="-1"
-      class="mx-auto max-w-4xl px-4 py-8"
+      class={pageMainClasses(wideLayout)}
     >
       <article
         class="rounded-(--radius) border border-border dark:border-transparent bg-card px-4 py-8 text-card-foreground sm:px-8"

@@ -20,6 +20,7 @@ function post(
       related: [],
       themen: [],
       title: id,
+      'wide-layout': false,
       ...data,
     },
     id,

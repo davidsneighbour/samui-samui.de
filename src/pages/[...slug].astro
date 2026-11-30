@@ -81,6 +81,7 @@ const hasYoutube = post.body?.includes('dnb-youtube') ?? false;
 ---
 
 <BlogPost
+  wideLayout={post.data['wide-layout']}
   title={post.data.title}
   relic={post.data.relic}
   readingTime={getPostReadingTime(post)}

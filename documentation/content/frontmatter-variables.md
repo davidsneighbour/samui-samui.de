@@ -74,6 +74,7 @@ Post entries live in `src/content/posts/**/index.md`. The post schema is loose s
 | `themen` | Array of strings, default `[]`. | Open topic ids associated with the post. | [Content taxonomies](taxonomies.md) |
 | `url` | Optional string. | Explicit legacy permalink; otherwise the URL is derived from date and folder slug. | [Post paths](post-paths.md) |
 | `video` | Optional string. | Legacy post-level video field retained from migration data. | [Content schema](content-schema.md), [Post covers](../components/post-covers.md) |
+| `wide-layout` | Boolean, default `false`. | Opt in to a full-width shell below `xl` and 90% viewport width from `xl`; prose retains its reading measure. | [Wide page layout](../components/page-layout.md) |
 
 ## People
 
@@ -163,3 +164,7 @@ The optional `relic` frontmatter property records an editorial review: `status: 
 ### Relic extent
 
 `relic.extent` is optional and accepts `partial` or `complete` only when `relic.status` is `relic`. Missing extent retains complete-relic exclusions. Partial relics remain searchable by default and externally indexable; anniversary eligibility still needs a manual include. See [Digital relics](digital-relics.md).
+
+## Standalone pages
+
+Pages using `PageLayout.astro` can pass their frontmatter object to the layout. The optional boolean `wide-layout` has the same false default and width behaviour as posts. Astro pages can set the value in their frontmatter configuration object; MDX pages use YAML frontmatter. This setting does not apply automatically to other custom page layouts. See [Wide page layout](../components/page-layout.md).
