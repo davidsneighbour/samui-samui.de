@@ -845,7 +845,7 @@ p {
 
 .prose section[data-footnotes] .footnotes__icons svg {
   display: block;
-  width: 1rem;
+  width: auto;
   height: 1rem;
 }
 

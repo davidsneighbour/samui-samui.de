@@ -10,10 +10,17 @@ import {
 import { visit } from 'unist-util-visit';
 
 /** "Fuß-Noten": a footprint, then a clef and two notes. */
-const headingIcons: IconNode[] = [Footprints, ClefTreble, EighthNote, HalfNote];
+// Crop unused horizontal canvas, retaining one unit beyond each music path
+// for its stroke. Keep the original vertical scale and library geometry.
+const headingIcons: [IconNode, number, number][] = [
+  [Footprints, 0, 24],
+  [ClefTreble, 6, 12],
+  [EighthNote, 4, 16],
+  [HalfNote, 7, 10],
+];
 
 /** Render a Lucide icon as a decorative 16px inline SVG element. */
-function lucideSvg(icon: IconNode): Element {
+function lucideSvg(icon: IconNode, x = 0, canvasWidth = 24): Element {
   return {
     children: icon.map(
       ([tagName, properties]): Element => ({
@@ -32,8 +39,8 @@ function lucideSvg(icon: IconNode): Element {
       strokeLinecap: 'round',
       strokeLinejoin: 'round',
       strokeWidth: '2',
-      viewBox: '0 0 24 24',
-      width: 16,
+      viewBox: `${x} 0 ${canvasWidth} 24`,
+      width: (16 * canvasWidth) / 24,
     },
     tagName: 'svg',
     type: 'element',
@@ -54,7 +61,9 @@ export function rehypeFootnotes() {
             child.properties.className = ['footnotes__heading'];
             child.children = [
               {
-                children: headingIcons.map(lucideSvg),
+                children: headingIcons.map(([icon, x, width]) =>
+                  lucideSvg(icon, x, width),
+                ),
                 properties: {
                   ariaHidden: 'true',
                   className: ['footnotes__icons'],
