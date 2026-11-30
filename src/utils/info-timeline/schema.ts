@@ -47,11 +47,21 @@ export const primeMinistersSchema = z
             id,
             leute: id,
             name: z.string().min(1),
+            nameThai: z.string().regex(/[\u0E00-\u0E7F]/),
+            nameThaiSource: z
+              .url()
+              .refine(
+                (value) => new URL(value).hostname === 'th.wikipedia.org',
+              ),
             note: z.string().optional(),
             number: z.number().int().min(1).max(32).nullable(),
             portrait,
             source: z.url(),
             terms: z.array(term).min(1),
+            wikipediaDe: z
+              .url()
+              .refine((value) => new URL(value).hostname === 'de.wikipedia.org')
+              .nullable(),
           })
           .strict(),
       )

@@ -30,6 +30,7 @@ const items = people
       family: relatedPeople.has(p.id),
       id: `${p.id}-${t.start}`,
       image: p.portrait.src,
+      nameThai: p.nameThai,
       number: p.number,
       party: t.party,
       person: p.id,
@@ -144,7 +145,9 @@ const items = people
       >
     </section>
     <section
-      class="mx-auto max-w-(--reading-measure)"
+      slot="list"
+      class="timeline-list"
+      data-list-panel
       id={`${id}-list`}
       aria-labelledby={`${id}-list-title`}
     >
@@ -154,28 +157,13 @@ const items = people
       >
         Listenansicht
       </h2>
-      <label
-        data-search-label
-        data-enhance-only
-        hidden
-        >Person, Nummer oder Partei suchen<input
-          type="search"
-          data-search
-          placeholder="Name, Nr. 23, Pheu Thai …"
-        ></label
-      >
-      <p
-        data-results
-        role="status"
-      >
-        {people.length} Personen
-      </p>
       {people.map((p) => (
         <article
           class="timeline-person"
           id={`${id}-person-${p.id}`}
           data-detail={p.id}
           data-leute={p.leute}
+          data-search-text={`${p.name} ${p.nameThai} ${p.number !== null ? `Nr. ${p.number} ${p.number}` : 'ohne Nummer'} ${p.terms.map((t) => t.party).join(' ')}`}
         >
           <img
             src={p.portrait.src}
@@ -186,51 +174,83 @@ const items = people
           />
           <h3>
             {p.number !== null ? `Nr. ${p.number}: ` : ''}
-            {p.name}
+            <a href={`#${id}-person-${p.id}`} data-open-person={p.id}>
+              {p.name}
+            </a>
           </h3>
-          <p>
-            Geboren: {date(p.born)}
-            {p.died ? ` · Gestorben: ${date(p.died)}` : ''}
+          <p lang="th" class="timeline-person-thai">
+            {p.nameThai}
           </p>
-          <ul>
-            {p.terms.map((t) => (
-              <li>
-                <strong>
-                  {date(t.start)} –{' '}
-                  {t.end
-                    ? date(t.end)
-                    : `offen (Stand ${date(checkedThrough)})`}
-                </strong>
-                <br />
-                {statusLabels[t.status]} · {t.party}
-                {t.note && <p>{t.note}</p>}
-                {t.source && <a href={t.source}>Beleg zur Amtszeit</a>}
-              </li>
-            ))}
-          </ul>
-          {p.note && <p>{p.note}</p>}
-          {relationships
-            .filter((r) => r.source === p.id || r.target === p.id)
-            .map((r) => (
-              <p>
-                {r.label} <a href={r.reference}>Beleg</a>
-              </p>
-            ))}
-          <p>
-            <a href={p.source}>Biographische Angaben und weitere Quellen</a>
-            {existingPeople.has(p.leute) && (
-              <>
-                {' '}
-                · <a href={`/archiv/personen/${p.leute}/`}>Person im Archiv</a>
-              </>
-            )}
-          </p>
-          <p class="text-sm">
-            Photo: {p.portrait.author} ·{' '}
-            <a href={p.portrait.licenceUrl}>{p.portrait.licence}</a> ·{' '}
-            <a href={p.portrait.commons}>Datei auf Wikimedia Commons</a>.{' '}
-            {p.portrait.modified} {p.portrait.credit}
-          </p>
+          <a
+            href={`#${id}-person-${p.id}`}
+            data-jump={p.id}
+            data-enhance-only
+            data-list-action
+            hidden
+          >
+            Auf Zeitachse zeigen
+          </a>
+          <div class="timeline-person-body">
+            <p>
+              Geboren: {date(p.born)}
+              {p.died ? ` · Gestorben: ${date(p.died)}` : ''}
+            </p>
+            <ul>
+              {p.terms.map((t) => (
+                <li>
+                  <strong>
+                    {date(t.start)} –{' '}
+                    {t.end
+                      ? date(t.end)
+                      : `offen (Stand ${date(checkedThrough)})`}
+                  </strong>
+                  <br />
+                  {statusLabels[t.status]} · {t.party}
+                  {t.note && <p>{t.note}</p>}
+                  {t.source && <a href={t.source}>Beleg zur Amtszeit</a>}
+                </li>
+              ))}
+            </ul>
+            {p.note && <p>{p.note}</p>}
+            {relationships
+              .filter((r) => r.source === p.id || r.target === p.id)
+              .map((r) => (
+                <p>
+                  {r.label} <a href={r.reference}>Beleg</a>
+                </p>
+              ))}
+            <p>
+              {p.wikipediaDe && (
+                <>
+                  <a href={p.wikipediaDe} lang="de">
+                    Wikipedia (Deutsch)
+                  </a>{' '}
+                  ·{' '}
+                </>
+              )}
+              <a
+                href={p.nameThaiSource}
+                lang="th"
+                aria-label={`Thailändischer Wikipedia-Artikel zu ${p.name}`}
+              >
+                Wikipedia (ไทย)
+              </a>{' '}
+              · <a href={p.source}>Biographische Angaben und weitere Quellen</a>
+              {existingPeople.has(p.leute) && (
+                <>
+                  {' '}
+                  ·{' '}
+                  <a href={`/archiv/personen/${p.leute}/`}>Person im Archiv</a>
+                </>
+              )}
+            </p>
+            <p class="text-sm">
+              Photo: {p.portrait.author} ·{' '}
+              <a href={p.portrait.licenceUrl}>{p.portrait.licence}</a> ·{' '}
+              <a href={p.portrait.commons}>Datei auf Wikimedia Commons</a>.{' '}
+              {p.portrait.modified} {p.portrait.credit}
+            </p>
+          </div>
         </article>
       ))}
     </section>
@@ -250,14 +270,19 @@ const items = people
       (CC BY-SA 4.0, Bearbeitungsverlauf dort verlinkt), ergänzt und geprüft
       anhand der unten genannten Regierungsquellen und der verlinkten
       Biographien. Lebensdaten erscheinen nur mit der in den Quellen belegten
-      Genauigkeit.
+      Genauigkeit. Thailändische Namen und Links zu deutschen Biographien wurden
+      am 30. November 2026 über die Sprachverknüpfungen der jeweiligen
+      Wikipedia-Artikel geprüft. Für Niwatthamrong und Suriya wurde dabei kein
+      deutscher Biographieartikel gefunden.
     </p>
     <p>
       Die Nummern folgen der offiziellen Zählung nach Personen. Zusammenhängende
       PM-Zeiträume werden über Kabinettswechsel hinweg zusammengefasst.
       Getrennte Rückkehr ins Amt und Änderungen zwischen Militärführung,
       Vertretung und regulärem Amt erhalten eigene Balken. Anutins erneute
-      Ernennung 2026 ist zusätzlich getrennt erfasst. Surayuds
+      Ernennung am 19. März 2026 nach der Wahl vom 8. Februar fällt in seine
+      durchgehende Amtszeit seit September 2025 und bleibt als Hinweis
+      dokumentiert, ohne einen zweiten Balken zu erzeugen. Surayuds
       Übergangsregierung zählt als offizielles PM-Amt.
     </p>
     <p>
@@ -310,6 +335,14 @@ const items = people
           class="text-link underline"
           href="https://thailand.prd.go.th/en/content/category/detail/id/48/iid/487230"
           >Anutin: zweite Ernennung am 19. März 2026, Empfang am 20. März</a
+        >
+      </li>
+      <li>
+        <a
+          class="text-link underline"
+          href="https://thailand.prd.go.th/en/content/category/detail/id/48/iid/486890"
+          >Anutin: Wiederwahl 2026 und durchgehende Amtszeit seit September
+          2025</a
         >
       </li>
       {relationships.map((r) => (

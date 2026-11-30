@@ -40,7 +40,10 @@ describe('prime minister editorial snapshot', () => {
       primeMinisters.people
         .find((p) => p.number === 32)
         ?.terms.map((t) => t.start),
-    ).toEqual(['2025-09-07', '2026-03-19']);
+    ).toEqual(['2025-09-07']);
+    expect(
+      primeMinisters.people.find((p) => p.number === 32)?.terms[0]?.end,
+    ).toBeNull();
     expect(
       primeMinisters.people.find((p) => p.id === 'chitchai-wannasathit')
         ?.number,
@@ -89,6 +92,25 @@ describe('prime minister editorial snapshot', () => {
     ]) {
       const data = structuredClone(primeMinisters);
       mutate(data);
+      expect(primeMinistersSchema.safeParse(data).success).toBe(false);
+    }
+  });
+  it('requires Thai names, their source, and verified German biography links where available', () => {
+    expect(primeMinisters.people).toHaveLength(43);
+    expect(primeMinisters.people.filter((p) => p.wikipediaDe)).toHaveLength(41);
+    for (const person of primeMinisters.people) {
+      expect(person.nameThai).toMatch(/[\u0E00-\u0E7F]/);
+      expect(new URL(person.nameThaiSource).hostname).toBe('th.wikipedia.org');
+      if (person.wikipediaDe)
+        expect(new URL(person.wikipediaDe).hostname).toBe('de.wikipedia.org');
+    }
+    for (const replacement of [
+      { nameThai: 'Latin only' },
+      { nameThaiSource: 'https://example.com/' },
+      { wikipediaDe: 'https://en.wikipedia.org/wiki/Anutin_Charnvirakul' },
+    ]) {
+      const data = structuredClone(primeMinisters);
+      Object.assign(data.people[0]!, replacement);
       expect(primeMinistersSchema.safeParse(data).success).toBe(false);
     }
   });

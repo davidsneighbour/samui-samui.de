@@ -8,6 +8,7 @@ import {
 
 interface Item extends TimelineRange {
   number: number | null;
+  nameThai: string;
   caption: string;
   image: string;
   statusLabel: string;
@@ -69,18 +70,6 @@ const decades = Array.from(
     >
       +
     </button>
-    <button
-      type="button"
-      data-edge="first"
-    >
-      Zum Anfang
-    </button>
-    <button
-      type="button"
-      data-edge="last"
-    >
-      Zum letzten Eintrag
-    </button>
     <label
       >Jahrzehnt
       <select data-decade>
@@ -89,27 +78,69 @@ const decades = Array.from(
     >
   </div>
   <nav
-    aria-label="Nummerierte Navigation"
+    aria-label="Premierminister nach offizieller Nummer"
     class="timeline-numbers"
   >
-    {people.map((p) => (
-      <a
-        href={`#${id}-person-${p.person}`}
-        data-jump={p.person}
-        title={`${p.number}: ${p.title}`}
-      >
-        {p.number}
-      </a>
-    ))}
-  </nav>
-  <p class="mb-4 text-sm mx-auto max-w-(--reading-measure)">
-    {numberingNote}
     <a
-      href={`#${id}-list`}
-      class="underline text-link"
-      >Zur Listenansicht</a
+      href={`#${id}-person-${people[0]!.person}`}
+      data-edge="first"
+      >Erster PM</a
     >
-  </p>
+    <span class="timeline-pages">
+      {people.map((p) => (
+        <>
+          <span data-page-gap={p.number} aria-hidden="true" hidden>
+            …
+          </span>
+          <a
+            href={`#${id}-person-${p.person}`}
+            data-jump={p.person}
+            data-page={p.number}
+            aria-label={`Nr. ${p.number}: ${p.title}`}
+            title={`${p.number}: ${p.title}`}
+          >
+            {p.number}
+          </a>
+        </>
+      ))}
+    </span>
+    <a
+      href={`#${id}-person-${people.at(-1)!.person}`}
+      data-edge="last"
+      >Aktueller PM</a
+    >
+  </nav>
+  <p class="mb-4 text-sm mx-auto max-w-(--reading-measure)">{numberingNote}</p>
+  <div
+    class="timeline-search"
+    data-enhance-only
+    hidden
+  >
+    <label for={`${id}-search`}>Person, Nummer oder Partei suchen</label>
+    <div class="timeline-search-controls">
+      <input
+        id={`${id}-search`}
+        type="search"
+        data-search
+        placeholder="Name, ชื่อ, Nr. 23, Pheu Thai …"
+        aria-controls={`${id}-list`}
+      >
+      <button
+        type="button"
+        data-show-list
+        aria-expanded="false"
+        aria-controls={`${id}-list`}
+      >
+        Alle Personen anzeigen
+      </button>
+    </div>
+    <p
+      data-results
+      role="status"
+      aria-live="polite"
+    ></p>
+  </div>
+  <slot name="list" />
   <div
     class="timeline-scroll"
     tabindex="0"
@@ -181,12 +212,15 @@ const decades = Array.from(
               : 'Ohne eigene Nummer'}
           </span>
           <strong>{item.title}</strong>
+          <span class="timeline-card-thai" lang="th">
+            {item.nameThai}
+          </span>
           <span class="timeline-card-life">{item.subtitle}</span>
           <span class="timeline-card-status">{item.statusLabel}</span>
           <span class="timeline-card-party" title={item.party}>
             {item.party}
           </span>
-          <span>{item.caption}</span>
+          <span data-card-caption>{item.caption}</span>
         </a>
       ))}
     </div>
@@ -195,15 +229,42 @@ const decades = Array.from(
     {legend}
   </p>
   <slot />
-  <dialog aria-label="Einzelheiten zur Person">
+  <dialog
+    aria-labelledby={`${id}-dialog-title`}
+    aria-describedby={`${id}-dialog-period`}
+  >
     <div class="timeline-dialog-header">
+      <nav
+        aria-label="Amtszeiten durchblättern"
+        class="timeline-dialog-navigation"
+      >
+        <button
+          type="button"
+          data-detail-step="previous"
+        >
+          Vorheriger Eintrag
+        </button>
+        <button
+          type="button"
+          data-detail-step="next"
+        >
+          Nächster Eintrag
+        </button>
+      </nav>
       <button
         type="button"
         data-close
+        autofocus
       >
         Schließen
       </button>
     </div>
+    <p
+      id={`${id}-dialog-period`}
+      data-dialog-period
+      role="status"
+      aria-live="polite"
+    ></p>
     <div data-dialog-content></div>
   </dialog>
   <script
@@ -230,6 +291,20 @@ const decades = Array.from(
     gap: 8px;
     align-items: center;
     margin-block: 16px;
+  }
+  info-timeline .timeline-pages,
+  info-timeline .timeline-dialog-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  info-timeline .timeline-pages {
+    flex-wrap: wrap;
+  }
+  info-timeline .timeline-numbers [aria-current="true"] {
+    background: var(--color-accent);
+    border-color: var(--color-card-foreground);
+    font-weight: 700;
   }
   info-timeline button,
   info-timeline select,
@@ -350,10 +425,16 @@ const decades = Array.from(
     display: block;
     font-size: 12px;
   }
-  info-timeline .timeline-card-life {
+  info-timeline .timeline-card-thai {
     display: block;
     clear: both;
     padding-top: 8px;
+    line-height: 1.5;
+  }
+  info-timeline .timeline-card-life {
+    display: block;
+    clear: both;
+    padding-top: 0;
   }
   info-timeline .timeline-card-status {
     display: block;
@@ -384,7 +465,9 @@ const decades = Array.from(
     position: sticky;
     top: 0;
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
     background: var(--color-card);
     margin-bottom: 16px;
   }
@@ -400,6 +483,42 @@ const decades = Array.from(
     float: left;
     margin: 0 16px 16px 0;
     border-radius: 8px;
+  }
+  info-timeline .timeline-list {
+    margin-block: 16px 32px;
+    max-width: var(--reading-measure);
+    margin-inline: auto;
+  }
+  info-timeline[data-enhanced] .timeline-list:not([data-list-open]),
+  info-timeline .timeline-list .timeline-person[data-filtered] {
+    display: none;
+  }
+  info-timeline[data-enhanced] .timeline-list .timeline-person-body {
+    display: none;
+  }
+  info-timeline[data-enhanced] .timeline-list .timeline-person {
+    padding-block: 16px;
+  }
+  info-timeline[data-enhanced] .timeline-list .timeline-person img {
+    width: 64px;
+    height: 80px;
+  }
+  info-timeline .timeline-search {
+    max-width: var(--reading-measure);
+    margin: 32px auto 16px;
+  }
+  info-timeline .timeline-search-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  info-timeline .timeline-search-controls input {
+    flex: 1;
+    min-width: 0;
+    margin: 8px 0;
+    min-height: 44px;
+    background: var(--color-card);
+    color: var(--color-card-foreground);
   }
   info-timeline .timeline-person h3 {
     font-size: 24px;
@@ -442,6 +561,21 @@ const decades = Array.from(
     border-radius: var(--radius);
   }
   @media (max-width: 640px) {
+    info-timeline .timeline-pages {
+      order: 3;
+      flex-basis: 100%;
+    }
+    info-timeline .timeline-numbers > a:last-child {
+      margin-left: auto;
+    }
+    info-timeline .timeline-search-controls {
+      align-items: stretch;
+      flex-direction: column;
+    }
+    info-timeline .timeline-dialog-navigation {
+      width: 100%;
+      justify-content: space-between;
+    }
     info-timeline dialog {
       margin: auto 0 0;
       width: 100%;
@@ -452,6 +586,13 @@ const decades = Array.from(
       padding-bottom: max(16px, env(safe-area-inset-bottom));
     }
   }
+  @media (min-width: 641px) {
+    info-timeline[data-enhanced] .timeline-list {
+      max-height: 50dvh;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+  }
   @media print {
     info-timeline
       :is(
@@ -460,11 +601,24 @@ const decades = Array.from(
         .timeline-scroll,
         .timeline-layers,
         dialog,
-        [data-search-label]
+        .timeline-search
       ) {
       display: none !important;
     }
-    info-timeline .timeline-person[hidden] {
+    info-timeline[data-enhanced] .timeline-list:not([data-list-open]) {
+      display: block !important;
+    }
+    info-timeline[data-enhanced] .timeline-list {
+      max-height: none;
+      overflow: visible;
+    }
+    info-timeline[data-enhanced] .timeline-list .timeline-person-body {
+      display: block;
+    }
+    info-timeline [data-list-action] {
+      display: none !important;
+    }
+    info-timeline .timeline-list .timeline-person[data-filtered] {
       display: flow-root !important;
     }
   }

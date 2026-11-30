@@ -1,7 +1,7 @@
 /** A linear UTC day scale. Card packing never changes range positions. */
 export const DAY = 86_400_000;
 export const CARD_WIDTH = 240;
-export const CARD_HEIGHT = 208;
+export const CARD_HEIGHT = 256;
 export const GAP = 16;
 export const PADDING = 144;
 export interface TimelineRange {
