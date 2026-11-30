@@ -53,6 +53,8 @@ function fixture() {
     'src/utils/relic.ts',
     'src/utils/media-history.ts',
     'src/utils/video-references.ts',
+    'src/utils/post-source-url.ts',
+    'src/utils/dates.ts',
   ])
     fs.copyFileSync(file, path.join(root, file));
   fs.symlinkSync(
@@ -336,6 +338,27 @@ describe('non-destructive automated media history', () => {
       );
     expect(run().status).toBe(0);
     expect(run().status).toBe(1);
+    const historyFile = path.join(root, 'src/data/video-media.json');
+    const historyBefore = fs.readFileSync(historyFile, 'utf8');
+    const listed = spawnSync(
+      process.execPath,
+      [
+        'src/scripts/content/fetch-video-thumbnails.ts',
+        '--verify',
+        '--list',
+        '--base=http://localhost:4321/',
+      ],
+      { cwd: root, encoding: 'utf8' },
+    );
+    expect(listed.status).toBe(0);
+    expect(listed.stdout).toContain('youtube:dQw4w9WgXcQ: unavailable');
+    expect(listed.stdout).toContain(
+      'file:  src/content/posts/2005/example/index.md',
+    );
+    expect(listed.stdout).toContain(
+      'local: http://localhost:4321/original-url/',
+    );
+    expect(fs.readFileSync(historyFile, 'utf8')).toBe(historyBefore);
     expect(publisher(root, 'list', '--status=candidate').stdout).toContain(
       '2005/example/index.md',
     );

@@ -22,6 +22,8 @@
  *   node src/scripts/content/fetch-video-thumbnails.ts --force        → re-fetch all
  *   node src/scripts/content/fetch-video-thumbnails.ts <videoId> --force → re-fetch just that one id
  *   node src/scripts/content/fetch-video-thumbnails.ts --verify       → check every known id is still live/reachable (no download); exits 1 for persistent review candidates
+ *   node src/scripts/content/fetch-video-thumbnails.ts --verify --list [--base=<url>]
+ *     → list broken (unavailable or restricted) videos from the last verify run with their post files and local post URLs; reads src/data/video-media.json only, no network
  *
  * --verify exists because a video can go dead *after* its thumbnail was
  * already downloaded successfully -- the normal (non-verify) run only ever
@@ -35,12 +37,17 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { glob } from 'glob';
+import { parse } from 'yaml';
 import {
   availabilityFromStatus,
   type MediaCache,
   type MediaHistory,
   updateMediaHistory,
 } from '../../utils/media-history.ts';
+import {
+  getPostUrlFromFrontmatter,
+  type PostUrlFrontmatter,
+} from '../../utils/post-source-url.ts';
 import {
   detectVideoProvider,
   getVideoReferences,
@@ -65,6 +72,13 @@ const PLACEHOLDER_MAX_BYTES = 2000;
 const cliArgs = process.argv.slice(2);
 const force = cliArgs.includes('--force');
 const verify = cliArgs.includes('--verify');
+const list = cliArgs.includes('--list');
+// Default local origin: `server.host` in astro.config.ts, Astro's default
+// port, and HTTPS from vite-plugin-mkcert during `astro dev`.
+const listBase = (
+  cliArgs.find((arg) => arg.startsWith('--base='))?.slice('--base='.length) ??
+  'https://192.168.1.201:4321'
+).replace(/\/+$/, '');
 // lint-staged always appends the staged file paths to this command, which
 // this script's default (no-arg) full-project scan doesn't need -- ignore
 // path-like arguments instead of misreading one as an explicit video id.
@@ -271,10 +285,67 @@ async function runVerify(refsToFiles: Map<string, Set<string>>) {
   if (candidates > 0) process.exitCode = 1;
 }
 
+/** Public post path for a repository-relative post file. */
+async function postUrlForFile(file: string): Promise<string | undefined> {
+  try {
+    const source = await fs.readFile(path.join(PROJECT_ROOT, file), 'utf8');
+    const data = parse(
+      /^---\n([\s\S]*?)\n---/.exec(source)?.[1] ?? '',
+    ) as PostUrlFrontmatter | null;
+    return data?.date ? getPostUrlFromFrontmatter(data, file) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Report broken videos from the stored observations of earlier --verify
+ * runs. No network requests and no writes: run `thumbnails:verify` first
+ * for fresh results. Only posts that still reference the video are listed.
+ */
+async function runVerifyList(refsToFiles: Map<string, Set<string>>) {
+  const broken = [...refsToFiles.keys()]
+    .sort()
+    .map((key) => history[key])
+    .filter(
+      (entry): entry is MediaHistory =>
+        entry?.availability === 'unavailable' ||
+        entry?.availability === 'restricted',
+    );
+  for (const entry of broken) {
+    const key = `${entry.provider}:${entry.id}`;
+    const details = [
+      entry.availability,
+      `consecutive failures: ${entry.consecutiveFailures}`,
+      `last checked: ${entry.lastChecked.slice(0, 10)}`,
+      entry.lastAvailable
+        ? `last available: ${entry.lastAvailable.slice(0, 10)}`
+        : 'never seen available',
+    ];
+    console.log(`${key}: ${details.join('; ')}`);
+    if (entry.title) console.log(`    title: ${entry.title}`);
+    console.log(`    video: ${entry.url}`);
+    for (const file of [...(refsToFiles.get(key) ?? [])].sort()) {
+      const url = await postUrlForFile(file);
+      console.log(`    file:  ${file}`);
+      console.log(`    local: ${url ? `${listBase}${url}` : '(no URL found)'}`);
+    }
+  }
+  const unchecked = [...refsToFiles.keys()].filter((key) => !history[key]);
+  console.log(
+    `\n${broken.length} broken video(s) from the last verify run in ${logPath(historyPath)}.${unchecked.length > 0 ? ` ${unchecked.length} reference(s) were never checked; run npm run thumbnails:verify first.` : ''}`,
+  );
+}
+
 async function main() {
   const refsToFiles = explicitId
     ? new Map([[`${explicitProvider}:${explicitId}`, new Set<string>()]])
     : await collectVideoRefs();
+
+  if (verify && list) {
+    await runVerifyList(refsToFiles);
+    return;
+  }
 
   if (verify) {
     await runVerify(refsToFiles);

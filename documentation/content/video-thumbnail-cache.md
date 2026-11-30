@@ -53,7 +53,10 @@ npm run thumbnails:fetch              # fetch missing thumbnails for every id fo
 node src/scripts/content/fetch-video-thumbnails.ts <videoId>          # fetch/refresh a single id (provider auto-detected: numeric = Vimeo, 11-character = YouTube)
 node src/scripts/content/fetch-video-thumbnails.ts --force            # re-fetch all
 npm run thumbnails:verify             # check every known id is still live/reachable, no download; exits 1 for persistent review candidates
+npm run thumbnails:verify:list        # list broken videos from the last verify run, with post files and local post URLs
 ```
+
+`thumbnails:verify:list` reads the stored observations in `src/data/video-media.json`. It makes no network requests and writes nothing, so run `npm run thumbnails:verify` first when you need fresh results. It lists every YouTube or Vimeo reference with the availability `unavailable` (HTTP 404/410) or `restricted` (HTTP 401/403). For each video, it shows the posts that still reference it, as repository paths and as URLs on the local dev server. The default origin is `https://192.168.1.201:4321` (`server.host` in `astro.config.ts`, Astro's default port, and HTTPS from mkcert). Change it with `--base`, for example `npm run thumbnails:verify:list -- --base=http://localhost:4321`. The command always exits 0, because it only reports.
 
 YouTube downloads try `maxresdefault.jpg` → `sddefault.jpg` →
 `hqdefault.jpg` in order, detecting and skipping YouTube's 120×90

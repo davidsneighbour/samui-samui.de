@@ -157,6 +157,7 @@
     "test:watch": "vitest",
     "thumbnails:fetch": "node src/scripts/content/fetch-video-thumbnails.ts",
     "thumbnails:verify": "node src/scripts/content/fetch-video-thumbnails.ts --verify",
+    "thumbnails:verify:list": "node src/scripts/content/fetch-video-thumbnails.ts --verify --list",
     "upgrade": "npx @astrojs/upgrade",
     "validate": "npm run validate:package && npm run validate:content && npm run validate:taxonomies && npm run validate:related-posts && npm run validate:worker",
     "validate:content": "astro check",

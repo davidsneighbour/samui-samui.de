@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { globSync } from 'glob';
 import { parse } from 'yaml';
-import { getPostDateParts } from './dates.ts';
+import { getPostUrlFromFrontmatter } from './post-source-url.ts';
 import { isCompleteRelic } from './relic.ts';
 
 export function getRelicPaths(root = process.cwd()): Set<string> {
@@ -17,11 +17,7 @@ export function getRelicPaths(root = process.cwd()): Set<string> {
       slug?: string;
     };
     if (!isCompleteRelic(data?.relic)) continue;
-    const { year, monthPadded } = getPostDateParts(new Date(data.date));
-    const url =
-      data.url?.trim() ||
-      `/${year}/${monthPadded}/${data.slug ?? file.split('/').at(-2)}/`;
-    paths.add(url.endsWith('/') ? url : `${url}/`);
+    paths.add(getPostUrlFromFrontmatter(data, file));
   }
   return paths;
 }

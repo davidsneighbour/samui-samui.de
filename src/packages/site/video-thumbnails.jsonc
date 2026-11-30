@@ -1,6 +1,7 @@
 {
   "scripts": {
     "thumbnails:fetch": "node src/scripts/content/fetch-video-thumbnails.ts",
-    "thumbnails:verify": "node src/scripts/content/fetch-video-thumbnails.ts --verify"
+    "thumbnails:verify": "node src/scripts/content/fetch-video-thumbnails.ts --verify",
+    "thumbnails:verify:list": "node src/scripts/content/fetch-video-thumbnails.ts --verify --list"
   }
 }
