@@ -17,3 +17,5 @@ Do not maintain a manual list of individual `ss-*` folders in `.agents/config.to
 Each skill folder must keep its `SKILL.md` frontmatter `name` equal to the folder name. Prompt helpers inside the folder should invoke that same `ss-*` name so copied assistant prompts and the repository config agree.
 
 `ss-review` includes assessment of suspected digital relics and implementation of explicitly approved classifications. See [Digital relics](content/digital-relics.md#requesting-a-review) for request wording and the distinction between investigation and an editorial decision.
+
+`ss-video-recovery` handles one broken YouTube or Vimeo video from `npm run thumbnails:verify:list` at a time, in two steps. Step 1 researches the item (archived watch page, uploader, licence terms, surviving copies, alternatives, and sources) and reports options without editing anything. Step 2 runs only after the owner chooses an option: it replaces the video, removes it with a preserved record and a note, or applies an approved relic classification. See [Video thumbnail cache](content/video-thumbnail-cache.md#recovering-broken-videos).

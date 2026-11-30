@@ -99,7 +99,7 @@ Use [Lost content](../components/lost-content.md) to mark individual missing pas
 
 ## Requesting a review
 
-The existing `ss-review` skill handles relic assessment as part of a single-post review. Its [suspected relic guidance](../../.agents/skills/ss-review/SKILL.md#suspected-digital-relics) distinguishes investigation from an approved classification. No separate relic skill is required.
+The existing `ss-review` skill handles relic assessment as part of a single-post review. Its [suspected relic guidance](../../.agents/skills/ss-review/SKILL.md#suspected-digital-relics) distinguishes investigation from an approved classification. No separate relic skill is required. For a post whose loss is a broken video from `thumbnails:verify:list`, [`ss-video-recovery`](../../.agents/skills/ss-video-recovery/SKILL.md) researches recovery first and follows the same relic guidance when the owner chooses a classification.
 
 For investigation, say: "Review [URL] as a possible digital relic. Check what survives and whether missing material can be recovered. Recommend partial, complete, or not a relic, with evidence. Review only; do not change the post." A tentative statement such as "this might be a relic" also requests assessment, not a classification change. A general request to rework a post does not itself approve relic classification.
 

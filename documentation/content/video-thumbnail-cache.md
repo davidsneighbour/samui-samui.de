@@ -65,6 +65,10 @@ placeholder image. Vimeo downloads go through the oEmbed API to find
 downloaded bytes are a real JPEG (magic-number check) before writing to
 disk.
 
+## Recovering broken videos
+
+The repo-local `ss-video-recovery` skill (`.agents/skills/ss-video-recovery/SKILL.md`) works through the `thumbnails:verify:list` output one video at a time. Step 1 researches a single item and opens or updates a GitHub issue with the findings. Step 2 applies the option the owner chose: replace the video, link a working alternative, remove the embed with a preserved source comment and a `LostContent` note, or classify the post as a digital relic. A video is never re-uploaded or re-hosted unless its reuse rights are confirmed. On relics, the dead reference stays in the Markdown, because the site already hides confirmed-unavailable videos there. Such items stay in the list, and the skill skips them.
+
 ## Automation
 
 * **`lint-staged`** (`package.json`) runs the fetch script whenever staged

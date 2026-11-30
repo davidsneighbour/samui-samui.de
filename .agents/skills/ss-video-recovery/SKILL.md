@@ -1,0 +1,176 @@
+---
+name: ss-video-recovery
+description: Recover, replace, remove, or retire one broken YouTube or Vimeo video from the `npm run thumbnails:verify:list` output for samui-samui.de. Two steps with a stop in between. Step 1 takes exactly one list item, researches it (archived watch page, uploader, licence terms, surviving copies, alternative uploads, sources for the post's claims), and reports findings and options without editing the post. Step 2 runs only after the owner chooses an option, and replaces the video, removes it with a preserved record, adds notes and citations, or applies the approved relic classification.
+---
+
+# ss-video-recovery
+
+Handle exactly one broken video reference per run. Never batch. Resolve paths against the repository root.
+
+The skill has two steps. Step 1 is research only. Step 2 is implementation and runs only after the owner has chosen what to do with the step 1 findings. Stop after step 1 and wait. A request such as "recover the next video" starts step 1. A reply that picks an option (for example "do B" or "mark it as a partial relic") starts step 2 for the same item.
+
+Read these before step 2, and before step 1 if the post may be a relic:
+
+* [Digital relics](../../../documentation/content/digital-relics.md)
+* [Lost content](../../../documentation/components/lost-content.md)
+* [Content preservation](../../../documentation/content/content-preservation.md)
+* [Source citations](../../../documentation/content/source-citations.md)
+* [Video thumbnail cache](../../../documentation/content/video-thumbnail-cache.md)
+
+The [suspected relic guidance in `ss-review`](../ss-review/SKILL.md#suspected-digital-relics) owns the relic assessment rules. Follow it; do not restate a different contract here.
+
+## Step 1: pick one item and research it
+
+### 1.1 Select the item
+
+1. Run `npm run thumbnails:verify:list`. It reads `src/data/video-media.json` and makes no network requests. Do not run `npm run thumbnails:verify` just to make a video fail again; run it only when the owner asks for fresh observations or the list says references were never checked.
+2. If the owner named a video ID or post, use that item. Otherwise take the first item in the list that is not already handled.
+3. An item is already handled when every listed post has `relic.status: relic` (a relic keeps its dead reference on purpose, see step 2) or an open GitHub issue already holds a decision for it. Search issues with `gh issue list --state all --search "<video-id>"`.
+4. Record the list line: provider, ID, availability (`unavailable` or `restricted`), consecutive failures, last checked, last available, post files, and local URLs.
+
+### 1.2 Collect what the repository knows
+
+* Read the whole post: frontmatter (`cover`, `relic`, `themen`, `publisher`) and every body embed (`<dnb-youtube videoid="…">`, `<dnb-vimeo videoid="…">`).
+* Read the `video-media.json` entry: last known title, author, description, publication date, and the cached thumbnail path.
+* Check whether a poster exists under `src/assets/images/video-thumbnails/<provider>/`.
+* Read the post history with `git log --follow -p -- <file>` for earlier captions, titles, or links to the video.
+* Note what the post text says about the video, and which claims depend on it.
+
+### 1.3 Confirm the status once
+
+Make one direct check, not a series:
+
+```bash
+curl -sS "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=<id>" -w ' [%{http_code}]'
+curl -sS "https://vimeo.com/api/oembed.json?url=https://vimeo.com/<id>" -w ' [%{http_code}]'
+```
+
+404 or 410 means gone. 401 or 403 (`restricted`) can mean private, embedding disabled, or age-restricted. For a restricted video, find out which before you treat it as lost: a video that only has embedding disabled can still be linked.
+
+### 1.4 Search the archives
+
+Ask the Wayback Machine CDX API for every URL form of the video:
+
+```bash
+curl -sS --get --data-urlencode 'url=youtube.com/watch?v=<id>' --data-urlencode 'output=json' 'https://web.archive.org/cdx/search/cdx'
+```
+
+Also try `youtu.be/<id>`, `youtube.com/embed/<id>`, and for Vimeo `vimeo.com/<id>`. Fetch the earliest capture with status 200 in raw form (`https://web.archive.org/web/<timestamp>id_/<original-url>`) and extract:
+
+* title, uploader name, channel ID, and publication date (`<meta name="title">`, `itemprop="channelId"`, `itemprop="datePublished"`, `"author"`);
+* the full description (`id="eow-description"` on older pages), including licence or reuse terms such as "NO RE-UPLOAD", "NO REUSE", or a licensing agency.
+
+For YouTube, check whether the Wayback Machine holds the video file. Request headers only; do not download the video unless the owner asks:
+
+```bash
+curl -sSI -L 'https://web.archive.org/web/2/http://wayback-fakeurl.archive.org/yt/<id>'
+```
+
+`content-type: video/mp4` with a length means a copy exists. Note the size and, if known, the duration.
+
+### 1.5 Search the web
+
+Search for the video ID, the archived title, the uploader, and the event or subject. Look for:
+
+* the same video re-uploaded by the original uploader or rights holder (preferred replacement);
+* another legitimate upload of the same footage or event, for example by a news channel, and check it with oEmbed;
+* articles that embedded or reported on the video (they may still embed a working video, and they can serve as sources);
+* reliable reporting that supports the post's factual claims, for a source footnote.
+
+Record the URL, publisher, title, and publication date of each useful source. Verify dates from the page itself (`datePublished`, `article:published_time`, or the visible date). If a site blocks direct requests, try its Wayback capture.
+
+### 1.6 Assess the post without the video
+
+* Does the text stand on its own? What exactly is lost?
+* Is the post a relic candidate? Recommend `not-relic`, `relic` with `extent: partial`, or `relic` with `extent: complete`, following the `ss-review` relic guidance. One missing video does not make a post a relic on its own.
+
+### 1.7 Track it and report
+
+Every open decision needs a GitHub issue. Reuse an existing issue for the video if there is one. Otherwise create one with labels `type:content`, `status:confirmed`, `prio:low`, and `meta:question`. Put the findings, evidence links, and options in the body. Link the issue in the report as `[#123](https://github.com/davidsneighbour/samui-samui.de/issues/123)`.
+
+Then report to the owner and stop. The report contains:
+
+* the item (ID, post, local URL, list status);
+* what was checked, with a confidence label for each finding: verified, inference, or unverified;
+* the original uploader, title, date, and licence terms, when found;
+* surviving copies and working alternatives, each with its availability and embedding status;
+* sources for the post's claims;
+* the options below that apply, with one recommendation and the reason for it;
+* the open decision, phrased as one question.
+
+Do not edit the post, `video-media.json`, or relic metadata in step 1.
+
+### Options to offer
+
+| Option | Use when | What step 2 does |
+| --- | --- | --- |
+| A. Replace | The original uploader or rights holder re-uploaded the same video, or another legitimate upload shows the same content and is embeddable. | Swap the ID in the cover or embed. Preserve the old ID in a source comment. Fetch the new poster. |
+| B. Link instead | A working video exists, but it cannot be embedded or is only part of an article. | Remove the dead embed, keep a preserved record, and link the working video or article in the text. |
+| C. Remove with a note | Nothing usable survives and the post stays a normal post. | Remove the dead embed, keep a preserved record, mark the gap with `LostContent`, and link the archived watch page. |
+| D. Classify as a relic | The owner decides the loss makes the post a partial or complete relic. | Keep the dead reference in place (the site hides it), add `LostContent` and links, and apply the relic review with the publisher command. Can combine with B. |
+| E. Leave unchanged | The status is inconclusive (restricted, unknown, or a one-off failure), or recovery is still pending. | Nothing. Record the reason in the issue. |
+
+Never offer to re-upload or re-host a video unless the rights are confirmed and documented. A copy on the Wayback Machine does not grant reuse rights. Treat "no re-upload" or "no reuse" terms as a refusal.
+
+## Step 2: apply the owner's decision
+
+Start only after the owner chose an option for the item from step 1. An instruction to classify the post as a relic is the editorial approval for that classification; do not ask for it again. If the evidence calls for a materially different classification, present that decision before you apply it.
+
+### Common rules
+
+* Keep the title, publication date, permalink, surviving text, and attribution.
+* Preserve every removed video reference in a non-rendered HTML comment in the post: the old frontmatter or tag data, uploader, original title, upload date, and the issue number. Do not nest comments.
+* Never write the literal `<dnb-youtube` or `<dnb-vimeo` tag inside a preserved comment. The reference parser (`src/utils/video-references.ts`) matches those tags anywhere in the file, including in comments. Describe the old embed in words, or write the frontmatter form (`cover:` / `type:` / `video:`), which the parser reads only from the real frontmatter.
+* Public wording is German. Explain in one or two plain sentences what was there and where to find it now, for example: "Hier war ursprünglich ein Video … eingebunden. Es ist auf YouTube nicht mehr verfügbar, die [YouTube-Seite des Videos](<wayback-url>) ist aber in der Wayback Machine archiviert."
+* Link the archived watch page with a fixed capture timestamp, not a wildcard URL.
+* Cite sources with named footnotes (`[^src-<source>-<yyyymmdd>-<topic>]`) and German dates, including `abgerufen am <date>`, as described in [Source citations](../../../documentation/content/source-citations.md).
+* Add or update `lastmod` in the fixed format `YYYY-MM-DDTHH:mm:ss+07:00` (Bangkok time, `TZ=Asia/Bangkok date +%Y-%m-%dT%H:%M:%S+07:00`).
+* Add new proper nouns that cspell does not know to a `<!-- cspell:ignore … -->` comment in the post.
+* Do not change taxonomies unless the owner asks. If a `video` topic no longer fits, mention it in the report.
+
+### Option A: replace
+
+1. Change the ID in `cover.video` or in the `videoid` attribute. Add a `cover.caption` with attribution when the uploader differs from the original.
+2. Preserve the old reference in a comment.
+3. Fetch the poster: `node src/scripts/content/fetch-video-thumbnails.ts <new-id>`.
+
+### Options B and C: remove
+
+1. Remove the cover block or the embed tag.
+2. Preserve the old reference in a comment.
+3. For C, add `<dnb-lost-content type="video"></dnb-lost-content>` followed by the German note, at the place where the video was or next to the text that refers to it.
+4. For B, link the working video or article in the note.
+
+### Option D: relic
+
+1. Keep the existing cover or embed unchanged. On a relic, the site hides a video that `video-media.json` marks `unavailable`. Keeping the reference retains the media identifier, as [Digital relics](../../../documentation/content/digital-relics.md) requires, and lets the restoration check notice if the video comes back.
+2. Add the note and links, depending on where the video was:
+   * A cover is hidden without any text (`src/pages/[...slug].astro`). Add `LostContent`, the German note, and the links as for option C.
+   * An in-body embed is replaced with the sentence "Das ursprünglich eingebundene Video ist nicht mehr verfügbar." (`src/scripts/rehype/video-posters.ts`). Do not add `LostContent` as well. Add only the extra context and links in a sentence after the embed.
+3. Run the publisher relic review with an explicit date, reason, and extent. Start with `--dry-run`, inspect the result, then run it without `--dry-run`:
+
+   ```bash
+   npm run publisher -- relic review --path=<yyyy>/<mm>/<slug> --status=relic --reviewed=<yyyy-mm-dd> --reason=missing-media --extent=partial --note="<German note>" --dry-run
+   ```
+
+4. Do not change anniversary curation.
+
+### Verify
+
+1. `npm run check:language -- <post-file>` passes with no findings.
+2. Open the local URL from the list (the dev server runs at `https://192.168.1.201:4321`). Confirm that no dead player renders, the note and links render, the footnotes section appears, and for a relic the relic notice follows the post. For a partial relic, confirm there is no `noindex`. For a complete relic, confirm there is `noindex`.
+3. For option A, confirm the new video's player and poster render.
+
+### Commit and close
+
+* Commit the post (and the new poster for option A) as `content(fix): <imperative summary>`, explain why, and end with `closes #<issue>`. Pre-commit hooks may also stage `src/data/video-media.json`. If that file already had unrelated changes before you started, commit them separately first.
+* Add a comment to the issue with the decision and the commit hash.
+* Do not push or deploy. Tell the owner that the issue closes on push and then needs `resolution:completed`, with the `status:*`, `prio:*`, and `meta:*` labels removed.
+
+### Report
+
+State the option applied, the exact changes, the checks run and their results, the commit hash, and any follow-up decisions. Then offer step 1 for the next item in the list.
+
+## Worked example
+
+[#1928](https://github.com/davidsneighbour/samui-samui.de/issues/1928) (`youtube:081NOLjBD3k`, post `2017/01/kinder-und-lehrertag`). The archived watch page showed an RT upload with "NO RE-UPLOAD, NO REUSE" terms, and the Wayback Machine held the MP4. The owner dropped the re-upload idea, chose removal with a note, a Wayback link, a Bangkok Post footnote, and a link to The Aviationist article (which still embeds a working Thairath TV video), and then classified the post as a partial relic with reason `missing-media`.
