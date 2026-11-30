@@ -172,6 +172,7 @@ Keeping the reference is the default. If the owner asks to remove the video as w
 ### Commit and close
 
 * Commit the post (and the new poster for option A) as `content(fix): <imperative summary>`, explain why, and end with `closes #<issue>`. Pre-commit hooks may also stage `src/data/video-media.json`. If that file already had unrelated changes before you started, commit them separately first.
+* When you update this skill (for example a new worked example), stage it with `git add -f`. `.gitignore` ignores `.agents/`, and a plain `git add` exits with an error, which stops any `&&` chain after it.
 * Add a comment to the issue with the decision and the commit hash.
 * Do not push or deploy. Tell the owner that the issue closes on push and then needs `resolution:completed`, with the `status:*`, `prio:*`, and `meta:*` labels removed.
 
