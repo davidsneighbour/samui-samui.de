@@ -12,6 +12,12 @@ publisher:
   cover: true
   tags: true
   seo: true
+relic:
+  reviewed: 2026-11-30
+  status: relic
+  extent: partial
+  reason: missing-media
+  note: Das ursprünglich eingebundene Video des Flugzeugabsturzes ist nicht mehr verfügbar. Der Text ist vollständig erhalten.
 ---
 Am zweiten Samstag im Januar findet hierzulande der Kindertag statt. Während anderswo dieser Tag genutzt wird, um auf die Bedürfnisse von Kindern und Probleme speziell mit Kinderrechten hinzuweisen und einzugehen, ist er hier in Thailand ein Tag, um Maschinengewehre in jungem Alter in die Hände zu nehmen und auf Panzern herumzuklettern. Indoktrination beginnt nun mal früh.
 

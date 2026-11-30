@@ -40,19 +40,19 @@
   },
   "youtube:3lOhzMGfnOo": {
     "availability": "unavailable",
-    "consecutiveFailures": 15,
+    "consecutiveFailures": 16,
     "files": ["src/content/posts/2017/01/die-sache-mit-dem-krokodil/index.md"],
     "id": "3lOhzMGfnOo",
-    "lastChecked": "2026-11-30T08:59:37.282Z",
+    "lastChecked": "2026-11-30T09:01:52.968Z",
     "provider": "youtube",
     "url": "https://www.youtube.com/watch?v=3lOhzMGfnOo"
   },
   "youtube:5v9dniq2N60": {
     "availability": "unavailable",
-    "consecutiveFailures": 15,
+    "consecutiveFailures": 16,
     "files": ["src/content/posts/2016/05/berg-unter-feuer/index.md"],
     "id": "5v9dniq2N60",
-    "lastChecked": "2026-11-30T08:59:37.958Z",
+    "lastChecked": "2026-11-30T09:01:53.353Z",
     "provider": "youtube",
     "url": "https://www.youtube.com/watch?v=5v9dniq2N60"
   },
@@ -138,12 +138,12 @@
   },
   "youtube:OHviopSflwc": {
     "availability": "unavailable",
-    "consecutiveFailures": 15,
+    "consecutiveFailures": 16,
     "files": [
       "src/content/posts/2014/06/tausende-enten-auf-der-strasse/index.md"
     ],
     "id": "OHviopSflwc",
-    "lastChecked": "2026-11-30T08:59:38.179Z",
+    "lastChecked": "2026-11-30T09:01:53.566Z",
     "provider": "youtube",
     "url": "https://www.youtube.com/watch?v=OHviopSflwc"
   },
@@ -324,10 +324,10 @@
   },
   "youtube:_BM3zCMRPcw": {
     "availability": "unavailable",
-    "consecutiveFailures": 15,
+    "consecutiveFailures": 16,
     "files": ["src/content/posts/2020/12/in-diesem-sinne/index.md"],
     "id": "_BM3zCMRPcw",
-    "lastChecked": "2026-11-30T08:59:38.409Z",
+    "lastChecked": "2026-11-30T09:01:53.815Z",
     "provider": "youtube",
     "url": "https://www.youtube.com/watch?v=_BM3zCMRPcw"
   },
