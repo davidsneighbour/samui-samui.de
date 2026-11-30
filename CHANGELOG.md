@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.8.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.7.0...v3.8.0) (2026-11-30)
+
+### Content
+
+* illustrate the Bajrakitiyabha cremation post ([fafa80e](https://github.com/davidsneighbour/samui-samui.de/commit/fafa80e3cc9b9fb15416297cb2a4cc2ef9d1167d)), closes [#1925](https://github.com/davidsneighbour/samui-samui.de/issues/1925)
+* **new:** add Bajrakitiyabha cremation schedule ([6271da7](https://github.com/davidsneighbour/samui-samui.de/commit/6271da79eea505e1902902dea707a5fe65deaabf)), closes [#1924](https://github.com/davidsneighbour/samui-samui.de/issues/1924)
+
 ## [3.7.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.6.0...v3.7.0) (2026-11-28)
 
 ### Content
