@@ -45,7 +45,7 @@ curl -sS "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com
 curl -sS "https://vimeo.com/api/oembed.json?url=https://vimeo.com/<id>" -w ' [%{http_code}]'
 ```
 
-404 or 410 means gone. 401 or 403 (`restricted`) can mean private, embedding disabled, or age-restricted. For a restricted video, find out which before you treat it as lost: a video that only has embedding disabled can still be linked.
+404 or 410 means gone. 401 or 403 (`restricted`) can mean private, embedding disabled, or age-restricted. For a restricted video, find out which before you treat it as lost: a video that only has embedding disabled can still be linked. The watch page tells you: fetch it and read `"playabilityStatus":{"status":…}` and its `reason` (`LOGIN_REQUIRED` with "Private video" means private). The owner's own login does not help with a private video unless the uploader shared it.
 
 ### 1.4 Search the archives
 
@@ -80,6 +80,8 @@ Search for the video ID, the archived title, the uploader, and the event or subj
 * reliable reporting that supports the post's factual claims, for a source footnote.
 
 Record the URL, publisher, title, and publication date of each useful source. Verify dates from the page itself (`datePublished`, `article:published_time`, JSON-LD, or the visible date). Many news sites answer scripted requests with a Cloudflare challenge (`<title>Just a moment...`). Then fetch the raw Wayback copy instead: `https://web.archive.org/web/<year>id_/<url>`.
+
+For a widely filmed event, collect candidate IDs from the embeds in contemporary news articles (search the raw HTML for `youtube.com/embed/<id>`), then check each with oEmbed and read the watch page for `publishDate`, `lengthSeconds`, `playableInEmbed`, and `shortDescription` (for reuse terms). Also check the post's own external links: a dead link may have a Wayback copy, and old news articles often name the original uploader.
 
 If nothing names the video, try to identify the clip from what the post says about it (event, place, date) and compare the details. Report a possible match as unverified, list what fits and what does not, and ask the owner: they may recognise the clip. Never present a guessed identity as fact.
 
@@ -138,7 +140,8 @@ Start only after the owner chose an option for the item from step 1. An instruct
 
 1. Change the ID in `cover.video` or in the `videoid` attribute. Add a `cover.caption` with attribution when the uploader differs from the original.
 2. Preserve the old reference in a comment.
-3. Fetch the poster: `node src/scripts/content/fetch-video-thumbnails.ts <new-id>`.
+3. Fetch the poster: `node src/scripts/content/fetch-video-thumbnails.ts <new-id>`. Look at the downloaded image to confirm it shows the right footage. A single-ID fetch leaves the new cache entry's `files` list empty, and the pre-commit hook does not fill it, because the poster already exists. The next `thumbnails:verify` run (or the weekly workflow) fills it; do not run a full verify only for this.
+4. If the replacement changes what the post's own text says about the video, explain it in a dated `Nachtrag` rather than rewriting the text. Other working videos can be linked in that note.
 
 ### Options B and C: remove
 
@@ -187,3 +190,4 @@ Add a short entry after each video handled, when it teaches something that makes
 * [#1928](https://github.com/davidsneighbour/samui-samui.de/issues/1928): `youtube:081NOLjBD3k`, post `2017/01/kinder-und-lehrertag`. The archived watch page showed an RT upload with "NO RE-UPLOAD, NO REUSE" terms, and the Wayback Machine held the MP4. The owner dropped the re-upload idea and chose removal with a note, a Wayback link, a Bangkok Post footnote, and a link to The Aviationist article, which still embeds a working Thairath TV video. The post then became a partial relic with reason `missing-media`. Lesson: read the archived description for licence terms before discussing any re-upload.
 * [#1930](https://github.com/davidsneighbour/samui-samui.de/issues/1930): `youtube:3lOhzMGfnOo`, post `2017/01/die-sache-mit-dem-krokodil`. No archive had anything, and the ID was unknown on the web. Step 1 found a possible match (the Bueng Boraphet crocodile show attack, reported by Inquisitr on 4 January 2017) but rated it unlikely, because the injury reports contradicted the post. The owner recognised the clip and confirmed it: the reports of a broken arm came out after the post. Step 2 removed the cover, added a `LostContent` note, a dated `Nachtrag` notice with the Inquisitr link, a Khaosod English footnote for a side note, and the partial relic review. Lessons: when the post and later reports disagree, the reports may simply be newer, so let the owner decide; links inside a notice need the `description` attribute.
 * [#1932](https://github.com/davidsneighbour/samui-samui.de/issues/1932): `youtube:5v9dniq2N60`, post `2016/05/berg-unter-feuer`. Nothing was archived, and no other video of the night fire was found. Git history showed the video had been a supplementary body embed after "Hier noch ein Video …" before the cover migration. Step 1 recommended option C without a relic, because the text stands on its own; the owner chose C plus a partial relic. Step 2 placed the `LostContent` note at the original position and sourced the post's claims with the Bangkok Post report and The Nation report quoted by Asia Fire News. Lessons: news posts about local events are usually easy to source even when the video is gone, so spend the search effort on sources; the owner may classify a post as a relic even when the text stands alone.
+* [#1933](https://github.com/davidsneighbour/samui-samui.de/issues/1933): `youtube:Ls1cfDPDGDI`, post `2015/11/meteor-ueber-bangkok`. The list item was `restricted`; the watch page showed it was private, not deleted, and the owner's login did not help. The archived watch page named the uploader, and the post's dead Nation link had a Wayback copy that linked the same upload. Contemporary articles (The Watchers, Khaosod English) embedded two other dashcam clips of the same fireball that were still public. The owner chose option A: the RAMA9 - 159 clip as the new cover with a credit caption, a `Nachtrag` linking the second clip, and the Nation link moved to its archived copy. Lessons: `restricted` items can often be replaced rather than retired; news coverage of the event is the best place to find alternative uploads; the list order changes as items are fixed, so re-read it instead of announcing the next item from an old list.
