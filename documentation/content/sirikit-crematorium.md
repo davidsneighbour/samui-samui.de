@@ -10,7 +10,7 @@ The article treats handover as scheduled, rather than independently completed. I
 
 ## Images and attribution
 
-The owner explicitly chose static images inside the article body, rather than a slideshow or header gallery. There is no cover and no new component or styling. Markdown images use the existing local asset pipeline, with descriptive German alt text and linked attribution below each image.
+The owner chose static images rather than a slideshow or header gallery, then requested that the first aerial photograph become the article cover. The aerial image now uses the existing cover component, without a duplicate body image; its linked Facebook credit remains in the body as "Bildnachweis zum Titelbild" because cover captions are plain text. The other two images stay in the article body, with descriptive German alt text and linked attribution below each image. There is no new component or styling.
 
 | Bundle file | Download source |
 | --- | --- |

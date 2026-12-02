@@ -18,6 +18,8 @@ The featured homepage card follows the same top-level article order as the singl
 3. Full rendered post content.
 4. The giscus comment form mapped to the post pathname, not the homepage path.
 
+The full lead uses `render(post)` from `astro:content` and renders its `Content` component, matching the individual article route. Do not inject `post.rendered.html` as the full article: in development it can still contain Astro image placeholders without `src` attributes. The content renderer resolves bundle-local body images before rendering. Compact previews continue to use the excerpt helper.
+
 The homepage lead deliberately omits the single article's breadcrumb and repeated header separator; its title and metadata already identify it. On the homepage, a separate `Weitere aktuelle Beiträge` heading introduces the ten compact previews after the full article and comments. See [Homepage](../features/homepage.md) for continuous pagination and the following discovery section. Other archive lists keep their normal compact-card presentation.
 
 Previews come from Astro's rendered post HTML (`post.rendered.html`), not from regex-stripped raw Markdown. This keeps paragraphs, lists, links, headings, inline formatting, and blockquotes valid in list previews. The preview helper skips media-only blocks so a cover image or video is not repeated immediately in the excerpt.

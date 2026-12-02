@@ -3,6 +3,11 @@ title: "Ein Berg für den Abschied: Sirikits königliches Krematorium"
 description: "Für Königin Sirikits Einäscherung entsteht auf dem Sanam Luang ein symbolischer Weltenberg. Was Dächer, Schirm, Teiche und Muster des Krematoriums bedeuten."
 summary: "Ein Bauwerk für einen Abschied: Das königliche Krematorium für Sirikit verbindet die Vorstellung vom Weltenberg Meru mit Erinnerungen an ihre Arbeit für Kunsthandwerk und Natur."
 date: 2026-12-02T17:05:00+07:00
+cover:
+  type: image
+  src: "sirikit-krematorium-von-oben.jpeg"
+  alt: "Senkrechte Luftaufnahme des königlichen Krematoriums mit goldenem Hauptgebäude, roter Terrasse, vier kleineren Pavillons und kreisförmig angelegtem Vorplatz."
+  caption: "Das königliche Krematorium aus der Vogelperspektive. Bildnachweis: Fine Arts Department, thailändisches Kulturministerium; Phra Lan / Government Public Relations Department. Verlinkte Quellen im Bildnachweis zum Titelbild."
 personen:
   - koenigin-sirikit
 orte:
@@ -27,9 +32,7 @@ Von oben wirkt die Anlage fast wie ein sorgfältig gelegtes Ornament: In der Mit
 
 Nach einem Regierungsbericht vom 1. Dezember waren die Arbeiten zu rund **99 Prozent** abgeschlossen. Es fehlten noch Abschirmungen, kleinere Verzierungen und Arbeiten an der Landschaftsgestaltung. Die Übergabe an das königliche Hofamt war für den 2. Dezember vorgesehen.[^src-prd-20261201-sirikit-krematorium]
 
-![Senkrechte Luftaufnahme des königlichen Krematoriums mit goldenem Hauptgebäude, roter Terrasse, vier kleineren Pavillons und kreisförmig angelegtem Vorplatz.](sirikit-krematorium-von-oben.jpeg)
-
-*Das königliche Krematorium aus der Vogelperspektive. Bildnachweis: Fine Arts Department, thailändisches Kulturministerium; offizielle Veröffentlichungen bei [Phra Lan auf Facebook](https://www.facebook.com/phralanofficial/posts/pfbid02AxBULxhzP97QGmPt36eh3PRGYAYPJ4PyfLqeMpoaJWpmGsPR35CApse9hpfMwJDwl) und beim [Government Public Relations Department auf Facebook](https://www.facebook.com/thailandprd/posts/pfbid0hC6b6GHmGZbs5RJrB5mjeCVnebsiLBU6GTjj4pYdZuia8FAu22srysBR3kz1J2cVl).*
+*Bildnachweis zum Titelbild: Fine Arts Department, thailändisches Kulturministerium; offizielle Veröffentlichungen bei [Phra Lan auf Facebook](https://www.facebook.com/phralanofficial/posts/pfbid02AxBULxhzP97QGmPt36eh3PRGYAYPJ4PyfLqeMpoaJWpmGsPR35CApse9hpfMwJDwl) und beim [Government Public Relations Department auf Facebook](https://www.facebook.com/thailandprd/posts/pfbid0hC6b6GHmGZbs5RJrB5mjeCVnebsiLBU6GTjj4pYdZuia8FAu22srysBR3kz1J2cVl).*
 
 ## Ein Krematorium, das nur für diese Zeremonie entsteht
 

@@ -13,12 +13,33 @@ test('keeps the full lead and continues into ten previews and archive pages', as
   const articleHref = await lead.locator('h2 a').first().getAttribute('href');
   if (!articleHref) throw new Error('Expected a canonical lead article link.');
   const fullText = await lead.locator('.prose-reading').innerText();
+  const bodyImages = lead.locator('.prose-reading img');
+  await expect(lead.locator('img[__astro_image_]')).toHaveCount(0);
+  const imageAlts = await bodyImages.evaluateAll((images) =>
+    images.map((image) => image.getAttribute('alt')),
+  );
+  for (const image of await bodyImages.all()) {
+    await expect(image).toHaveAttribute('src', /\S/);
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        image.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+  }
   const homepageLinks = await page
     .locator('main article h2 > a')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
 
   await page.goto(articleHref);
   await expect(page.locator('.prose-reading')).toHaveText(fullText);
+  expect(
+    await page
+      .locator('.prose-reading img')
+      .evaluateAll((images) =>
+        images.map((image) => image.getAttribute('alt')),
+      ),
+  ).toEqual(imageAlts);
   await expect(
     page.getByRole('navigation', { name: 'Breadcrumb' }),
   ).toBeVisible();

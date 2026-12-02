@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import VimeoScript from '@components/content/embeds/VimeoScript.astro';
 import YoutubeScript from '@components/content/embeds/YoutubeScript.astro';
 import BlogPostMeta from '@components/content/post/BlogPostMeta.astro';
@@ -87,10 +87,8 @@ const listedPosts = await Promise.all(
     const featured = shouldFeaturePost(index);
 
     return {
+      Content: featured ? (await render(post)).Content : undefined,
       cover: isRelic(post) ? undefined : await getPostCover(post),
-      fullPostHtml: featured
-        ? (post.rendered?.html ?? getPostPreviewHtml(post, 5).join('\n'))
-        : undefined,
       hasVimeo: featured && (post.body?.includes('dnb-vimeo') ?? false),
       hasYoutube: featured && (post.body?.includes('dnb-youtube') ?? false),
       index,
@@ -146,15 +144,7 @@ const showTopPagination = showPagination && pageNumber > 1;
     )}
     <ul class="mx-auto flex max-w-4xl flex-col gap-8 px-4">
       {items.map(
-        ({
-          cover,
-          fullPostHtml,
-          hasVimeo,
-          hasYoutube,
-          index,
-          post,
-          summary,
-        }) => (
+        ({ Content, cover, hasVimeo, hasYoutube, index, post, summary }) => (
           <li>
             {shouldFeaturePost(index) ? (
               <article
@@ -194,8 +184,9 @@ const showTopPagination = showPagination && pageNumber > 1;
                   </div>
                   <div
                     class:list={[proseClasses, 'prose-reading', 'text-pretty']}
-                    set:html={fullPostHtml}
-                  ></div>
+                  >
+                    {Content && <Content />}
+                  </div>
                 </div>
                 <div class="border-t border-card-foreground/10 px-4 py-8 sm:px-8">
                   <Giscus
