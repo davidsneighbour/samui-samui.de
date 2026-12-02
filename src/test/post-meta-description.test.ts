@@ -10,6 +10,28 @@ function post(html = '', description?: string, summary?: string) {
 }
 
 describe('post meta descriptions', () => {
+  it('removes editorial footnote markers before selecting a fallback', () => {
+    expect(
+      getPostMetaDescription(post('', 'Claim.[^src-test]', 'Summary')),
+    ).toBe('Claim.');
+    expect(
+      getPostMetaDescription(post('', '[^src-test]', 'Summary.[^other]')),
+    ).toBe('Summary.');
+    expect(getPostMetaDescription(post('<p>Body.</p>', '[^a]', '[^b]'))).toBe(
+      'Body.',
+    );
+  });
+
+  it('excludes reference numbers and the full footnote section from body text', () => {
+    expect(
+      getPostMetaDescription(
+        post(
+          '<p>Claim.<sup><a data-footnote-ref href="#fn-a">3</a>, </sup><sup><a data-footnote-ref href="#fn-b">1</a></sup> Area: m<sup>2</sup>.</p><section data-footnotes><h2>Fußnoten</h2><ol><li>Source text.</li></ol></section>',
+        ),
+      ),
+    ).toBe('Claim. Area: m2.');
+  });
+
   it('prefers the description and preserves long editorial copy', () => {
     const description = 'Editorial description. '.repeat(12).trim();
     expect(

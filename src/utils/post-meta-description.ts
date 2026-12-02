@@ -1,6 +1,9 @@
 import type { CollectionEntry } from 'astro:content';
 import type { Nodes } from 'hast';
-import { fromHtml } from 'hast-util-from-html';
+import {
+  parseWithoutFootnotes,
+  withoutFootnoteMarkers,
+} from './without-footnotes';
 
 export const POST_META_DESCRIPTION_LENGTH = 160;
 
@@ -39,7 +42,8 @@ function normaliseWhitespace(text: string): string {
 
 export function getPostMetaDescription(post: CollectionEntry<'posts'>): string {
   for (const value of [post.data.description, post.data.summary]) {
-    if (value?.trim()) return normaliseWhitespace(value);
+    const text = withoutFootnoteMarkers(value ?? '');
+    if (text) return normaliseWhitespace(text);
   }
 
   const parts: string[] = [];
@@ -63,7 +67,7 @@ export function getPostMetaDescription(post: CollectionEntry<'posts'>): string {
     }
     if ('children' in node) node.children.forEach(visit);
   }
-  visit(fromHtml(post.rendered?.html ?? '', { fragment: true }));
+  visit(parseWithoutFootnotes(post.rendered?.html ?? ''));
   const text = normaliseWhitespace(parts.join(''));
   const characters = Array.from(text);
   if (characters.length <= POST_META_DESCRIPTION_LENGTH) return text;

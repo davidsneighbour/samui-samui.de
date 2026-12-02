@@ -24,6 +24,8 @@ Previews come from Astro's rendered post HTML (`post.rendered.html`), not from r
 
 Only the homepage lead article renders the full post body and comments. Compact list cards keep the shorter one-block preview length. If rendered post HTML is unavailable, the helper falls back to escaped `summary` frontmatter, then escaped `description` frontmatter.
 
+Compact previews omit generated footnote references, their superscript separators, and the footnote section because the matching notes are not part of the preview. Markdown footnote markers are also removed from summary and description fallbacks. Ordinary links, superscripts, and inline formatting remain. Full articles, including the homepage lead article, retain their footnotes.
+
 ## Excerpt width on cards without a cover
 
 A compact card without a cover has no media column, so its excerpt would span the full card width (about 848px), which gives lines that are too long to read well. The excerpt column of these cards carries `max-w-(--reading-measure)`, the same measure as the post reading column (see [Prose reading column](prose-reading-column.md)). The column is centred in the card with `mx-auto`; the text inside it stays left-aligned, because centred running text is harder to read. Cards with a cover do not get this limit: their excerpt column is at most two-thirds of the row and is already close to the measure.
