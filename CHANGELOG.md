@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.12.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.11.0...v3.12.0) (2026-12-02)
+
+### Content
+
+* **new:** explain Sirikit’s royal crematorium ([b68bcff](https://github.com/davidsneighbour/samui-samui.de/commit/b68bcff0629ef458d5c88b7fe639d4093d61a6d7)), closes [#1941](https://github.com/davidsneighbour/samui-samui.de/issues/1941)
+* **update:** add official Thai statements to Chud Thai post ([7c89c8e](https://github.com/davidsneighbour/samui-samui.de/commit/7c89c8ecdfb3683bb1d9b6a0e941ff129fe61137)), references [#1938](https://github.com/davidsneighbour/samui-samui.de/issues/1938)
+
+### Fix
+
+* **content:** omit footnotes from previews and descriptions ([fb66e25](https://github.com/davidsneighbour/samui-samui.de/commit/fb66e25f7a80c10c4f0ab49d13bd1f598a0dfc75)), closes [#1940](https://github.com/davidsneighbour/samui-samui.de/issues/1940)
+* **images:** render homepage content and set Sirikit cover ([1d8300c](https://github.com/davidsneighbour/samui-samui.de/commit/1d8300caee4933ee887e39ca375446218e42b7ff)), closes [#1942](https://github.com/davidsneighbour/samui-samui.de/issues/1942)
+
 ## [3.11.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.10.0...v3.11.0) (2026-12-02)
 
 ### Content
