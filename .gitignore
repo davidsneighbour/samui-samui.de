@@ -211,11 +211,14 @@ test-results/
 
 # AI assistant tool-local state: personal Claude Code overrides and
 # auto-installed plugin skills/hooks mirrored per-tool (e.g. "impeccable").
-# Not repo-authored; repo-local skills live in .agents/skills/ss-* instead
-# (see AGENTS.md).
+# .agents/ itself is tracked: it holds the scoped agent instructions,
+# task references, config.toml, and the repo-local ss-* skills (see AGENTS.md).
+# Only installed third-party skills and local report state stay ignored.
 .claude/settings.local.json
 .claude/skills/
-.agents/
+.agents/skills/impeccable/
+.agents/skills/logo-design/
+.agents/reports/
 .codex/
 .github/hooks/
 .github/skills/

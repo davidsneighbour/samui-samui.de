@@ -1,0 +1,32 @@
+[paths]
+skillsRoot = ".agents/skills"
+contentReworkStateRoot = ".agents/reports/contentrework"
+
+[skills]
+loader = "repo-local"
+roots = [".agents/skills"]
+available = [".agents/skills/ss-*"]
+autoregister = true
+entrypoint = "SKILL.md"
+
+[contentRework]
+stateRoot = ".agents/reports/contentrework"
+purpose = "resume-state-for-global-content-rework"
+initialize = "only-when-user-requests"
+
+[flickrBackup]
+root = "/home/patrick/Documents/Pictures/FlickrBackup"
+metadataRoot = "/home/patrick/Documents/Pictures/FlickrBackup/72157723297596066_987e05b0837f_part1"
+dataRoots = [
+  "/home/patrick/Documents/Pictures/FlickrBackup/data-download-1",
+  "/home/patrick/Documents/Pictures/FlickrBackup/data-download-2",
+  "/home/patrick/Documents/Pictures/FlickrBackup/data-download-3",
+  "/home/patrick/Documents/Pictures/FlickrBackup/data-download-4",
+  "/home/patrick/Documents/Pictures/FlickrBackup/data-download-5",
+  "/home/patrick/Documents/Pictures/FlickrBackup/data-download-6",
+  "/home/patrick/Documents/Pictures/FlickrBackup/data-download-7",
+]
+
+[locations.types]
+skills = ".agents/skills"
+contentrework = ".agents/reports/contentrework"
