@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.11.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.10.0...v3.11.0) (2026-12-02)
+
+### Content
+
+* **new:** explain Chud Thai heritage and Sirikit ([623efe5](https://github.com/davidsneighbour/samui-samui.de/commit/623efe5017e8f05311e2e8055ad75a7650edd609)), closes [#1938](https://github.com/davidsneighbour/samui-samui.de/issues/1938)
+
+### Feat
+
+* **info:** add the prime minister timeline ([7e925d4](https://github.com/davidsneighbour/samui-samui.de/commit/7e925d46cbd1797f0ecacb43431cef7b9a96caf8)), references [#1937](https://github.com/davidsneighbour/samui-samui.de/issues/1937)
+* **info:** refine prime minister timeline navigation ([9601ec7](https://github.com/davidsneighbour/samui-samui.de/commit/9601ec7e2269e2d2b5154b1653aa2a2884ebd878)), references [#1937](https://github.com/davidsneighbour/samui-samui.de/issues/1937)
+
+### Fix
+
+* **content:** separate adjacent footnote references ([45f8826](https://github.com/davidsneighbour/samui-samui.de/commit/45f8826c9fe9ee4ae06c3e58914326e70e5308e6)), closes [#1939](https://github.com/davidsneighbour/samui-samui.de/issues/1939)
+
 ## [3.10.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.9.0...v3.10.0) (2026-11-30)
 
 ### Content
