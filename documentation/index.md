@@ -34,6 +34,7 @@
 
 ## Content
 
+* [Chud Thai article research](content/chud-thai.md) records the article's sources, date distinctions, UNESCO access limit, and supplied image provenance.
 * [YouTube editorial research](content/youtube-editorial-research.md) documents the durable video catalogue, query history, evidence limits, and explicit editorial-decision workflow.
 * [Post meta descriptions](content/post-meta-descriptions.md) documents editorial description precedence and the plain-text content fallback for post metadata.
 * [Archive character repair](content/archive-character-repair.md) records targeted punctuation repairs, contextual decisions, unresolved script and names, and the approved verification exception.
