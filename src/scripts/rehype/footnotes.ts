@@ -47,10 +47,32 @@ function lucideSvg(icon: IconNode, x = 0, canvasWidth = 24): Element {
   };
 }
 
+function isFootnoteReference(
+  node: Element['children'][number] | undefined,
+): node is Element {
+  return (
+    node?.type === 'element' &&
+    node.tagName === 'sup' &&
+    node.children.some(
+      (child) =>
+        child.type === 'element' &&
+        child.tagName === 'a' &&
+        'dataFootnoteRef' in child.properties,
+    )
+  );
+}
+
 /** Give generated Markdown footnotes a visible heading and accessible returns. */
 export function rehypeFootnotes() {
   return (tree: Root) => {
     visit(tree, 'element', (node) => {
+      for (let index = 1; index < node.children.length; index += 1) {
+        const previous = node.children[index - 1];
+        const current = node.children[index];
+        if (isFootnoteReference(previous) && isFootnoteReference(current)) {
+          previous.children.push({ type: 'text', value: ', ' });
+        }
+      }
       if (node.tagName === 'section' && 'dataFootnotes' in node.properties) {
         node.properties.ariaLabelledBy = ['footnote-label'];
         for (const child of node.children) {

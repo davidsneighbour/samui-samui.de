@@ -17,6 +17,21 @@ async function render(markdown: string) {
 }
 
 describe('post footnotes', () => {
+  it('separates adjacent references without changing links or explicit punctuation', async () => {
+    const html = await render(
+      'First.[^a] Second.[^b] Third.[^c] Together.[^c][^a][^b] Explicit.[^a], [^b]\n\n[^a]: Alpha.\n[^b]: Beta.\n[^c]: Gamma.',
+    );
+    expect(html).toMatch(
+      /Together\.<sup><a [^>]*>3<\/a>, <\/sup><sup><a [^>]*>1<\/a>, <\/sup><sup><a [^>]*>2<\/a><\/sup>/,
+    );
+    expect(html).toMatch(
+      /Explicit\.<sup><a [^>]*>1<\/a><\/sup>, <sup><a [^>]*>2<\/a><\/sup>/,
+    );
+    expect(html).toContain('href="#user-content-fn-c"');
+    expect(html).toContain('href="#user-content-fn-a"');
+    expect(html.match(/<li id=/g)).toHaveLength(3);
+  });
+
   it('labels the section and preserves both returns for a shared source', async () => {
     const html = await render(
       'First.[^src-example] Again.[^src-example]\n\n[^src-example]: [Source](https://example.com/article).',
