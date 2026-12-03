@@ -187,27 +187,29 @@ const curatedThemen = themaGroups.slice(0, 12);
   </p>
 
   <dl
-    class="mb-10 grid grid-cols-2 gap-4 border-y border-border py-6 sm:grid-cols-4"
+    class="mb-10 grid grid-cols-2 gap-4 border-y border-border py-6 md:grid-cols-[repeat(2,minmax(0,1fr))_repeat(2,minmax(0,2fr))]"
   >
     <div>
       <dt class="text-sm text-muted-foreground">Beiträge</dt>
-      <dd class="text-2xl font-medium text-card-foreground">{posts.length}</dd>
+      <dd class="text-2xl font-medium whitespace-nowrap text-card-foreground">
+        {posts.length}
+      </dd>
     </div>
     <div>
       <dt class="text-sm text-muted-foreground">Jahre im Archiv</dt>
-      <dd class="text-2xl font-medium text-card-foreground">
+      <dd class="text-2xl font-medium whitespace-nowrap text-card-foreground">
         {postsByYear.size}
       </dd>
     </div>
-    <div>
+    <div class="col-span-2 md:col-span-1">
       <dt class="text-sm text-muted-foreground">Ältester Beitrag</dt>
-      <dd class="text-2xl font-medium text-card-foreground">
+      <dd class="text-xl font-medium whitespace-nowrap text-card-foreground">
         <FormattedDate date={oldestPost.data.date} />
       </dd>
     </div>
-    <div>
+    <div class="col-span-2 md:col-span-1">
       <dt class="text-sm text-muted-foreground">Neuester Beitrag</dt>
-      <dd class="text-2xl font-medium text-card-foreground">
+      <dd class="text-xl font-medium whitespace-nowrap text-card-foreground">
         <FormattedDate date={newestPost.data.date} />
       </dd>
     </div>

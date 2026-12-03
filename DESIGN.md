@@ -473,6 +473,10 @@ In dark mode, page content and wayfinding (including breadcrumbs, archive naviga
 
 The homepage pattern above is a bounded exception for its short editorial wayfinding: the two page-jump links, the recent-post section heading, and the six discovery links with their brief descriptions may use the page foreground directly on the plum background. This keeps the reading-to-browsing transitions distinct from article cards without adding another set of containers. It does not extend to article prose, long introductions, archive overviews, or other page content; those retain their documented reading surfaces.
 
+### Archive statistics
+
+The chronological archive statistics use the existing 24px `heading-lg` size for counts, 20px `heading-md` for complete dates, and 14px `body-sm` for labels. Values stay on one line. Below `md` (768px), the two counts share a row and each date spans its own row. From `md`, the columns use a 1:1:2:2 ratio, giving each date twice the space of a count. The existing 16px gap, border colours, and vertical spacing remain in use. See [Archive browsing](documentation/features/archiv.md#statistics-layout).
+
 ### Event archive and overview
 
 Event detail pages put the breadcrumbs, archive navigation, title, description, and sourced Markdown overview inside the standard cream card, using `card-foreground` for the introduction and the existing 65ch reading measure for both header and prose. Archive navigation spans the card's full inner width, with 32px below it before the reading column begins. The title uses the existing 24px `heading-lg` size; title-to-description spacing is 16px, and the optional overview follows after 32px. Breadcrumbs span the card's inner width and have 16px below them before archive navigation. Related post cards follow below the overview card.

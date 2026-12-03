@@ -44,6 +44,10 @@ Already implemented and reused as-is where noted:
 
 If a genuine need for directly shareable month URLs surfaces later (e.g. an external link expects one), this decision can be revisited — nothing here prevents adding the routes retroactively.
 
+## Statistics layout
+
+The four statistics keep every value on one line. Below the `md` breakpoint (768px), the post and year counts share the first row, followed by a full-width row for each date. From `md`, the four columns use a 1:1:2:2 ratio so the dates have more space than the counts. Counts use the existing 24px type size; dates use 20px, which accommodates two-digit days and September, the widest German month name in Panton. Labels retain the existing 14px size. See [#1944](https://github.com/davidsneighbour/samui-samui.de/issues/1944).
+
 ## Data source
 
 All archive data is derived at build time from the `posts` and `themen` content collections defined in `src/content.config.ts` — no hard-coded counts, age copy, or year lists anywhere.
