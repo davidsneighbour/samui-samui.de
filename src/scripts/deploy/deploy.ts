@@ -13,6 +13,7 @@
 //   9. smoke tests                          --no-smoke
 //  10. warm a few high-value pages          --no-warm
 //  11. report
+//  12. social media reminder (only after a live deploy without errors)
 //
 // Builds exactly once, locally or in CI, and ships that dist/. DreamHost
 // never builds anything. Architecture and reasoning:
@@ -60,6 +61,11 @@ import {
   planPurge,
 } from './lib/purge-plan.ts';
 import { runSmokeTests } from './lib/smoke.ts';
+import {
+  newPostsInRelease,
+  parseFeedPosts,
+  printSocialNotice,
+} from './lib/social-notice.ts';
 import { deployWorker } from './lib/worker.ts';
 
 const PURGE_MODES: PurgeMode[] = ['auto', 'html', 'urls', 'everything', 'none'];
@@ -249,6 +255,7 @@ async function main() {
   }
   const report: Report = {};
   const started = Date.now();
+  let addedFiles: string[] | undefined;
 
   console.log(`Deploy to ${siteUrl()}${dryRun ? ' (dry run)' : ''}`);
 
@@ -318,6 +325,7 @@ async function main() {
     await rules();
 
     const changes = await deploySite(argv, dryRun, stats.files, report);
+    addedFiles = changes.added;
     const plan = planPurge(changes, {
       htmlUrlLimit: Number(
         env('CACHE_PURGE_HTML_URL_LIMIT') ?? DEFAULT_HTML_URL_LIMIT,
@@ -383,6 +391,16 @@ async function main() {
   heading('Deployment report');
   for (const [key, value] of Object.entries(report)) {
     console.log(`${key.padEnd(20)} ${value}`);
+  }
+
+  // addedFiles is only set when the site was uploaded; a failed smoke test
+  // sets process.exitCode, and then there is nothing to celebrate yet.
+  if (!dryRun && addedFiles && !process.exitCode) {
+    const rss = path.join(DIST_DIR, 'rss.xml');
+    const posts = fs.existsSync(rss)
+      ? parseFeedPosts(fs.readFileSync(rss, 'utf8'))
+      : [];
+    printSocialNotice(newPostsInRelease(posts, addedFiles));
   }
 }
 

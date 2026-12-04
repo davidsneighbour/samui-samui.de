@@ -32,6 +32,7 @@ Useful `deploy` flags: `--dry-run` (rsync dry run, nothing activated, purged, or
 7. Smoke tests ([below](#smoke-tests)). A failure sets a non-zero exit code; the site stays deployed so you can inspect it or roll back.
 8. Warm high-value pages.
 9. Report: generated file count and size, files uploaded and deleted, release, Worker deployed or skipped, invalidation mode and reason, purged tags and URLs, smoke-test result, duration.
+10. Social media reminder: a colourful notice to post about the deploy. It lists the title and URL of every post in `dist/rss.xml` whose page is new in this release (from the rsync `added` list), and points to `/prepare-link <url>` in Claude Code. It appears only after a live deploy of the site without errors: not with `--dry-run` or `--skip-site`, and not when the smoke tests failed. The `direct` upload strategy does not know which files are new, so the notice then has no post list. Colours are left out when the output is not a terminal or `NO_COLOR` is set (`util.styleText`). Code: `src/scripts/deploy/lib/social-notice.ts`.
 
 Configuration is checked before anything is built: a missing `DREAMHOST_*` value or Cloudflare token stops the run at once, not after the site is already live.
 

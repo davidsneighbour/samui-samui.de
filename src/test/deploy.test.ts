@@ -12,6 +12,10 @@ import {
   planPurge,
 } from '../scripts/deploy/lib/purge-plan.ts';
 import { parseSelection } from '../scripts/deploy/lib/release-selection.ts';
+import {
+  newPostsInRelease,
+  parseFeedPosts,
+} from '../scripts/deploy/lib/social-notice.ts';
 
 const SITE = 'https://samui-samui.de';
 
@@ -205,5 +209,35 @@ describe('parseSelection', () => {
   it('treats Enter and "q" as no selection', () => {
     expect(parseSelection('', 5, 1)).toEqual({ kind: 'none' });
     expect(parseSelection('q', 5, 1)).toEqual({ kind: 'none' });
+  });
+});
+
+describe('social notice', () => {
+  const rss = [
+    '<rss><channel><title>Samui? Samui!</title><link>https://samui-samui.de/</link>',
+    '<item><title>Sirikits Krematorium &amp; der Berg</title><link>https://samui-samui.de/2026/12/neu/</link></item>',
+    '<item><title><![CDATA[Älter & bekannt]]></title><link>https://samui-samui.de/2026/11/alt/</link></item>',
+    '</channel></rss>',
+  ].join('');
+
+  it('reads item titles and links, not the channel', () => {
+    expect(parseFeedPosts(rss)).toEqual([
+      {
+        title: 'Sirikits Krematorium & der Berg',
+        url: `${SITE}/2026/12/neu/`,
+      },
+      { title: 'Älter & bekannt', url: `${SITE}/2026/11/alt/` },
+    ]);
+  });
+
+  it('keeps only posts whose page is new in the release', () => {
+    const posts = parseFeedPosts(rss);
+    expect(
+      newPostsInRelease(posts, [
+        '2026/12/neu/index.html',
+        'assets/index.abc123.css',
+      ]).map((post) => post.url),
+    ).toEqual([`${SITE}/2026/12/neu/`]);
+    expect(newPostsInRelease(posts, [])).toEqual([]);
   });
 });
