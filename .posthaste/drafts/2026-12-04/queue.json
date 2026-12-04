@@ -80,7 +80,18 @@
         "#königlichezeremonien",
         "#thailand"
       ],
-      "mediaStatus": "article screenshot visually checked; owner approval pending; no Instagram asset approved",
+      "media": {
+        "altFile": "einaescherung-prinzessin-bajrakitiyabha-2027.alt.txt",
+        "credit": "Bildmontage (KI): Prinzessin Bajrakitiyabha (2013) und Bhumibols Krematorium (2017). Historische Illustration. Bildnachweise am Textende.",
+        "fallbackScreenshot": "einaescherung-prinzessin-bajrakitiyabha-2027.png",
+        "file": "einaescherung-prinzessin-bajrakitiyabha-2027.image.jpg",
+        "headerSource": "src/content/posts/2026/11/einaescherung-prinzessin-bajrakitiyabha-2027/bajrakitiyabha-krematorium-montage.jpg",
+        "height": 887,
+        "source": "og:image",
+        "sourceUrl": "https://samui-samui.de/assets/bajrakitiyabha-krematorium-montage.DGKOuHiZ.jpg",
+        "width": 1774
+      },
+      "mediaStatus": "article image selected from og:image; screenshot retained as fallback only; publication approval pending",
       "priority": 1,
       "publishedAt": "2026-11-30T08:25:00+07:00",
       "redditTitle": "Prinzessin Bajrakitiyabha: Einäscherung am 2. Februar 2027",
@@ -163,7 +174,18 @@
       },
       "editorialNote": "Keep the 30 November date in every variant. This is a personal retrospective, not a live forecast. The radar cover is dated 30 November at 11:45 Bangkok time; do not present it as current.",
       "hashtags": ["#kohsamui", "#regenzeit", "#hochwasser", "#cellbroadcast"],
-      "mediaStatus": "article screenshot visually checked; owner approval pending; no Instagram asset approved",
+      "media": {
+        "altFile": "samui-regenzeit-mit-ansage.alt.txt",
+        "credit": "Standbild aus der Radarschleife von Surat Thani am 30. November 2026, 11:45 Uhr thailändischer Zeit (04:45 UTC). Quelle: Thai Meteorological Department; Screenshot vom 30. November 2026.",
+        "fallbackScreenshot": "samui-regenzeit-mit-ansage.png",
+        "file": "samui-regenzeit-mit-ansage.image.png",
+        "headerSource": "src/content/posts/2026/11/samui-regenzeit-mit-ansage/radar-surat-thani-2026-11-30-1145.png",
+        "height": 800,
+        "source": "og:image",
+        "sourceUrl": "https://samui-samui.de/assets/radar-surat-thani-2026-11-30-1145.B4_BDYbJ.png",
+        "width": 800
+      },
+      "mediaStatus": "article image selected from og:image; screenshot retained as fallback only; publication approval pending",
       "priority": 2,
       "publishedAt": "2026-11-30T12:02:00+07:00",
       "redditTitle": "Samui unter Wasser: Regenzeit mit Ansage",
@@ -259,7 +281,18 @@
         "#sirikit",
         "#unesco"
       ],
-      "mediaStatus": "article screenshot visually checked; owner approval pending; no Instagram asset approved",
+      "media": {
+        "altFile": "chud-thai-unesco-kulturerbe.alt.txt",
+        "credit": "Element Chud Thai: knowledge, craftsmanship and practices of the Thai national costume (Thailand) Inscribed in 2026 (21.COM) on the Representative List of the Intangible Cultural Heritage of Humanity Title EN: Eight styles of Chud Thai for women, consisting of tube skirt or front-pleated tube skirt and blouse Photograph: Nat Prakobsantisuk © Queen Sirikit Museum of Textiles, 2011, Thailand",
+        "fallbackScreenshot": "chud-thai-unesco-kulturerbe.png",
+        "file": "chud-thai-unesco-kulturerbe.image.webp",
+        "headerSource": "src/content/posts/2026/12/chud-thai-unesco-kulturerbe/chud-thai-acht-stile.webp",
+        "height": 1800,
+        "source": "og:image",
+        "sourceUrl": "https://samui-samui.de/assets/chud-thai-acht-stile.D3TjYfzW.webp",
+        "width": 3200
+      },
+      "mediaStatus": "article image selected from og:image; screenshot retained as fallback only; publication approval pending",
       "priority": 3,
       "publishedAt": "2026-12-02T15:45:00+07:00",
       "redditTitle": "Chud Thai: Thailands Nationaltracht wird UNESCO-Kulturerbe",
@@ -355,7 +388,18 @@
         "#kunsthandwerk",
         "#bangkok"
       ],
-      "mediaStatus": "article screenshot visually checked; owner approval pending; no Instagram asset approved",
+      "media": {
+        "altFile": "koenigin-sirikit-krematorium-sanam-luang.alt.txt",
+        "credit": "Das königliche Krematorium aus der Vogelperspektive. Bildnachweis: Fine Arts Department, thailändisches Kulturministerium; Phra Lan / Government Public Relations Department. Verlinkte Quellen im Bildnachweis zum Titelbild.",
+        "fallbackScreenshot": "koenigin-sirikit-krematorium-sanam-luang.png",
+        "file": "koenigin-sirikit-krematorium-sanam-luang.image.jpg",
+        "headerSource": "src/content/posts/2026/12/koenigin-sirikit-krematorium-sanam-luang/sirikit-krematorium-von-oben.jpeg",
+        "height": 540,
+        "source": "og:image",
+        "sourceUrl": "https://samui-samui.de/assets/sirikit-krematorium-von-oben.DBfc19-s.jpeg",
+        "width": 960
+      },
+      "mediaStatus": "article image selected from og:image; screenshot retained as fallback only; publication approval pending",
       "priority": 4,
       "publishedAt": "2026-12-02T17:05:00+07:00",
       "redditTitle": "Ein Berg für den Abschied: Sirikits königliches Krematorium",
@@ -365,6 +409,7 @@
     }
   ],
   "duplicateCheck": "No matching URLs in .posthaste/posted.jsonl on 2026-12-04; this does not check manual posts or other logs.",
+  "imageSourcePriority": ["og:image", "article header image", "screenshot"],
   "issue": "https://github.com/davidsneighbour/samui-samui.de/issues/1947",
   "ordering": "latest four published articles, then publication timestamp ascending; complete each article across approved networks before advancing",
   "preparedOn": "2026-12-04",
