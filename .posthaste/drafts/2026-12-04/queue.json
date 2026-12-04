@@ -1,0 +1,373 @@
+{
+  "articles": [
+    {
+      "canonicalUrl": "https://samui-samui.de/2026/11/einaescherung-prinzessin-bajrakitiyabha-2027/",
+      "drafts": {
+        "bluesky": {
+          "characters": 251,
+          "file": "einaescherung-prinzessin-bajrakitiyabha-2027.bluesky.txt",
+          "hashtags": ["#bajrakitiyabha"],
+          "limit": 300
+        },
+        "facebook": {
+          "characters": 437,
+          "file": "einaescherung-prinzessin-bajrakitiyabha-2027.facebook.txt",
+          "hashtags": ["#bajrakitiyabha", "#bangkok"],
+          "limit": null
+        },
+        "instagram": {
+          "characters": 462,
+          "file": "einaescherung-prinzessin-bajrakitiyabha-2027.instagram.txt",
+          "hashtags": [
+            "#bajrakitiyabha",
+            "#bangkok",
+            "#königlichezeremonien",
+            "#thailand"
+          ],
+          "limit": 2200
+        },
+        "linkedin": {
+          "characters": 662,
+          "file": "einaescherung-prinzessin-bajrakitiyabha-2027.linkedin.txt",
+          "hashtags": ["#bajrakitiyabha", "#bangkok", "#königlichezeremonien"],
+          "limit": 3000
+        },
+        "mastodon": {
+          "characters": 452,
+          "file": "einaescherung-prinzessin-bajrakitiyabha-2027.txt",
+          "hashtags": [
+            "#bajrakitiyabha",
+            "#bangkok",
+            "#königlichezeremonien",
+            "#thailand"
+          ],
+          "limit": 500
+        },
+        "nostr": {
+          "characters": 216,
+          "file": "einaescherung-prinzessin-bajrakitiyabha-2027.nostr.txt",
+          "hashtags": ["#bajrakitiyabha"],
+          "limit": 280
+        },
+        "reddit": {
+          "characters": 614,
+          "file": "einaescherung-prinzessin-bajrakitiyabha-2027.reddit.txt",
+          "hashtags": [],
+          "limit": 40000
+        },
+        "threads": {
+          "characters": 395,
+          "file": "einaescherung-prinzessin-bajrakitiyabha-2027.threads.txt",
+          "hashtags": ["#bajrakitiyabha", "#bangkok"],
+          "limit": 500
+        },
+        "tumblr": {
+          "characters": 672,
+          "file": "einaescherung-prinzessin-bajrakitiyabha-2027.tumblr.txt",
+          "hashtags": [
+            "#bajrakitiyabha",
+            "#bangkok",
+            "#königlichezeremonien",
+            "#thailand"
+          ],
+          "limit": 4096
+        }
+      },
+      "editorialNote": "Recheck the announced ceremony schedule before publication. The cover is an AI-assisted historical montage, not a photograph of the princess's crematorium. Keep that distinction in any media caption and alt text.",
+      "hashtags": [
+        "#bajrakitiyabha",
+        "#bangkok",
+        "#königlichezeremonien",
+        "#thailand"
+      ],
+      "mediaStatus": "article screenshot visually checked; owner approval pending; no Instagram asset approved",
+      "priority": 1,
+      "publishedAt": "2026-11-30T08:25:00+07:00",
+      "redditTitle": "Prinzessin Bajrakitiyabha: Einäscherung am 2. Februar 2027",
+      "slug": "einaescherung-prinzessin-bajrakitiyabha-2027",
+      "status": "draft",
+      "title": "Prinzessin Bajrakitiyabha: Einäscherung am 2. Februar 2027"
+    },
+    {
+      "canonicalUrl": "https://samui-samui.de/2026/11/samui-regenzeit-mit-ansage/",
+      "drafts": {
+        "bluesky": {
+          "characters": 218,
+          "file": "samui-regenzeit-mit-ansage.bluesky.txt",
+          "hashtags": ["#kohsamui"],
+          "limit": 300
+        },
+        "facebook": {
+          "characters": 465,
+          "file": "samui-regenzeit-mit-ansage.facebook.txt",
+          "hashtags": ["#kohsamui", "#regenzeit"],
+          "limit": null
+        },
+        "instagram": {
+          "characters": 476,
+          "file": "samui-regenzeit-mit-ansage.instagram.txt",
+          "hashtags": [
+            "#kohsamui",
+            "#regenzeit",
+            "#hochwasser",
+            "#cellbroadcast"
+          ],
+          "limit": 2200
+        },
+        "linkedin": {
+          "characters": 635,
+          "file": "samui-regenzeit-mit-ansage.linkedin.txt",
+          "hashtags": ["#kohsamui", "#regenzeit", "#hochwasser"],
+          "limit": 3000
+        },
+        "mastodon": {
+          "characters": 434,
+          "file": "samui-regenzeit-mit-ansage.txt",
+          "hashtags": [
+            "#kohsamui",
+            "#regenzeit",
+            "#hochwasser",
+            "#cellbroadcast"
+          ],
+          "limit": 500
+        },
+        "nostr": {
+          "characters": 208,
+          "file": "samui-regenzeit-mit-ansage.nostr.txt",
+          "hashtags": ["#kohsamui"],
+          "limit": 280
+        },
+        "reddit": {
+          "characters": 601,
+          "file": "samui-regenzeit-mit-ansage.reddit.txt",
+          "hashtags": [],
+          "limit": 40000
+        },
+        "threads": {
+          "characters": 396,
+          "file": "samui-regenzeit-mit-ansage.threads.txt",
+          "hashtags": ["#kohsamui", "#regenzeit"],
+          "limit": 500
+        },
+        "tumblr": {
+          "characters": 650,
+          "file": "samui-regenzeit-mit-ansage.tumblr.txt",
+          "hashtags": [
+            "#kohsamui",
+            "#regenzeit",
+            "#hochwasser",
+            "#cellbroadcast"
+          ],
+          "limit": 4096
+        }
+      },
+      "editorialNote": "Keep the 30 November date in every variant. This is a personal retrospective, not a live forecast. The radar cover is dated 30 November at 11:45 Bangkok time; do not present it as current.",
+      "hashtags": ["#kohsamui", "#regenzeit", "#hochwasser", "#cellbroadcast"],
+      "mediaStatus": "article screenshot visually checked; owner approval pending; no Instagram asset approved",
+      "priority": 2,
+      "publishedAt": "2026-11-30T12:02:00+07:00",
+      "redditTitle": "Samui unter Wasser: Regenzeit mit Ansage",
+      "slug": "samui-regenzeit-mit-ansage",
+      "status": "draft",
+      "title": "Samui unter Wasser: Regenzeit mit Ansage"
+    },
+    {
+      "canonicalUrl": "https://samui-samui.de/2026/12/chud-thai-unesco-kulturerbe/",
+      "drafts": {
+        "bluesky": {
+          "characters": 227,
+          "file": "chud-thai-unesco-kulturerbe.bluesky.txt",
+          "hashtags": ["#chudthai"],
+          "limit": 300
+        },
+        "facebook": {
+          "characters": 483,
+          "file": "chud-thai-unesco-kulturerbe.facebook.txt",
+          "hashtags": ["#chudthai", "#immaterielleskulturerbe"],
+          "limit": null
+        },
+        "instagram": {
+          "characters": 486,
+          "file": "chud-thai-unesco-kulturerbe.instagram.txt",
+          "hashtags": [
+            "#chudthai",
+            "#immaterielleskulturerbe",
+            "#textilhandwerk",
+            "#sirikit",
+            "#unesco"
+          ],
+          "limit": 2200
+        },
+        "linkedin": {
+          "characters": 727,
+          "file": "chud-thai-unesco-kulturerbe.linkedin.txt",
+          "hashtags": [
+            "#chudthai",
+            "#immaterielleskulturerbe",
+            "#textilhandwerk"
+          ],
+          "limit": 3000
+        },
+        "mastodon": {
+          "characters": 467,
+          "file": "chud-thai-unesco-kulturerbe.txt",
+          "hashtags": [
+            "#chudthai",
+            "#immaterielleskulturerbe",
+            "#textilhandwerk",
+            "#sirikit",
+            "#unesco"
+          ],
+          "limit": 500
+        },
+        "nostr": {
+          "characters": 206,
+          "file": "chud-thai-unesco-kulturerbe.nostr.txt",
+          "hashtags": ["#chudthai"],
+          "limit": 280
+        },
+        "reddit": {
+          "characters": 675,
+          "file": "chud-thai-unesco-kulturerbe.reddit.txt",
+          "hashtags": [],
+          "limit": 40000
+        },
+        "threads": {
+          "characters": 415,
+          "file": "chud-thai-unesco-kulturerbe.threads.txt",
+          "hashtags": ["#chudthai", "#immaterielleskulturerbe"],
+          "limit": 500
+        },
+        "tumblr": {
+          "characters": 744,
+          "file": "chud-thai-unesco-kulturerbe.tumblr.txt",
+          "hashtags": [
+            "#chudthai",
+            "#immaterielleskulturerbe",
+            "#textilhandwerk",
+            "#sirikit",
+            "#unesco"
+          ],
+          "limit": 4096
+        }
+      },
+      "editorialNote": "The article distinguishes intangible cultural heritage from the World Heritage List. Media reuse permission is not established by the museum credit or UNESCO source; confirm permission and retain the supplied credit before adapting the cover for Instagram.",
+      "hashtags": [
+        "#chudthai",
+        "#immaterielleskulturerbe",
+        "#textilhandwerk",
+        "#sirikit",
+        "#unesco"
+      ],
+      "mediaStatus": "article screenshot visually checked; owner approval pending; no Instagram asset approved",
+      "priority": 3,
+      "publishedAt": "2026-12-02T15:45:00+07:00",
+      "redditTitle": "Chud Thai: Thailands Nationaltracht wird UNESCO-Kulturerbe",
+      "slug": "chud-thai-unesco-kulturerbe",
+      "status": "draft",
+      "title": "Chud Thai: Thailands Nationaltracht wird UNESCO-Kulturerbe"
+    },
+    {
+      "canonicalUrl": "https://samui-samui.de/2026/12/koenigin-sirikit-krematorium-sanam-luang/",
+      "drafts": {
+        "bluesky": {
+          "characters": 231,
+          "file": "koenigin-sirikit-krematorium-sanam-luang.bluesky.txt",
+          "hashtags": ["#sirikit"],
+          "limit": 300
+        },
+        "facebook": {
+          "characters": 495,
+          "file": "koenigin-sirikit-krematorium-sanam-luang.facebook.txt",
+          "hashtags": ["#sirikit", "#königlicheskrematorium"],
+          "limit": null
+        },
+        "instagram": {
+          "characters": 511,
+          "file": "koenigin-sirikit-krematorium-sanam-luang.instagram.txt",
+          "hashtags": [
+            "#sirikit",
+            "#königlicheskrematorium",
+            "#thaiarchitektur",
+            "#kunsthandwerk",
+            "#bangkok"
+          ],
+          "limit": 2200
+        },
+        "linkedin": {
+          "characters": 727,
+          "file": "koenigin-sirikit-krematorium-sanam-luang.linkedin.txt",
+          "hashtags": [
+            "#sirikit",
+            "#königlicheskrematorium",
+            "#thaiarchitektur"
+          ],
+          "limit": 3000
+        },
+        "mastodon": {
+          "characters": 493,
+          "file": "koenigin-sirikit-krematorium-sanam-luang.txt",
+          "hashtags": [
+            "#sirikit",
+            "#königlicheskrematorium",
+            "#thaiarchitektur",
+            "#kunsthandwerk",
+            "#bangkok"
+          ],
+          "limit": 500
+        },
+        "nostr": {
+          "characters": 214,
+          "file": "koenigin-sirikit-krematorium-sanam-luang.nostr.txt",
+          "hashtags": ["#sirikit"],
+          "limit": 280
+        },
+        "reddit": {
+          "characters": 676,
+          "file": "koenigin-sirikit-krematorium-sanam-luang.reddit.txt",
+          "hashtags": [],
+          "limit": 40000
+        },
+        "threads": {
+          "characters": 411,
+          "file": "koenigin-sirikit-krematorium-sanam-luang.threads.txt",
+          "hashtags": ["#sirikit", "#königlicheskrematorium"],
+          "limit": 500
+        },
+        "tumblr": {
+          "characters": 751,
+          "file": "koenigin-sirikit-krematorium-sanam-luang.tumblr.txt",
+          "hashtags": [
+            "#sirikit",
+            "#königlicheskrematorium",
+            "#thaiarchitektur",
+            "#kunsthandwerk",
+            "#bangkok"
+          ],
+          "limit": 4096
+        }
+      },
+      "editorialNote": "Do not confuse this crematorium with the historical Bhumibol image in article 1. No public opening or visiting hours have been established. Government attribution alone does not establish permission for standalone social-media reuse.",
+      "hashtags": [
+        "#sirikit",
+        "#königlicheskrematorium",
+        "#thaiarchitektur",
+        "#kunsthandwerk",
+        "#bangkok"
+      ],
+      "mediaStatus": "article screenshot visually checked; owner approval pending; no Instagram asset approved",
+      "priority": 4,
+      "publishedAt": "2026-12-02T17:05:00+07:00",
+      "redditTitle": "Ein Berg für den Abschied: Sirikits königliches Krematorium",
+      "slug": "koenigin-sirikit-krematorium-sanam-luang",
+      "status": "draft",
+      "title": "Ein Berg für den Abschied: Sirikits königliches Krematorium"
+    }
+  ],
+  "duplicateCheck": "No matching URLs in .posthaste/posted.jsonl on 2026-12-04; this does not check manual posts or other logs.",
+  "issue": "https://github.com/davidsneighbour/samui-samui.de/issues/1947",
+  "ordering": "latest four published articles, then publication timestamp ascending; complete each article across approved networks before advancing",
+  "preparedOn": "2026-12-04",
+  "selectionSource": "https://samui-samui.de/rss.xml",
+  "timezone": "Asia/Bangkok"
+}
