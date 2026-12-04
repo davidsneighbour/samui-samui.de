@@ -77,7 +77,7 @@ export default defineConfig({
       namespaces: { image: false, news: false, video: false, xhtml: false },
       xslURL: '/feeds/sitemap.xsl',
     }),
-    pagefind({ indexConfig: { keepIndexUrl: true } }),
+    pagefind(),
     react(),
     // `astro dev` only: injects /timeline/editor/ and its save endpoint. A
     // no-op for `astro build`, so nothing of the editor reaches dist/.

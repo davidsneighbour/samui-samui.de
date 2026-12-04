@@ -12,6 +12,8 @@ The website uses [Pagefind](https://pagefind.app/) for static search. The search
 
 Pagefind indexes every built page. Site chrome (header, navigation, footer, notices) is excluded with `data-pagefind-ignore` in the shared layout. Do not use `data-pagefind-body`: as soon as one page carries it, Pagefind indexes only the pages that carry it. From October to November 2026, `/ueber-mich/` and `/digitale-archaeologie/` used it, and the live index held only those two pages. `src/test/pagefind-body.test.ts` fails if the attribute returns.
 
+Result URLs end in a slash, never in `index.html` (for example `/2009/06/krebs-im-isaan/`), the same form as the canonical URLs. This is Pagefind's default. Until 4 December 2026 `astro.config.ts` set `keepIndexUrl: true`, so every result linked to `…/index.html`, and Matomo counted those visits apart from the canonical URL. The option came in with the Astro foundation commit `62462b0` (17 July 2026) without a recorded reason. Do not set it again.
+
 ## Header dropdown results
 
 The header dropdown result template lives in `RelicSearchFilter.astro`. Each result shows the title (with the relic label where it applies), the post date on the right (from the `date` Pagefind meta, so only posts show one), and a short location label below it, built by `src/utils/search-result-crumb.ts` from the URL: `Blog › 2006 › Februar` for posts, `Archiv › Themen` for archive pages, `Über mich` and similar for standalone pages, and `Seite` for anything unmapped. Add new top-level sections to that file's `SECTIONS` map. The `/suche/` result list does not use these extras.
