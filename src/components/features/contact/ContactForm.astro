@@ -296,6 +296,35 @@ const turnstileSiteKey = import.meta.env['TURNSTILE_SITE_KEY'];
       ?.setAttribute('disabled', 'true');
   };
 
+  // Matomo events (documentation/components/analytics.md): only what
+  // happened, never what was typed. `_paq` exists in production builds only.
+  function track(action, name) {
+    window._paq?.push(
+      name === undefined
+        ? ['trackEvent', 'Contact form', action]
+        : ['trackEvent', 'Contact form', action, name],
+    );
+  }
+
+  form?.addEventListener('input', () => track('Start'), { once: true });
+
+  // The browser checks required fields before `submit` fires and sends one
+  // `invalid` event per bad field (they do not bubble, hence capture).
+  // Count one "Invalid" per submit attempt.
+  let invalidTracked = false;
+  form?.addEventListener(
+    'invalid',
+    () => {
+      if (invalidTracked) return;
+      invalidTracked = true;
+      track('Invalid');
+      setTimeout(() => {
+        invalidTracked = false;
+      }, 0);
+    },
+    true,
+  );
+
   function fieldErrorMessage(field) {
     const validity = field.validity;
     if (validity.valueMissing) return 'Dieses Feld ist erforderlich.';
@@ -361,6 +390,8 @@ const turnstileSiteKey = import.meta.env['TURNSTILE_SITE_KEY'];
       return;
     }
 
+    track('Submit');
+
     const submitButton = form.querySelector("button[type='submit']");
     submitButton?.setAttribute('disabled', 'true');
     form.setAttribute('aria-busy', 'true');
@@ -381,11 +412,13 @@ const turnstileSiteKey = import.meta.env['TURNSTILE_SITE_KEY'];
       const result = await response.json();
 
       showStatus(response.ok ? 'success' : 'error', result.message);
+      track(response.ok ? 'Sent' : 'Error', String(response.status));
 
       if (response.ok) {
         form.reset();
       }
     } catch {
+      track('Error', 'exception');
       showStatus('error', 'Die Nachricht konnte nicht gesendet werden.');
     } finally {
       form.removeAttribute('aria-busy');

@@ -15,6 +15,28 @@ const { host: matomoHost, siteId: matomoSiteId } = setup.matomo;
   _paq.push(['disableCookies']);
   _paq.push(['trackPageView']);
   _paq.push(['enableLinkTracking']);
+
+  // The client router swaps pages without a reload, and Astro does not run
+  // this script again (same text on every page, no data-astro-rerun, which
+  // would load matomo.js again). So every later page view is tracked here,
+  // in the order of Matomo's single-page-app guide:
+  // https://developer.matomo.org/guides/spa-tracking
+  // astro:page-load also fires for the first page and for in-page hash
+  // changes; comparing path and query skips both.
+  const pageKey = () => location.pathname + location.search;
+  let lastUrl = location.href;
+  let lastKey = pageKey();
+  document.addEventListener('astro:page-load', () => {
+    if (pageKey() === lastKey) return;
+    _paq.push(['setReferrerUrl', lastUrl]);
+    lastUrl = location.href;
+    lastKey = pageKey();
+    _paq.push(['setCustomUrl', lastUrl]);
+    _paq.push(['setDocumentTitle', document.title]);
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+  });
+
   (() => {
     const u = matomoHost;
     _paq.push(['setTrackerUrl', u + 'matomo.php']);

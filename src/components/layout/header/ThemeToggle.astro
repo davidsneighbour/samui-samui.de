@@ -25,6 +25,7 @@ import MorphIcon from 'morphicons/astro';
 </button>
 
 <script>
+  import { trackEvent } from '@scripts/analytics/matomo';
   import { switchThemeWithSwoosh } from '@scripts/theme-swoosh';
   import { Moon, Sun } from 'lucide';
   import type { MorphIconElement } from 'morphicons/element';
@@ -83,6 +84,9 @@ import MorphIcon from 'morphicons/astro';
       switchThemeWithSwoosh(() => {
         window.SamuiTheme?.toggleTheme();
         updateButtons();
+        // Only a visitor's own switch is an event; the theme applied on load
+        // or after a page swap also fires samui-theme-change, so not there.
+        trackEvent('Theme', 'Switch', window.SamuiTheme?.getTheme());
       });
     });
     document.addEventListener('samui-theme-change', updateButtons);
