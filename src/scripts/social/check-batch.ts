@@ -35,8 +35,13 @@ async function hasFile(path: string): Promise<boolean> {
 }
 
 /** Check editorial coverage separately from credentials and API availability. */
-export async function checkBatch(directory: string): Promise<string[]> {
-  const policy: NetworkPolicy = JSON.parse(await readFile(policyPath, 'utf8'));
+export async function checkBatch(
+  directory: string,
+  configurationPath = policyPath,
+): Promise<string[]> {
+  const policy: NetworkPolicy = JSON.parse(
+    await readFile(configurationPath, 'utf8'),
+  );
   const queue: { articles: Article[] } = JSON.parse(
     await readFile(resolve(directory, 'queue.json'), 'utf8'),
   );

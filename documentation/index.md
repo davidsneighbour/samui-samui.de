@@ -102,7 +102,7 @@
 * [Link checking](link-checking.md) documents the Lychee wrapper for content Markdown and MDX links.
 * [Build, release, and deploy workflows](build-release-deploy.md) shows the steps of `npm run build`, `npm run release`, and `npm run deploy` as Mermaid diagrams.
 * [Local development](local-development.md) records local dev-server behavior such as Vite watcher exclusions.
-* [Posthaste](posthaste.md) documents repository-local social publishing defaults, credential storage, publishing history, and confirmation rules.
+* [Posthaste](posthaste.md) explains the ignored local publishing workspace, network coverage, and approval rules.
 * [Facebook and Instagram publishing](meta-publishing.md) records account requirements, application permissions, integration status, and media requirements.
 * [Quality gates](quality-gates.md) explains the repository's npm quality-gate script naming model.
 * [Repo-local skills](repo-local-skills.md) documents pattern-based registration for `.agents/skills/ss-*` assistant skills.
