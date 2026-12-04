@@ -3,7 +3,7 @@ version = 1
 [posting]
 # API targets only. Mastodon is the primary network.
 # All seven required draft targets are listed in .posthaste/networks.json.
-default_networks = ["mastodon", "bluesky", "threads", "reddit", "tumblr"]
+default_networks = ["mastodon", "bluesky", "threads", "facebook", "instagram", "reddit", "tumblr"]
 
 [paths]
 dotenv = ".posthaste/.env"
@@ -23,3 +23,14 @@ blog_identifier = "SAMUI_TUMBLR_BLOG_IDENTIFIER"
 consumer_key = "SAMUI_TUMBLR_CONSUMER_KEY"
 consumer_secret = "SAMUI_TUMBLR_CONSUMER_SECRET"
 refresh_token = "SAMUI_TUMBLR_REFRESH_TOKEN"
+
+[networks.facebook.env]
+access_token = "SAMUI_FACEBOOK_PAGE_ACCESS_TOKEN"
+page_id = "SAMUI_FACEBOOK_PAGE_ID"
+api_version = "SAMUI_META_GRAPH_API_VERSION"
+
+[networks.instagram.env]
+access_token = "SAMUI_FACEBOOK_PAGE_ACCESS_TOKEN"
+page_id = "SAMUI_FACEBOOK_PAGE_ID"
+user_id = "SAMUI_INSTAGRAM_USER_ID"
+api_version = "SAMUI_META_GRAPH_API_VERSION"

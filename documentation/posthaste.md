@@ -6,7 +6,7 @@ The root `.posthaste.toml` remains tracked because it contains portable, non-sec
 
 ## Networks and drafts
 
-Mastodon is the main network. Every selected article requires German drafts for Mastodon, Bluesky, Threads, Facebook, Instagram, Reddit, and Tumblr. Prefer API delivery where the installed transport supports it. Keep a draft for each network even when its credentials or publishing adapter are unavailable, and record the blocker locally. LinkedIn and Nostr are outside the active network list.
+Mastodon is the main network. Every selected article requires German drafts for Mastodon, Bluesky, Threads, Facebook, Instagram, Reddit, and Tumblr. All seven networks have API transports in the installed coordinator. Each still needs the correct account authorisation and supported media. Keep a draft for each network even when its credentials or publishing adapter are unavailable, and record the blocker locally. LinkedIn and Nostr are outside the active network list.
 
 Select the latest published articles first, then work through that selection by original publication time, oldest first. Complete the approved network deliveries for one article before advancing. Preparing drafts does not publish or schedule them.
 

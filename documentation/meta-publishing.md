@@ -4,7 +4,7 @@ Keep the intended Facebook Page, Instagram profile, account linkage, and verifie
 
 ## Integration status
 
-The installed Posthaste coordinator currently supports neither Facebook nor Instagram. The earlier [integration issue](https://github.com/davidsneighbour/samui-samui.de/issues/1768) is closed, but the installed runtime still lacks the adapters. Track current access restoration and adapter work in [the readiness issue](https://github.com/davidsneighbour/samui-samui.de/issues/1950). Do not add these network names to `.posthaste.toml` until the consuming runtime supports them.
+Posthaste provides direct adapters for Facebook Pages and Instagram professional accounts linked to a Page. The coordinator supports network-specific drafts, account checks, dry runs, and the existing per-network publication history for both networks. The project configuration includes all seven required API targets. Track remaining account authorisation and publication readiness in [the readiness issue](https://github.com/davidsneighbour/samui-samui.de/issues/1950).
 
 Keep local authorisation, account checks, readiness records, and required network drafts in the ignored `.posthaste/` workspace. Consult that workspace for the current setup state; this document describes the integration requirements rather than a dated account snapshot.
 
@@ -18,9 +18,13 @@ The expected Facebook Login permissions for the combined workflow are `pages_sho
 
 ## Post formats and verification
 
-Facebook Page posts can contain text and a website link. Instagram publishing requires media and a caption; the existing text-only introduction is not sufficient. The initial Instagram adapter should support a single image with a caption. Select and approve its image before publishing. Meta must be able to fetch the image from a public HTTPS URL for the image-container workflow.
+Facebook Page posts can contain text and a website link, or an approved local photo with caption and alt text. Local photos use a conservative 4 MB limit and must be JPEG, PNG, or GIF. Instagram publishing requires media and a caption; the existing text-only introduction is not sufficient. The Instagram adapter supports a single JPEG image with a caption and alt text. Select and approve its image before publishing. Meta must be able to fetch the image from a public HTTPS URL for the image-container workflow. The adapter enforces a conservative 8 MB limit and an aspect ratio between 4:5 and 1.91:1. It never crops or replaces an approved image automatically. If other networks use a local image, supply its hosted counterpart through `--instagram-image-url`; the downloaded bytes must match the approved local file.
+
+Use the coordinator’s `--check --to facebook,instagram` mode to verify the Page token identity and the linked professional Instagram account without publishing. Use `--dry-run` with the prepared local drafts to validate routing and payloads without network requests. A dry run cannot establish that hosted media is reachable; real publication validates the public Instagram image before any selected network is published.
 
 Before publishing, verify the Facebook Page ID and name, the Instagram account ID and username, and token permissions. A credential or payload check is not proof that publishing will succeed. Keep confirmed publication records in `.posthaste/`, and report the actual API result and permalink.
+
+Requests have bounded timeouts, and publication is not automatically retried. Instagram creates a container, checks its processing state, then publishes it once. If a publish result is ambiguous, inspect the account before retrying. Retain a successful publication ID even if a subsequent permalink lookup fails, because reposting would create a duplicate.
 
 ## References
 
