@@ -74,7 +74,7 @@ Agents MUST treat every `impeccable` hook finding as authoritative by default an
 ```bash
 npm install                  # install dependencies; also installs git hooks
 npm run dev                  # astro dev --verbose
-npm run build                # validate:content, astro build --verbose, then Pagefind indexing
+npm run build                # validate, astro build --timings (includes Pagefind), then the Ahrefs audit sample
 npm run preview              # astro preview
 npm run validate             # strict project, content, and type contracts
 npm run validate:content     # astro check on its own
