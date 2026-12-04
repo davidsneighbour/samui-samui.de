@@ -25,7 +25,7 @@ Character counts below are Unicode code points, including URLs, spaces, paragrap
 
 The project log contained no record of these four URLs for any supported network at preparation time. Manual posts and other logs were not checked. Recheck before each approved publication.
 
-Mastodon, Bluesky, Reddit, and Threads passed the coordinator’s non-publishing online preflight on 4 December after correction of the stored non-secret Mastodon host. Tumblr needs the project credentials listed in the setup documentation. Facebook and Instagram need renewed Meta authorisation and API adapters; the saved Facebook token returned an expired-session error. Current Meta work is tracked in [the readiness issue](https://github.com/davidsneighbour/samui-samui.de/issues/1950). API checks do not prove that a later publication will succeed.
+Mastodon, Bluesky, Reddit, and Threads passed the coordinator’s non-publishing online preflight on 4 December after correction of the stored non-secret Mastodon host. Tumblr authorisation subsequently completed for `samuisamui-de`; its online access check and all four image-and-text payload dry runs passed. The tokens are stored only in `.posthaste/.env`. Facebook and Instagram need renewed Meta authorisation and API adapters; the saved Facebook token returned an expired-session error. Current Meta work is tracked in [the readiness issue](https://github.com/davidsneighbour/samui-samui.de/issues/1950). API checks do not prove that a later publication will succeed.
 
 Hashtags were selected independently from each article’s readable content using the `hashtags` skill. Each list has at most five relevant tags. Short variants keep the highest-priority tags first; Reddit has no hashtag footer.
 

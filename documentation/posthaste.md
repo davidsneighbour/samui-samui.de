@@ -78,7 +78,7 @@ SAMUI_TUMBLR_ACCESS_TOKEN_EXPIRES_AT=
 
 Use OAuth2 credentials, not an OAuth1 token/secret pair. The helper requests `basic write offline_access`. [Tumblr’s API documentation](https://github.com/tumblr/docs/blob/master/api.md#oauth2-authorization) describes OAuth2 authorisation. The installed helper supports the project environment-name mappings for reads and writes. Run it from the repository root with `--dotenv .posthaste/.env`, and explicitly select the intended blog if the account has several; do not let the helper’s primary-blog fallback choose another identity.
 
-For the installed Codex skill, the authorisation command is shown below. It starts authorisation and writes credentials, so run it only as an explicitly approved setup step. Use the exact HTTPS callback URL registered for the Tumblr app; the installed helper documents a hosted callback flow. No authorisation or token write was performed in the seven-network setup.
+For the installed Codex skill, the authorisation command is shown below. It starts authorisation and writes credentials, so run it only as an explicitly approved setup step. Use the exact HTTPS callback URL registered for the Tumblr app; the installed helper documents a hosted callback flow. Tumblr authorisation was subsequently completed on 4 December 2026 after explicit owner approval. The helper saved the mapped access token, refresh token, expiry, and blog identifier to `.posthaste/.env`, retaining mode `0600`. The coordinator’s non-publishing Tumblr check verified access to `samuisamui-de`, and all four prepared Tumblr image-and-text payloads passed dry runs. No post was published. The saved access-token expiry is 4 December 2026 at 15:55:55 Bangkok time; refresh it before later publishing if it has expired.
 
 ```bash
 node ~/.codex/skills/tumblr-refresh-token/scripts/create-tumblr-refresh-token.ts \
@@ -105,6 +105,14 @@ These are verified non-publishing results from 4 December 2026. All four article
 | Facebook | 4 | Saved user token rejected as expired; coordinator adapter absent. |
 | Instagram | 4 | Linked account and permissions cannot be checked with the expired Meta token; coordinator adapter absent. |
 | Reddit | 4 | Online preflight passed, using the configured refresh-token route. |
-| Tumblr | 4 | Project `SAMUI_TUMBLR_ACCESS_TOKEN` and `SAMUI_TUMBLR_BLOG_IDENTIFIER` are missing; setup is required. |
+| Tumblr | 4 | Authorisation completed; online blog-access check and all four payload dry runs passed for `samuisamui-de`. |
 
-The coordinator’s default five-network operation intentionally fails while Tumblr lacks its own credentials. After explicit approval, use `--to mastodon,bluesky,threads,reddit` for the currently verified targets, then finish the other targets when their setup is ready. Do not silently narrow the default set or advance to a newer article without addressing the remaining deliveries. A successful preflight checks API access; it is not a test publication or a guarantee of publish permissions.
+The coordinator’s default five-network set now has credentials for Mastodon, Bluesky, Threads, Reddit, and Tumblr. Facebook and Instagram remain blocked by their separate API setup. Recheck API access and token expiry before any explicitly approved publication. Do not silently narrow the default set or advance to a newer article without addressing the remaining deliveries. A successful preflight checks API access; it is not a test publication or a guarantee of publish permissions.
+
+For an expired Tumblr access token with a saved refresh token, the installed helper supports the following renewal command. It writes credentials and needs explicit approval for that operation:
+
+```bash
+node ~/.codex/skills/tumblr-refresh-token/scripts/create-tumblr-refresh-token.ts \
+  --dotenv .posthaste/.env --write-env --refresh-existing \
+  --blog-identifier samuisamui-de
+```
