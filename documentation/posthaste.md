@@ -32,6 +32,8 @@ Facebook and Instagram integration requirements are described in [Facebook and I
 
 Review the exact text, target account, image, and alt text before explicit publication approval. A successful credential check or dry run does not prove that a later publication will succeed. Do not publish, schedule, or record a draft as published during preparation or readiness checks.
 
+Reddit can optionally approve only the post just submitted by its publisher. Keep this opt-in setting and its authorisation state in `.posthaste/`. The publisher verifies the authenticated author and moderator posting permission before submission, then verifies the returned post ID, author, and subreddit before approval. It does not process the moderation queue. Authorisation needs `identity submit read modposts` scopes. If approval or the follow-up comment fails after submission, retain the successful submission result and inspect it without reposting.
+
 Check the publication history in `.posthaste/` before each approved delivery. Already published networks must not be silently reposted. After confirmed publication, retain the per-network result and permalink locally. Preserve this history when maintaining the workspace, because losing it can remove duplicate-post protection.
 
 When removing `.posthaste/` from version control, use an index-only operation and keep all local files. Git must track no files below this directory. Do not force-add its contents or make the repository's build and tests depend on them.

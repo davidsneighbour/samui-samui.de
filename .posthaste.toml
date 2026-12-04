@@ -34,3 +34,6 @@ access_token = "SAMUI_FACEBOOK_PAGE_ACCESS_TOKEN"
 page_id = "SAMUI_FACEBOOK_PAGE_ID"
 user_id = "SAMUI_INSTAGRAM_USER_ID"
 api_version = "SAMUI_META_GRAPH_API_VERSION"
+
+[networks.reddit.env]
+auto_approve = "SAMUI_REDDIT_AUTO_APPROVE"

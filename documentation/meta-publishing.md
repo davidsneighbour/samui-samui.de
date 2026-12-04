@@ -16,6 +16,16 @@ In Meta for Developers, inspect whether the existing application offers Facebook
 
 The expected Facebook Login permissions for the combined workflow are `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, and `instagram_content_publish`. Meta may require additional business-related permissions for the particular portfolio; request those only if the account discovery or dashboard requires them. Authorise the managing user, obtain the target Page access token, and discover the linked Instagram professional account ID. Keep credentials in `.posthaste/`, never in tracked configuration or documentation.
 
+## Obtain a page access token
+
+Open [Graph API Explorer](https://developers.facebook.com/tools/explorer/) with the Facebook account that manages the intended Page, and select the application configured for Facebook and Instagram. Generate a User access token with the publishing and discovery permissions listed above, and grant access to the intended Page. This is separate from Threads authorisation.
+
+For durable use, exchange the User token for a long-lived User token through a private server-side request using the application credentials. Use that token to request `GET /me/accounts?fields=id,name,tasks,access_token`. Choose the intended Page by its ID and name; its `access_token` field is the Page token. A Page token derived from a long-lived User token has no scheduled expiry, but it can still be invalidated. Check it through Meta's Access Token Debugger and retain renewal details in `.posthaste/`.
+
+Query `GET /<PAGE_ID>?fields=instagram_business_account{id,username}` to obtain and verify the linked professional Instagram account. Store the Page token, Page ID, and Instagram account ID in the local credential file in `.posthaste/`, using the environment mappings in the root configuration. Keep token responses private. Run the non-publishing account checks before using the adapters.
+
+See [Meta's Explorer guide](https://developers.facebook.com/docs/graph-api/guides/explorer/), [Instagram account discovery](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-facebook-login/get-started), and [long-lived token guidance](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens/get-long-lived) for the current authorisation steps. Missing permissions or use cases must be resolved in the application's dashboard; an empty Page list does not prove that the account has no Pages.
+
 ## Post formats and verification
 
 Facebook Page posts can contain text and a website link, or an approved local photo with caption and alt text. Local photos use a conservative 4 MB limit and must be JPEG, PNG, or GIF. Instagram publishing requires media and a caption; the existing text-only introduction is not sufficient. The Instagram adapter supports a single JPEG image with a caption and alt text. Select and approve its image before publishing. Meta must be able to fetch the image from a public HTTPS URL for the image-container workflow. The adapter enforces a conservative 8 MB limit and an aspect ratio between 4:5 and 1.91:1. It never crops or replaces an approved image automatically. If other networks use a local image, supply its hosted counterpart through `--instagram-image-url`; the downloaded bytes must match the approved local file.
