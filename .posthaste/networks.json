@@ -1,0 +1,33 @@
+{
+  "networks": [
+    {
+      "delivery": "api",
+      "id": "mastodon"
+    },
+    {
+      "delivery": "api",
+      "id": "bluesky"
+    },
+    {
+      "delivery": "api",
+      "id": "threads"
+    },
+    {
+      "delivery": "setup-required",
+      "id": "facebook"
+    },
+    {
+      "delivery": "setup-required",
+      "id": "instagram"
+    },
+    {
+      "delivery": "api",
+      "id": "reddit"
+    },
+    {
+      "delivery": "api",
+      "id": "tumblr"
+    }
+  ],
+  "primary": "mastodon"
+}

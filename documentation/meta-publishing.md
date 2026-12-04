@@ -4,7 +4,9 @@ The project profiles are [Facebook](https://www.facebook.com/samui.samui) and [I
 
 ## Integration status
 
-The installed Posthaste coordinator currently supports neither Facebook nor Instagram. Track the adapter and account setup in [the integration issue](https://github.com/davidsneighbour/samui-samui.de/issues/1768). Do not add these network names to `.posthaste.toml` until the consuming runtime supports them.
+The installed Posthaste coordinator currently supports neither Facebook nor Instagram. The earlier [integration issue](https://github.com/davidsneighbour/samui-samui.de/issues/1768) is closed, but the installed runtime still lacks the adapters. Track current access restoration and adapter work in [the readiness issue](https://github.com/davidsneighbour/samui-samui.de/issues/1950). Do not add these network names to `.posthaste.toml` until the consuming runtime supports them.
+
+On 4 December 2026, the project contained `FACEBOOK_USER_ACCESS_TOKEN`, but no separate `INSTAGRAM_*` settings. Non-publishing requests to Meta’s `/me/permissions` and `/me/accounts` both returned HTTP 401, code 190, subcode 463; Meta classified the token as expired. Its permissions, managed Page, and linked Instagram account therefore remain unverified. No token values were displayed or changed. Both networks remain mandatory draft targets in `.posthaste/networks.json`; API delivery is preferred and blocked pending renewed authorisation and adapter setup.
 
 ## Account and application setup
 

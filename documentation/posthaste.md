@@ -1,6 +1,6 @@
 # Posthaste
 
-Posthaste configuration for Samui? Samui! lives in the repository-root `.posthaste.toml`. The active default publishing targets are Mastodon, Bluesky, and Reddit. Threads is supported and has a separate account setup, but is not yet selected by default. Account creation and authentication are separate setup steps; this configuration does not create accounts or enable scheduled publishing.
+Posthaste configuration for Samui? Samui! lives in the repository-root `.posthaste.toml`. Mastodon is the main network. Every article requires drafts for Mastodon, Bluesky, Threads, Facebook, Instagram, Reddit, and Tumblr. API publishing is preferred for all seven. The installed coordinator targets Mastodon, Bluesky, Threads, Reddit, and Tumblr; Facebook and Instagram remain required drafts while their API setup is incomplete. Account creation and authentication are separate setup steps; this configuration does not create accounts or enable scheduled publishing.
 
 ## Local files
 
@@ -15,7 +15,7 @@ No credential file, publishing history, or social account is created by the init
 
 ## Configuration and publishing
 
-Facebook and Instagram setup is tracked separately in [Facebook and Instagram publishing](meta-publishing.md). The installed coordinator does not yet support these networks; connected profiles alone do not enable publishing.
+Facebook and Instagram setup is tracked separately in [Facebook and Instagram publishing](meta-publishing.md). The installed coordinator does not yet support these networks; connected profiles alone do not enable publishing. Current access restoration is tracked in [the Meta readiness issue](https://github.com/davidsneighbour/samui-samui.de/issues/1950).
 
 Threads OAuth was completed on 8 October 2026 for [@samuisamui_de](https://www.threads.com/@samuisamui_de). The user token and account identity were verified through the Threads `/me` API, and credentials are stored only in `.posthaste/.env` with mode `0600`. The token expires on 7 December 2026 at approximately 12:07 Bangkok time. Refresh it before expiry using the Posthaste Threads token helper with `--dotenv .posthaste/.env --write-env --refresh-existing`, after explicit approval for the credential write. The helper rounded the numeric account ID during initial authorisation; the saved `THREADS_USER_ID` was corrected to the exact string returned by `/me`. Check this ID after future authorisations until the helper is fixed. No Threads post was published during authorisation. The [Threads introduction](https://www.threads.com/@samuisamui_de/post/DeOJvminz3w) was subsequently published after explicit instruction, and its account, text, and permalink were verified through the Threads API. Its source is `.posthaste/drafts/hello-threads.txt`, and its publication is retained in `.posthaste/posted.jsonl`. The helper initially returned a URL containing the numeric post ID; the publishing record was corrected to the API-provided permalink.
 
@@ -35,18 +35,76 @@ Reddit credentials verified the account `u/davidsneighbour` on 8 October 2026, w
 
 ## Preparing article batches
 
-The [4 December 2026 review](../.posthaste/drafts/2026-12-04/review.md) contains exact German text for the latest four live articles across all six site profiles and the other three networks supported by the installed coordinator. Its companion `queue.json` records original publication timestamps, oldest-first priority, canonical URLs, network files, counts, and editorial notes. Select the latest four published articles first, then sort that set by original publication time ascending. Complete each article across the approved networks before advancing. No schedule is created by preparing a batch.
+The [4 December 2026 review](../.posthaste/drafts/2026-12-04/review.md) contains exact German text for the latest four live articles across the seven required networks. Earlier LinkedIn and Nostr files are retained as inactive material. Its companion `queue.json` records original publication timestamps, oldest-first priority, canonical URLs, network files, counts, and editorial notes. Select the latest four published articles first, then sort that set by original publication time ascending. Complete each article across the approved networks before advancing. No schedule is created by preparing a batch.
 
-Use `.posthaste/drafts/<preparation-date>/<slug>.txt` as the base Mastodon draft, with sibling `<slug>.<network>.txt` files for adapted text. This follows the existing introduction drafts and the coordinator’s actual file inference. Keep `<slug>.meta.json` beside the base file so Reddit can use the fetched article title. Files contain post text only; review tables and queue metadata stay separate. Read the files again after any edit and before confirmation. Facebook and Instagram caption files are manual drafts until their adapters are implemented.
+Use `.posthaste/drafts/<preparation-date>/<slug>.txt` as the base Mastodon draft, with sibling `<slug>.<network>.txt` files for adapted text. This follows the existing introduction drafts and the coordinator’s actual file inference. Keep `<slug>.meta.json` beside the base file so Reddit can use the fetched article title. Files contain post text only; review tables and queue metadata stay separate. Read the files again after any edit and before confirmation. Facebook and Instagram caption files remain required while their API setup is incomplete.
 
 Select social post media in this order: use a downloadable, decodable `og:image` from the article metadata; otherwise use the article header image; use a page screenshot only when neither image is available and usable. Download the selected article image unchanged into the batch directory as `<slug>.image.<extension>`, and record its source URL, local file, dimensions, credit, and alt-text file in `queue.json`. The review must preview that selected file. Retain existing page screenshots only as fallback assets; do not attach them when an article image is selected. Use the selected image file with the coordinator’s `--image` argument on image-capable networks and its matching alt text with `--image-alt`. Do not add an unsupported image-selection key to TOML.
 
 Use the existing duplicate log for every batch; do not log a draft as published. The 4 December check found no records for the four selected URLs. That check covers this project’s log, not manual activity or another log.
 
-The complete [TOML proposal](../.posthaste/config.proposed.toml) adds Threads to the current three defaults and keeps the existing dotenv and history paths. It is a review artefact and is not automatically loaded. Apply it to the repository-root `.posthaste.toml` only after confirmation under `posthaste-config`. Do not add Facebook or Instagram as runtime targets yet. Do not add unsupported language, ordering, or scheduling keys: editorial language and batch order live in the drafts and queue.
+The active root `.posthaste.toml` selects Mastodon, Bluesky, Threads, Reddit, and Tumblr as API targets. LinkedIn and Nostr are disabled. The earlier TOML proposal has been replaced by this active setup. `.posthaste/networks.json` owns the full seven-network editorial list, with Mastodon as primary. `.posthaste/AGENTS.md` makes that list mandatory for future preparation. The TOML contains only settings consumed by the installed helpers. Do not add unsupported Facebook or Instagram targets to the coordinator.
 
-On 4 December, the coordinator reported a host-format error for the stored Mastodon host. A process-only `MASTODON_HOST=mastodon.social` override allowed the non-publishing preflight for Mastodon, Bluesky, Reddit, and Threads to pass. Correct the stored host during an explicitly approved credential-file edit; TOML alone will not repair it. The saved Threads expiry parses as 7 December 2026 at 12:07:52 Bangkok time, so refresh it before expiry with the existing token helper and explicit credential-write approval. Neither credential file was changed during draft preparation. The other supported networks may inherit personal credentials from global dotenv or the process environment; credential presence alone does not establish the intended project account.
+Run `node src/scripts/social/check-batch.ts <batch-directory>` before a batch review. It fails for missing required drafts, inactive network entries, missing canonical URLs, stale counts, exceeded draft budgets, incorrect article order, missing images, and empty or missing alt text. It reads no credentials and makes no API calls. The `social-batch` test also checks every tracked batch against this policy during the normal test suite, so a future batch with a missing network draft fails validation. API readiness and draft completeness are separate: an unavailable account must not cause its draft to disappear.
 
-Track the batch, the configuration decision, and remaining credential work in [the batch issue](https://github.com/davidsneighbour/samui-samui.de/issues/1947). Facebook and Instagram adapter work stays in [the existing integration issue](https://github.com/davidsneighbour/samui-samui.de/issues/1768).
+On 4 December, the coordinator reported a host-format error for the stored Mastodon host. A process-only `MASTODON_HOST=mastodon.social` override allowed the non-publishing preflight for Mastodon, Bluesky, Reddit, and Threads to pass. The non-secret stored host was subsequently corrected to the bare hostname during the authorised setup work; no token values were changed. The saved Threads expiry parses as 7 December 2026 at 12:07:52 Bangkok time, so refresh it before expiry with the existing token helper and explicit credential-write approval. No token values were changed during draft preparation or the network setup. The other supported networks may inherit personal credentials from global dotenv or the process environment; credential presence alone does not establish the intended project account.
 
-The seven-network dry run stopped at credential validation: global `NOSTR_RELAYS` does not satisfy the required comma-separated `wss://` URL format. Its value was not printed or changed. With Nostr excluded and the process-only Mastodon host correction, the coordinator dry run passed for all four articles across Mastodon, Bluesky, LinkedIn, Reddit, Threads, and Tumblr. This validates routing and payload preparation, not online account access for LinkedIn or Tumblr. Nostr text passed the local count and canonical-URL checks, but its coordinator dry run remains blocked by the relay setting.
+Track the batch, the configuration decision, and remaining credential work in [the batch issue](https://github.com/davidsneighbour/samui-samui.de/issues/1947). The earlier [integration issue](https://github.com/davidsneighbour/samui-samui.de/issues/1768) is closed; current Facebook and Instagram access and adapter work is tracked in [the Meta readiness issue](https://github.com/davidsneighbour/samui-samui.de/issues/1950).
+
+## Tumblr credentials
+
+Put project keys in `.posthaste/.env` at the repository root, alongside the existing social credentials. Use the names in [.posthaste/.env.example](../.posthaste/.env.example); add the entries individually and retain the other values. The private file is Git-ignored and must stay mode `0600`. The `SAMUI_` names are mapped through `[networks.tumblr.env]` in `.posthaste.toml`, including the token helper’s application and renewal keys. This prevents the project from inheriting unrelated `TUMBLR_*` credentials from global dotenv. The standard loader precedence remains intact.
+
+Register or inspect the application at [Tumblr applications](https://www.tumblr.com/oauth/apps). Add these two app values first:
+
+```dotenv
+SAMUI_TUMBLR_CONSUMER_KEY=
+SAMUI_TUMBLR_CONSUMER_SECRET=
+```
+
+The publisher needs an OAuth2 access token and the intended blog name, hostname, or UUID supported by its helper:
+
+```dotenv
+SAMUI_TUMBLR_ACCESS_TOKEN=
+SAMUI_TUMBLR_BLOG_IDENTIFIER=
+```
+
+The renewal helper can write these additional returned values:
+
+```dotenv
+SAMUI_TUMBLR_REFRESH_TOKEN=
+SAMUI_TUMBLR_ACCESS_TOKEN_EXPIRES_AT=
+```
+
+Use OAuth2 credentials, not an OAuth1 token/secret pair. The helper requests `basic write offline_access`. [Tumblr’s API documentation](https://github.com/tumblr/docs/blob/master/api.md#oauth2-authorization) describes OAuth2 authorisation. The installed helper supports the project environment-name mappings for reads and writes. Run it from the repository root with `--dotenv .posthaste/.env`, and explicitly select the intended blog if the account has several; do not let the helper’s primary-blog fallback choose another identity.
+
+For the installed Codex skill, the authorisation command is shown below. It starts authorisation and writes credentials, so run it only as an explicitly approved setup step. Use the exact HTTPS callback URL registered for the Tumblr app; the installed helper documents a hosted callback flow. No authorisation or token write was performed in the seven-network setup.
+
+```bash
+node ~/.codex/skills/tumblr-refresh-token/scripts/create-tumblr-refresh-token.ts \
+  --dotenv .posthaste/.env --write-env --no-open \
+  --redirect-uri "<registered HTTPS callback URL>" \
+  --blog-identifier "<intended Samui blog>"
+```
+
+After adding credentials, verify the target blog without publishing:
+
+```bash
+node ~/.codex/skills/prepare-link/resources/post-crosspost.ts --check --to tumblr
+```
+
+## Current readiness
+
+These are verified non-publishing results from 4 December 2026. All four articles pass the seven-network batch check, and each has the selected article image and matching alt text. No posts were published.
+
+| Network | Drafts | API readiness |
+| --- | --- | --- |
+| Mastodon (main) | 4 | Online preflight passed after correcting the stored non-secret hostname. |
+| Bluesky | 4 | Online preflight passed; API publishing is enabled. |
+| Threads | 4 | Online preflight passed; saved token expiry is 7 December at 12:07 Bangkok time. |
+| Facebook | 4 | Saved user token rejected as expired; coordinator adapter absent. |
+| Instagram | 4 | Linked account and permissions cannot be checked with the expired Meta token; coordinator adapter absent. |
+| Reddit | 4 | Online preflight passed, using the configured refresh-token route. |
+| Tumblr | 4 | Project `SAMUI_TUMBLR_ACCESS_TOKEN` and `SAMUI_TUMBLR_BLOG_IDENTIFIER` are missing; setup is required. |
+
+The coordinator’s default five-network operation intentionally fails while Tumblr lacks its own credentials. After explicit approval, use `--to mastodon,bluesky,threads,reddit` for the currently verified targets, then finish the other targets when their setup is ready. Do not silently narrow the default set or advance to a newer article without addressing the remaining deliveries. A successful preflight checks API access; it is not a test publication or a guarantee of publish permissions.

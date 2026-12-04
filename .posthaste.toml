@@ -1,8 +1,25 @@
 version = 1
 
 [posting]
-default_networks = ["mastodon", "bluesky", "reddit"]
+# API targets only. Mastodon is the primary network.
+# All seven required draft targets are listed in .posthaste/networks.json.
+default_networks = ["mastodon", "bluesky", "threads", "reddit", "tumblr"]
 
 [paths]
 dotenv = ".posthaste/.env"
 posted_log = ".posthaste/posted.jsonl"
+
+[networks.linkedin]
+enabled = false
+
+[networks.nostr]
+enabled = false
+
+# Keep the project's Tumblr identity separate from inherited personal keys.
+[networks.tumblr.env]
+access_token = "SAMUI_TUMBLR_ACCESS_TOKEN"
+access_token_expires_at = "SAMUI_TUMBLR_ACCESS_TOKEN_EXPIRES_AT"
+blog_identifier = "SAMUI_TUMBLR_BLOG_IDENTIFIER"
+consumer_key = "SAMUI_TUMBLR_CONSUMER_KEY"
+consumer_secret = "SAMUI_TUMBLR_CONSUMER_SECRET"
+refresh_token = "SAMUI_TUMBLR_REFRESH_TOKEN"

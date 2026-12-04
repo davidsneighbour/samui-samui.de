@@ -26,12 +26,6 @@
           ],
           "limit": 2200
         },
-        "linkedin": {
-          "characters": 662,
-          "file": "einaescherung-prinzessin-bajrakitiyabha-2027.linkedin.txt",
-          "hashtags": ["#bajrakitiyabha", "#bangkok", "#königlichezeremonien"],
-          "limit": 3000
-        },
         "mastodon": {
           "characters": 452,
           "file": "einaescherung-prinzessin-bajrakitiyabha-2027.txt",
@@ -42,12 +36,6 @@
             "#thailand"
           ],
           "limit": 500
-        },
-        "nostr": {
-          "characters": 216,
-          "file": "einaescherung-prinzessin-bajrakitiyabha-2027.nostr.txt",
-          "hashtags": ["#bajrakitiyabha"],
-          "limit": 280
         },
         "reddit": {
           "characters": 614,
@@ -125,12 +113,6 @@
           ],
           "limit": 2200
         },
-        "linkedin": {
-          "characters": 635,
-          "file": "samui-regenzeit-mit-ansage.linkedin.txt",
-          "hashtags": ["#kohsamui", "#regenzeit", "#hochwasser"],
-          "limit": 3000
-        },
         "mastodon": {
           "characters": 434,
           "file": "samui-regenzeit-mit-ansage.txt",
@@ -141,12 +123,6 @@
             "#cellbroadcast"
           ],
           "limit": 500
-        },
-        "nostr": {
-          "characters": 208,
-          "file": "samui-regenzeit-mit-ansage.nostr.txt",
-          "hashtags": ["#kohsamui"],
-          "limit": 280
         },
         "reddit": {
           "characters": 601,
@@ -220,16 +196,6 @@
           ],
           "limit": 2200
         },
-        "linkedin": {
-          "characters": 727,
-          "file": "chud-thai-unesco-kulturerbe.linkedin.txt",
-          "hashtags": [
-            "#chudthai",
-            "#immaterielleskulturerbe",
-            "#textilhandwerk"
-          ],
-          "limit": 3000
-        },
         "mastodon": {
           "characters": 467,
           "file": "chud-thai-unesco-kulturerbe.txt",
@@ -241,12 +207,6 @@
             "#unesco"
           ],
           "limit": 500
-        },
-        "nostr": {
-          "characters": 206,
-          "file": "chud-thai-unesco-kulturerbe.nostr.txt",
-          "hashtags": ["#chudthai"],
-          "limit": 280
         },
         "reddit": {
           "characters": 675,
@@ -327,16 +287,6 @@
           ],
           "limit": 2200
         },
-        "linkedin": {
-          "characters": 727,
-          "file": "koenigin-sirikit-krematorium-sanam-luang.linkedin.txt",
-          "hashtags": [
-            "#sirikit",
-            "#königlicheskrematorium",
-            "#thaiarchitektur"
-          ],
-          "limit": 3000
-        },
         "mastodon": {
           "characters": 493,
           "file": "koenigin-sirikit-krematorium-sanam-luang.txt",
@@ -348,12 +298,6 @@
             "#bangkok"
           ],
           "limit": 500
-        },
-        "nostr": {
-          "characters": 214,
-          "file": "koenigin-sirikit-krematorium-sanam-luang.nostr.txt",
-          "hashtags": ["#sirikit"],
-          "limit": 280
         },
         "reddit": {
           "characters": 676,
@@ -413,6 +357,16 @@
   "issue": "https://github.com/davidsneighbour/samui-samui.de/issues/1947",
   "ordering": "latest four published articles, then publication timestamp ascending; complete each article across approved networks before advancing",
   "preparedOn": "2026-12-04",
+  "primaryNetwork": "mastodon",
+  "requiredNetworks": [
+    "mastodon",
+    "bluesky",
+    "threads",
+    "facebook",
+    "instagram",
+    "reddit",
+    "tumblr"
+  ],
   "selectionSource": "https://samui-samui.de/rss.xml",
   "timezone": "Asia/Bangkok"
 }
