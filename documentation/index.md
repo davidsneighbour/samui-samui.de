@@ -100,6 +100,7 @@
 * [Hugo legacy version](hugo-legacy.md) records the last Hugo commit before the Astro migration, which the deleted `legacy/hugo` branch pointed to.
 * [Documentation server](documentation-server.md) explains the local Markdown preview server that can run beside the Astro dev server.
 * [Link checking](link-checking.md) documents the Lychee wrapper for content Markdown and MDX links.
+* [Build, release, and deploy workflows](build-release-deploy.md) shows the steps of `npm run build`, `npm run release`, and `npm run deploy` as Mermaid diagrams.
 * [Local development](local-development.md) records local dev-server behavior such as Vite watcher exclusions.
 * [Posthaste](posthaste.md) documents repository-local social publishing defaults, credential storage, publishing history, and confirmation rules.
 * [Facebook and Instagram publishing](meta-publishing.md) records account requirements, application permissions, integration status, and media requirements.

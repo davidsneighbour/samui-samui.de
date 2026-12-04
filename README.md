@@ -149,3 +149,5 @@ Production moved from Netlify to this setup on 9 October 2026; [Migration from N
 * `npm run test:smoke` checks the live site's pages, redirects, assets, and API routes.
 
 See [Quality gates](documentation/quality-gates.md), [Link checking](documentation/link-checking.md), and [Deployment](documentation/hosting/deployment.md) for the longer explanations.
+
+[Build, release, and deploy workflows](documentation/build-release-deploy.md) shows in diagrams what happens on `npm run build`, `npm run release`, and `npm run deploy`.
