@@ -64,6 +64,8 @@
 
 ## Features
 
+* [Thai cinema](features/thai-cinema.md) documents the film programme, time markers, and playback sources.
+
 * [Information timelines](features/info-timeline.md) documents Infothek, the reusable timeline, source conventions, portraits, and future people integration.
 
 * [Homepage](features/homepage.md) documents the full lead article, ten recent previews, continuous pagination, and mixed editorial discovery.

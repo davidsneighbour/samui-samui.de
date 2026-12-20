@@ -1,0 +1,159 @@
+---
+import Youtube from '@components/content/embeds/Youtube.astro';
+import { buttonVariants } from '@components/ui/button.astro';
+import type { thaiFilms } from '@data/thailand/thai-cinema';
+
+type Props = { film: (typeof thaiFilms)[number] };
+const { film } = Astro.props;
+
+function formatTime(seconds: number): string {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const rest = String(seconds % 60).padStart(2, '0');
+  return hours
+    ? `${hours}:${String(minutes).padStart(2, '0')}:${rest}`
+    : `${minutes}:${rest}`;
+}
+---
+
+<samui-cinema class="block">
+  <div
+    class="rounded-xl bg-secondary p-3 text-secondary-foreground shadow-md sm:p-6"
+  >
+    <div class="overflow-hidden rounded-lg bg-black">
+      <Youtube
+        videoid={film.videoId}
+        title={film.title}
+        playLabel="Film abspielen"
+        params={film.captions === 'en'
+          ? 'cc_load_policy=1&cc_lang_pref=en'
+          : undefined}
+      />
+    </div>
+    <div class="mt-3 flex items-center justify-between gap-3">
+      <span class="font-bold">Samui? Samui! TV</span>
+      <span
+        aria-hidden="true"
+        class="size-2 shrink-0 rounded-full bg-primary"
+      ></span>
+    </div>
+  </div>
+
+  <form
+    hidden
+    class="mt-4"
+  >
+    <label
+      class="block font-bold"
+      for="filmzeit"
+      >Zu einer Zeitmarke springen</label
+    >
+    <div class="mt-2 flex flex-wrap items-center gap-2">
+      <input
+        class="min-w-0 rounded-sm border border-border bg-background px-3 py-2 text-foreground"
+        id="filmzeit"
+        name="time"
+        type="text"
+        aria-describedby="filmzeit-hinweis"
+        placeholder="12:34"
+        required
+      >
+      <button
+        type="submit"
+        class={buttonVariants({ variant: 'outline' })}
+      >
+        Abspielen
+      </button>
+    </div>
+    <p
+      id="filmzeit-hinweis"
+      class="mt-2 text-sm"
+    >
+      Sekunden, Minuten:Sekunden oder Stunden:Minuten:Sekunden.
+    </p>
+    <p
+      role="status"
+      class="mt-2 text-sm"
+    ></p>
+  </form>
+
+  {Boolean(film.chapters?.length) && (
+    <ul class="mt-4 flex flex-wrap gap-3" aria-label="Szenen">
+      {film.chapters?.map(({ seconds, label }) => (
+        <li>
+          <a
+            class="text-link underline"
+            data-time={seconds}
+            href={`https://www.youtube.com/watch?v=${film.videoId}&t=${seconds}s`}
+          >
+            {formatTime(seconds)} · {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</samui-cinema>
+
+<script>
+  import { parseFilmTime } from './time';
+
+  class SamuiCinema extends HTMLElement {
+    connectedCallback(): void {
+      const form = this.querySelector('form');
+      const input = form?.querySelector('input');
+      const status = form?.querySelector<HTMLElement>('[role="status"]');
+      const player = this.querySelector<
+        HTMLElement & { playFrom(seconds: number): void }
+      >('dnb-youtube');
+
+      if (!form || !input || !status || !player || this.dataset['ready'])
+        return;
+      this.dataset['ready'] = 'true';
+      form.hidden = false;
+
+      function playFrom(seconds: number): boolean {
+        try {
+          player?.playFrom(seconds);
+          if (status) status.textContent = '';
+          return true;
+        } catch (error) {
+          console.error(
+            'Thai-Kino: Zeitmarke konnte nicht geöffnet werden.',
+            error,
+          );
+          if (status)
+            status.textContent = 'Die Zeitmarke konnte nicht geöffnet werden.';
+          return false;
+        }
+      }
+
+      input.addEventListener('input', () => input.setCustomValidity(''));
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const seconds = parseFilmTime(input.value);
+        if (seconds === null) {
+          input.setCustomValidity(
+            'Gib eine Zeit wie 90, 12:34 oder 1:02:30 ein.',
+          );
+          input.reportValidity();
+          return;
+        }
+        playFrom(seconds);
+      });
+
+      for (const link of this.querySelectorAll<HTMLAnchorElement>(
+        'a[data-time]',
+      )) {
+        link.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+            return;
+          if (playFrom(Number(link.dataset['time']))) event.preventDefault();
+        });
+      }
+    }
+  }
+
+  if (!customElements.get('samui-cinema')) {
+    customElements.define('samui-cinema', SamuiCinema);
+  }
+</script>

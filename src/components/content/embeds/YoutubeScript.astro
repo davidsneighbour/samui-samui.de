@@ -228,10 +228,22 @@
         return params;
       }
 
-      #addIframe(): void {
+      playFrom(seconds: number): void {
+        if (!Number.isSafeInteger(seconds) || seconds < 0) {
+          throw new RangeError(
+            'YouTube start time must be a non-negative integer.',
+          );
+        }
+        this.shadowRoot?.querySelector('iframe')?.remove();
+        this.#iframeLoaded = false;
+        this.#addIframe(seconds);
+      }
+
+      #addIframe(start?: number): void {
         if (this.#iframeLoaded) return;
 
         const params = this.#getParams();
+        if (start !== undefined) params.set('start', String(start));
 
         const iframe = document.createElement('iframe');
         iframe.setAttribute(

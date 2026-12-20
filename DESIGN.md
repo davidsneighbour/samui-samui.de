@@ -710,3 +710,7 @@ Cards use the standard medium radius, 16px padding, 18px names, 14px metadata, T
 ### Wide page shell
 
 The opt-in `wide-layout: true` frontmatter variant uses a full available-width main container below `xl` (1280px) and 90% viewport width from `xl`. The standard 16px page padding, cream article surface, medium radius, and responsive article padding remain. The default shell keeps `max-w-4xl`. This variant gives horizontal diagrams more room; introductions, source notes, lists, and normal post prose retain the existing `--reading-measure`. It introduces no new colour or type tokens. See [Wide page layout](documentation/components/page-layout.md).
+
+### Thai cinema player
+
+The TV cabinet uses the secondary surface, rounded panel corners and a standard elevation shadow. A plain black inset holds the full iframe and its native controls. A small primary-colour mark on the cabinet is decorative and carries no playback status. The programme and editorial notes use the regular information-page layout.

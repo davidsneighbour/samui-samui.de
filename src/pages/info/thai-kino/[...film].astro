@@ -1,0 +1,96 @@
+---
+import ThaiCinemaPlayer from '@components/features/thai-cinema/ThaiCinemaPlayer.astro';
+import { thaiFilms } from '@data/thailand/thai-cinema';
+import PageLayout from '@layouts/PageLayout.astro';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+
+export const getStaticPaths = (() => [
+  { params: { film: undefined }, props: { channel: true, film: thaiFilms[0] } },
+  ...thaiFilms.map((film) => ({
+    params: { film: film.slug },
+    props: { channel: false, film },
+  })),
+]) satisfies GetStaticPaths;
+
+const { film, channel } = Astro.props as InferGetStaticPropsType<
+  typeof getStaticPaths
+>;
+const title = channel
+  ? 'Thai-Kino'
+  : `${film.title} (${film.year}) · Thai-Kino`;
+---
+
+<PageLayout
+  title={title}
+  description={channel
+    ? 'Thailändische Filmklassiker im Fernseher, mit Notizen zum Programm.'
+    : film.note}
+>
+  <a
+    slot="breadcrumbs"
+    class="mb-4 block text-link underline"
+    href="/info/"
+    >Infothek</a
+  >
+  {channel && (
+    <p class="mb-6">
+      Thailändische Filmklassiker im Fernseher. Such dir einen Film aus dem
+      Programm aus.
+    </p>
+  )}
+  <ThaiCinemaPlayer {film} />
+  <section
+    class="mt-8"
+    aria-labelledby="filmnotiz"
+  >
+    <h2
+      id="filmnotiz"
+      class="mb-2 text-2xl"
+    >
+      {film.title} ({film.year})
+    </h2>
+    <p
+      class="mb-4"
+      lang="th"
+    >
+      {film.thaiTitle}
+    </p>
+    <p class="mb-4">{film.note}</p>
+    <p class="mb-2">
+      {film.audio === 'silent' ? 'Stummfilm.' : 'Originalton: Thailändisch.'}
+      {film.captions === 'en' && ' Englische Untertitel verfügbar.'}
+      {film.captions === 'th' && ' Thailändische Untertitel verfügbar.'}
+    </p>
+    <a
+      class="text-link underline"
+      href={`https://www.youtube.com/watch?v=${film.videoId}`}
+    >
+      Beim Thai Film Archive auf YouTube ansehen
+    </a>
+  </section>
+  <nav
+    class="mt-8 border-t border-border pt-6"
+    aria-labelledby="filmprogramm"
+  >
+    <h2
+      id="filmprogramm"
+      class="mb-4 text-2xl"
+    >
+      Filmprogramm
+    </h2>
+    <ul class="grid gap-2 sm:grid-cols-2">
+      {thaiFilms.map((entry) => (
+        <li>
+          <a
+            class="block rounded-sm border border-border p-3 text-link underline aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
+            href={`/info/thai-kino/${entry.slug}/`}
+            aria-current={entry.slug === film.slug ? 'page' : undefined}
+          >
+            {entry.title} ({entry.year}){' '}
+            <span lang="th">{entry.thaiTitle}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</PageLayout>
