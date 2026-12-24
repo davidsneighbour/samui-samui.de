@@ -200,6 +200,8 @@ test('header option label links "digitale Relikte" and stays on one line', async
   await link.click();
   await expect(page).toHaveURL(/\/digitale-archaeologie\/$/);
   await page.goBack();
+  // Wait for the client-side swap; it replaces the header and its popup.
+  await expect(page).toHaveTitle(/Suche/);
   await header.locator('summary').click();
   await expect(checkbox).not.toBeChecked();
 });
