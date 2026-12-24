@@ -34,8 +34,7 @@ import { unified } from 'unified';
 import { applyReplacements, DASH_REPLACEMENTS } from './remark/typography.ts';
 
 export type AnnotationPart =
-  | { text: string }
-  | { markup: string; interpretAs?: string };
+  { text: string } | { markup: string; interpretAs?: string };
 
 export interface LanguageToolMatch {
   message: string;

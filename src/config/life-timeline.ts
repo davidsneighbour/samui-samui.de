@@ -5,10 +5,7 @@
 // for the full schema writeup and editing guide.
 
 export type LifeTimelineLocationRole =
-  | 'primary'
-  | 'previous'
-  | 'destination'
-  | 'context';
+  'primary' | 'previous' | 'destination' | 'context';
 
 export interface LifeTimelineLocation {
   /** Slug into src/data/map-points.json. Coordinates are never duplicated here. */
@@ -37,11 +34,7 @@ export interface LifeTimelineCamera {
 }
 
 export type LifeTimelineTransitionType =
-  | 'jump'
-  | 'fly'
-  | 'multi-location'
-  | 'journey'
-  | 'zoom-out-in';
+  'jump' | 'fly' | 'multi-location' | 'journey' | 'zoom-out-in';
 
 export interface LifeTimelineJourney {
   /** Map-point slug the journey departs from. */

@@ -1,11 +1,7 @@
 import type { ResolvedLifeTimelineYear } from '@data/life-timeline';
 
 export type LifeTimelinePlaybackState =
-  | 'idle'
-  | 'playing'
-  | 'paused'
-  | 'transitioning'
-  | 'completed';
+  'idle' | 'playing' | 'paused' | 'transitioning' | 'completed';
 
 export interface LifeTimelinePlaybackSnapshot {
   yearIndex: number;

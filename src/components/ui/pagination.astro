@@ -17,8 +17,7 @@ interface Props {
 }
 
 type PageItem =
-  | { type: 'page'; page: number }
-  | { type: 'ellipsis'; key: string };
+  { type: 'page'; page: number } | { type: 'ellipsis'; key: string };
 
 const normalizeBasePath = (path = '') => {
   const trimmed = path.replace(/\/+$/, '');

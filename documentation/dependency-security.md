@@ -39,15 +39,15 @@ The same update also aligned the fragments with the manifest. Earlier direct man
 
 ## Unresolved advisories
 
-| Package | Advisory and issue | Current limit |
-| --- | --- | --- |
-| `deepmerge` 4.3.1 | [GHSA-gcqx-w48m-w2h4](https://github.com/advisories/GHSA-gcqx-w48m-w2h4), [tracking issue](https://github.com/davidsneighbour/samui-samui.de/issues/1856) | No patched release. The nested `@react-email/render` 2.0.6 dependency in `@react-email/components` 1.0.12 still uses `html-to-text` 9.0.5 and this vulnerable version. |
+None since 24 December 2026: `npm audit` reports no findings. When a finding cannot be fixed, list it here with its advisory, its tracking issue, and the current limit.
 
-It still had no patched release on 9 October 2026 (checked against the GitHub advisory API and the npm registry). This finding remains unresolved. An issue records the follow-up; it does not mean the risk is accepted or mitigated. Fixed local lockfile findings can remain open on GitHub until the committed lockfile reaches the default branch and GitHub refreshes its dependency graph. Do not dismiss those alerts to make the dashboard appear clean.
+Fixed local lockfile findings can remain open on GitHub until the committed lockfile reaches the default branch and GitHub refreshes its dependency graph. Do not dismiss those alerts to make the dashboard appear clean.
 
 ## Resolved by removal
 
 `node-forge` 1.4.0 ([GHSA-86w9-cpqp-85rv](https://github.com/advisories/GHSA-86w9-cpqp-85rv), [tracking issue](https://github.com/davidsneighbour/samui-samui.de/issues/1744)) had no patched release. It came only through `netlify-cli` → `@netlify/images` → `ipx` → `listhen`, and it left the tree when the [Netlify clean-up](https://github.com/davidsneighbour/samui-samui.de/issues/1784) removed `netlify-cli` (`npm ls node-forge` is empty since 9 October 2026).
+
+`deepmerge` 4.3.1 ([GHSA-gcqx-w48m-w2h4](https://github.com/advisories/GHSA-gcqx-w48m-w2h4), [tracking issue](https://github.com/davidsneighbour/samui-samui.de/issues/1856)) came only through the nested `@react-email/render` 2.0.6 in `@react-email/components`. It left the tree in December 2026, when an override moved that nested renderer to 2.3.2.
 
 ## Validation
 
@@ -65,6 +65,28 @@ The notice override test uses the canonical `triangle-exclamation-point` icon na
 
 A source-fragment override pins `markdown-it` to 15.0.3 across the linting toolchain. This replaces `markdownlint-cli2` 0.23.3's exact 15.0.1 pin and addresses [GHSA-r7fv-28h4-cvq7](https://github.com/advisories/GHSA-r7fv-28h4-cvq7), [GHSA-vfgh-jcmw-g37q](https://github.com/advisories/GHSA-vfgh-jcmw-g37q), and [GHSA-gfr2-rv44-r23c](https://github.com/advisories/GHSA-gfr2-rv44-r23c). The other installed linting consumers already use 15.0.3. The override and generated lockfile must remain aligned; verify with `npm ls markdown-it --all` and `npm audit`.
 
-The local audit on 12 November 2026 reports four low-severity affected packages in the single remaining deepmerge advisory chain, with no high or critical findings. The direct renderer version does not replace the components package's exact nested renderer dependency. Keep that chain unchanged until a compatible upstream fix is available.
+The local audit on 12 November 2026 reported four low-severity affected packages in the single remaining deepmerge advisory chain, with no high or critical findings. The direct renderer version does not replace the components package's exact nested renderer dependency. Keep that chain unchanged until a compatible upstream fix is available.
 
 Biome remains at 2.6.6 because the 2.6.7 wrapper was published without an available matching Linux binary at the time of verification; see [the blocked update](https://github.com/davidsneighbour/samui-samui.de/issues/1857). TypeScript 7 remains excluded by the project's TypeScript 6 policy and the installed Astro check peer range.
+
+## December 2026 update
+
+This update takes `npm audit` from 21 affected packages to none. It uses Astro 7.5.2, Wrangler 4.175.0, Biome 2.6.11, and Vite 8.4.4. Versions follow the 7-day cooldown from `.github/dependabot.yml`, so some packages stay one patch release behind the newest version. TypeScript stays on 6.x, and `glob` stays on 14.x because version 15 is a major update.
+
+Biome 2.6.11 keeps a type alias union on one line when it fits the line width. This reformatted 12 source files without a change in behaviour.
+
+### Overrides that cross a parent's range
+
+| Package | Override | Reason | Compatibility evidence |
+| --- | --- | --- | --- |
+| `tar` | `8.1.9` (global) | `@vvago/vale` asks for `^7.5.15`, and most `tar` advisories have no 7.x fix. | `@vvago/vale` is the only consumer. Its postinstall script downloaded and extracted Vale 3.25.1 with `tar` 8.1.9, and the binary is byte-identical. |
+| `css-select`, `css-what` | `7.0.0`, `8.1.0` (scoped to `svgo`) | `svgo` 4.1.0 asks for `^6.0.0` and `^7.0.0`. This also brings in the patched `domutils` 4.1.2. | SVGO output for all 52 tracked SVG files, and for a sample with complex selectors, is byte-identical. |
+| `htmlparser2` | `12.0.0` (scoped to `html-to-text`) | `html-to-text` 10.0.1 asks for `^10.1.0`, which uses the vulnerable `domutils` 3.x. | The HTML and plain text of three contact emails are byte-identical. |
+| `@react-email/render` | `2.3.2` (scoped to `@react-email/components`) | `@react-email/components` 1.0.12 pins 2.0.6, which uses `deepmerge` 4.3.1. | Same contact email comparison. |
+| `postcss-selector-parser` | `7.1.8` (scoped to `@tailwindcss/typography`) | Raises the earlier 7.1.6 override to the patched release. | The CSS for all `prose` sizes, `invert`, and element modifiers is byte-identical. |
+
+Remove each override when its parent accepts the patched version.
+
+### Removed overrides
+
+The overrides for `@opentelemetry/api`, `toml`, `markdownlint-rule-title-case-style`, `get-uri` / `basic-ftp`, `release-it` / `undici`, `js-yaml`, `markdown-it`, and `smol-toml` are gone. The package is no longer in the tree, or its parents now ask for a patched version themselves. The `js-yaml` and `smol-toml` overrides had started to hold their parents below the version that they ask for.

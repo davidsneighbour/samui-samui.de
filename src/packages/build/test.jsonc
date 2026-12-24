@@ -1,7 +1,7 @@
 {
   "devDependencies": {
-    "@playwright/mcp": "0.0.86",
-    "@playwright/test": "1.65.1",
+    "@playwright/mcp": "0.0.87",
+    "@playwright/test": "1.66.0",
     "vitest": "5.1.2"
   },
   "scripts": {

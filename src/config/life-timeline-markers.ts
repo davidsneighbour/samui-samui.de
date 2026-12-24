@@ -22,11 +22,7 @@ export type LifeTimelineMarkerSize = 'sm' | 'md' | 'lg';
  * (WCAG 2.3.1). Reduced motion shows the resting state at once.
  */
 export type LifeTimelineMarkerEffect =
-  | 'none'
-  | 'pulse'
-  | 'blink'
-  | 'flicker'
-  | 'fade-in';
+  'none' | 'pulse' | 'blink' | 'flicker' | 'fade-in';
 
 /** Lucide icon names, mapped to components by the renderer. */
 export type LifeTimelineMarkerIcon =

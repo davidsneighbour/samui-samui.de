@@ -176,8 +176,7 @@ function fieldsWithinLimits(fields: ContactFields): boolean {
 }
 
 type TurnstileResult =
-  | { ok: true }
-  | { errorCodes?: unknown; ok: false; reason: string };
+  { ok: true } | { errorCodes?: unknown; ok: false; reason: string };
 
 // https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
 async function verifyTurnstile(

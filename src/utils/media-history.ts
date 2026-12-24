@@ -1,8 +1,5 @@
 export type Availability =
-  | 'available'
-  | 'unavailable'
-  | 'unknown'
-  | 'restricted';
+  'available' | 'unavailable' | 'unknown' | 'restricted';
 export interface MediaHistory {
   provider: 'youtube' | 'vimeo';
   id: string;

@@ -92,8 +92,7 @@ function toVisitorResponse(cached: Response, state: string): Response {
 }
 
 type UpstreamResult =
-  | { ok: true; body: string }
-  | { ok: false; status: number; code: string };
+  { ok: true; body: string } | { ok: false; status: number; code: string };
 
 async function fetchSnapshot(fetcher: typeof fetch): Promise<UpstreamResult> {
   const controller = new AbortController();

@@ -1,10 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 
 export type EntityCollectionName =
-  | 'personen'
-  | 'orte'
-  | 'ereignisse'
-  | 'feiertage';
+  'personen' | 'orte' | 'ereignisse' | 'feiertage';
 
 // personen, orte, and ereignisse live under /archiv/ (see AGENTS.md's
 // taxonomy section); feiertage keeps its own standalone page.

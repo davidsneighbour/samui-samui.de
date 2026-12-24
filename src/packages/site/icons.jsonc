@@ -1,11 +1,11 @@
 {
   "dependencies": {
-    "lucide": "1.83.0",
-    "lucide-react": "1.83.0",
+    "lucide": "1.93.0",
+    "lucide-react": "1.93.0",
     "morphicons": "2.0.2"
   },
   "devDependencies": {
-    "@lucide/astro": "1.83.0",
-    "simple-icons": "16.38.1"
+    "@lucide/astro": "1.93.0",
+    "simple-icons": "16.41.0"
   }
 }
