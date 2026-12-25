@@ -11,6 +11,12 @@ import {
 
 const tempRoots: string[] = [];
 
+const diagramPage: DocumentationPage = {
+  filePath: '/tmp/docs/diagram.md',
+  routePath: '/diagram.md',
+  title: 'Diagram',
+};
+
 function makeDocumentationRoot(): string {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'samui-docs-'));
   tempRoots.push(root);
@@ -82,14 +88,14 @@ describe('documentation server helpers', () => {
     ]);
   });
 
-  it('renders markdown into a local HTML shell with navigation', () => {
+  it('renders markdown into a local HTML shell with navigation', async () => {
     const page: DocumentationPage = {
       filePath: '/tmp/docs/index.md',
       routePath: '/',
       title: 'Documentation index',
     };
 
-    const html = renderDocumentationPage(
+    const html = await renderDocumentationPage(
       '# Documentation index\n\n- item\n',
       page,
       [
@@ -124,5 +130,30 @@ describe('documentation server helpers', () => {
       '<a href="/" aria-current="page">Documentation index</a>',
     );
     expect(html).toContain('<li>item</li>');
+  });
+
+  it('renders mermaid code blocks as diagrams for both colour schemes', async () => {
+    const html = await renderDocumentationPage(
+      '```mermaid\nflowchart LR\n  a["First step"] --> b\n```\n\n```bash\nnpm test\n```\n',
+      diagramPage,
+      [diagramPage],
+    );
+
+    expect(html).not.toContain('language-mermaid');
+    expect(html).toContain('id="diagram-1-light"');
+    expect(html).toContain('id="diagram-1-dark"');
+    expect(html).toContain('First step');
+    expect(html).toContain('<code class="language-bash">npm test');
+  });
+
+  it('shows the error and the source of an invalid mermaid diagram', async () => {
+    const html = await renderDocumentationPage(
+      '```mermaid\nflowchart LR\n  a --\n```\n',
+      diagramPage,
+      [diagramPage],
+    );
+
+    expect(html).toContain('Mermaid diagram error:');
+    expect(html).toContain('<code class="language-mermaid">');
   });
 });

@@ -2,7 +2,7 @@
 
 What happens when you run `npm run build`, `npm run release`, and `npm run deploy`. The diagrams follow the scripts in `package.json`, `.release-it.ts`, and `src/scripts/deploy/deploy.ts`. When one of these changes, update the matching diagram in the same change set.
 
-The diagrams use Mermaid. GitHub renders them; the local documentation server (`npm run dev:docs`) shows them as code blocks.
+The diagrams use Mermaid. GitHub and the local [documentation server](documentation-server.md) (`npm run dev:docs`) render them.
 
 ## `npm run build`
 

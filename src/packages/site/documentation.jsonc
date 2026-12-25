@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    // Renders diagrams in the local documentation server (`npm run dev:docs`);
+    // never part of the public site.
+    "mermaid": "13.0.0"
+  }
+}

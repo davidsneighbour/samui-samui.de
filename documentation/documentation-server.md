@@ -28,6 +28,8 @@ http://127.0.0.1:4322/content/taxonomies
 
 The server renders Markdown with the same core libraries already used by the site tooling: `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, and `hast-util-to-html`. It is intentionally a local reader, not a second website build, so it does not hydrate Astro components or load the public site design system.
 
+Code blocks with the language `mermaid` are shown as diagrams, for example in [build, release, and deploy](build-release-deploy.md). The server renders them to SVG with the `mermaid` package, so the browser loads no script and no third-party host is involved. Each diagram is rendered for the light and the dark colour scheme, and the page shows the one that matches the system setting. A diagram that is wider than the page scrolls sideways. If a diagram has a syntax error, the page shows the error message above the source.
+
 The sidebar navigation lists all Markdown documentation pages and groups them by documentation area: Components, Content, Features, and Repository. Files at the documentation root belong to Repository.
 
 `npm run dev` starts both the Astro dev server and the documentation server. Use the split scripts when only one side is needed:

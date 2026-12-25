@@ -6,11 +6,14 @@ import {
 } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { Element, ElementContent, Root } from 'hast';
 import { toHtml } from 'hast-util-to-html';
+import mermaid from 'mermaid';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
+import { visit } from 'unist-util-visit';
 
 const scriptPath = fileURLToPath(import.meta.url);
 const projectRoot = path.resolve(path.dirname(scriptPath), '../..');
@@ -55,10 +58,106 @@ const documentationNavCategoryTitles: Record<string, string> = {
   repository: 'Repository',
 };
 
+const diagramSchemes = [
+  { name: 'light', theme: 'default' },
+  { name: 'dark', theme: 'dark' },
+] as const;
+
+function isMermaidCode(node: ElementContent | undefined): node is Element {
+  return (
+    node?.type === 'element' &&
+    node.tagName === 'code' &&
+    Array.isArray(node.properties['className']) &&
+    node.properties['className'].includes('language-mermaid')
+  );
+}
+
+/**
+ * Renders one diagram once per colour scheme; the page CSS shows the matching
+ * one. A diagram that Mermaid rejects keeps its source, below the error.
+ */
+async function renderDiagram(
+  source: string,
+  id: string,
+  sourceBlock: Element,
+): Promise<ElementContent[]> {
+  try {
+    const drawings: ElementContent[] = [];
+    for (const { name, theme } of diagramSchemes) {
+      const { svg, width } = await mermaid.render(`${id}-${name}`, source, {
+        config: { theme },
+      });
+      drawings.push({
+        children: [{ type: 'raw', value: svg }],
+        properties: {
+          className: [`diagram-${name}`],
+          style: `width: ${Math.ceil(width)}px`,
+        },
+        tagName: 'div',
+        type: 'element',
+      });
+    }
+    return [
+      {
+        children: drawings,
+        // Focusable, so that a wide diagram can be scrolled with the keyboard.
+        properties: {
+          ariaLabel: 'Diagram',
+          className: ['diagram'],
+          tabIndex: 0,
+        },
+        tagName: 'figure',
+        type: 'element',
+      },
+    ];
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return [
+      {
+        children: [
+          { type: 'text', value: `Mermaid diagram error: ${message}` },
+        ],
+        properties: { className: ['diagram-error'] },
+        tagName: 'pre',
+        type: 'element',
+      },
+      sourceBlock,
+    ];
+  }
+}
+
+/** Replaces `mermaid` code blocks with diagrams that are rendered on the server. */
+function rehypeMermaid() {
+  return async (tree: Root): Promise<void> => {
+    const blocks: { code: Element; parent: Element | Root; pre: Element }[] =
+      [];
+
+    visit(tree, 'element', (node, _index, parent) => {
+      const code = node.children[0];
+      if (
+        node.tagName === 'pre' &&
+        isMermaidCode(code) &&
+        (parent?.type === 'element' || parent?.type === 'root')
+      ) {
+        blocks.push({ code, parent, pre: node });
+      }
+    });
+
+    for (const [index, { code, parent, pre }] of blocks.entries()) {
+      const source = code.children
+        .map((child) => (child.type === 'text' ? child.value : ''))
+        .join('');
+      const rendered = await renderDiagram(source, `diagram-${index + 1}`, pre);
+      parent.children.splice(parent.children.indexOf(pre), 1, ...rendered);
+    }
+  };
+}
+
 const markdownProcessor = unified()
   .use(remarkParse)
   .use(remarkGfm)
-  .use(remarkRehype);
+  .use(remarkRehype)
+  .use(rehypeMermaid);
 
 function escapeHtml(value: string): string {
   return value
@@ -201,13 +300,16 @@ export async function resolveDocumentationFile(
   return undefined;
 }
 
-export function renderDocumentationPage(
+export async function renderDocumentationPage(
   markdown: string,
   currentPage: DocumentationPage,
   pages: DocumentationPage[],
-): string {
+): Promise<string> {
+  // `raw` nodes only hold the SVG of `rehypeMermaid`: remark-rehype drops the
+  // raw HTML of the Markdown source.
   const html = toHtml(
-    markdownProcessor.runSync(markdownProcessor.parse(markdown)),
+    await markdownProcessor.run(markdownProcessor.parse(markdown)),
+    { allowDangerousHtml: true },
   );
   const nav = groupDocumentationPages(pages)
     .map((group) => {
@@ -340,8 +442,47 @@ export function renderDocumentationPage(
     }
 
     main {
-      max-width: 56rem;
+      min-width: 0;
       padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+    }
+
+    main > * {
+      max-width: 48rem;
+    }
+
+    /* Diagrams keep their natural size: they may use the full column, and
+       scroll when they are wider than that. */
+    main > .diagram {
+      max-width: 100%;
+    }
+
+    .diagram {
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      width: fit-content;
+    }
+
+    .diagram svg {
+      display: block;
+    }
+
+    .diagram-dark {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .diagram-light {
+        display: none;
+      }
+
+      .diagram-dark {
+        display: block;
+      }
+    }
+
+    .diagram-error {
+      border: 1px solid var(--accent);
+      white-space: pre-wrap;
     }
 
     a {
@@ -463,7 +604,11 @@ async function handleRequest(
     title: titleFromMarkdown(markdown, path.basename(filePath, '.md')),
   };
 
-  send(response, 200, renderDocumentationPage(markdown, currentPage, pages));
+  send(
+    response,
+    200,
+    await renderDocumentationPage(markdown, currentPage, pages),
+  );
 }
 
 function parseOptions(args: string[], env: NodeJS.ProcessEnv): ParsedOptions {
