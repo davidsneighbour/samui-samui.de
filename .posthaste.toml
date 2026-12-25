@@ -1,13 +1,32 @@
+#:schema https://raw.githubusercontent.com/davidsneighbour/skillwerk/main/config/schemas/v1/posthaste.schema.json
+
 version = 1
+
+# Images for posts, including the 4:5 Instagram image:
+# .agents/instructions/posthaste-images.instructions.md
 
 [posting]
 # API targets only. Mastodon is the primary network.
 # All seven required draft targets are listed in .posthaste/networks.json.
-default_networks = ["mastodon", "bluesky", "threads", "facebook", "instagram", "reddit", "tumblr"]
+default_networks = [
+  "mastodon",
+  "bluesky",
+  "threads",
+  "facebook",
+  "instagram",
+  "reddit",
+  "tumblr",
+]
+
+[credentials]
+use_global = false
 
 [paths]
 dotenv = ".posthaste/.env"
 posted_log = ".posthaste/posted.jsonl"
+
+[browser]
+default = "Samui-Samui" # Chrome profile folder of "5. Samui? Samui!"
 
 [networks.linkedin]
 enabled = false

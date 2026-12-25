@@ -24,6 +24,8 @@ Repository tests use independent temporary fixtures. They must run without `.pos
 
 Use the installed Posthaste configuration and token helpers for credential discovery, authorisation, and renewal. Their configuration resolves consuming-skill defaults, global configuration, project configuration, and explicit request values. Preserve their established dotenv precedence and project environment-name mappings. Keep credential values out of TOML, tracked files, terminal output, and chat.
 
+The project uses only its own credentials: `[credentials].use_global = false` in `.posthaste.toml` means that Posthaste never reads the global `~/.env`, so a post cannot go to a personal account by mistake. Login and posting links open in the Chrome profile "5. Samui? Samui!". `[browser].default` holds the folder name of this profile (`Samui-Samui`), not its label. The command that starts Chrome is a workstation setting and belongs only in the global `~/.config/posthaste/config.toml`.
+
 Keep the local credential file in `.posthaste/` private with mode `0600`. Preserve unrelated entries when adding or renewing a network's credentials. Store local key templates, account identifiers, callback configuration, renewal instructions, and expiry details in `.posthaste/`. Verify the intended account or blog with non-publishing API checks after authorisation and before publishing. Credential writes require explicit approval.
 
 Facebook and Instagram integration requirements are described in [Facebook and Instagram publishing](meta-publishing.md). Public profile copy is documented separately in [Social profile copy](content/social-profiles.md). Their current local authorisation and readiness details belong in `.posthaste/`.
