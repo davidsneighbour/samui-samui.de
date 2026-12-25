@@ -20,6 +20,8 @@
     "public/**",
     // Wrangler's local state and dry-run bundles (git-ignored).
     ".wrangler/**",
+    // Local Posthaste workspace with cached npm packages (git-ignored).
+    ".posthaste/**",
     // Playwright reports and test results (git-ignored).
     ".playwright/**",
     // AI agent/skill tooling directories: installed by editor/CLI tooling,
