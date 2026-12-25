@@ -29,6 +29,7 @@ Files below `.agents/instructions/` have the same authority as this file when th
 | `src/components/content/embeds/**` | [video-embeds](.agents/instructions/video-embeds.instructions.md) |
 | `src/components/features/analytics/**`, `src/components/layout/footer/Footer.astro` | [analytics](.agents/instructions/analytics.instructions.md) |
 | `.agents/skills/**`, `.agents/config.toml`, `.claude/skills/**` | [repo-skills](.agents/instructions/repo-skills.instructions.md) |
+| `.posthaste.toml`, `.posthaste/**` | [posthaste-images](.agents/instructions/posthaste-images.instructions.md) |
 | `documentation/**` | [documentation](.agents/instructions/documentation.instructions.md) |
 
 ## Task references and skills
@@ -74,7 +75,8 @@ Agents MUST treat every `impeccable` hook finding as authoritative by default an
 ```bash
 npm install                  # install dependencies; also installs git hooks
 npm run dev                  # astro dev --verbose
-npm run build                # validate, astro build --timings (includes Pagefind), then the Ahrefs audit sample
+npm run build                # validate, social images, astro build --timings (includes Pagefind), then the Ahrefs audit sample
+npm run build:ogimages       # social images of posts and pages (missing and outdated only)
 npm run preview              # astro preview
 npm run validate             # strict project, content, and type contracts
 npm run validate:content     # astro check on its own

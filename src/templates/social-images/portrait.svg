@@ -1,0 +1,96 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  width="1200"
+  height="630"
+  viewBox="0 0 1200 630"
+>
+  <defs>
+    <clipPath id="portrait-clip">
+      <circle
+        cx="940"
+        cy="315"
+        r="220"
+      />
+    </clipPath>
+  </defs>
+  <g
+    id="background"
+    inkscape:groupmode="layer"
+    inkscape:label="Background"
+  >
+    <rect
+      width="1200"
+      height="630"
+      style="fill: #290e1c;"
+    />
+    <circle
+      cx="940"
+      cy="315"
+      r="220"
+      style="fill: #3d1a2b;"
+    />
+    <image
+      id="portrait"
+      href="../../content/sitewide/authorfooter/patrick-kollitsch.jpg"
+      x="720"
+      y="95"
+      width="440"
+      height="440"
+      clip-path="url(#portrait-clip)"
+    />
+  </g>
+  <g
+    id="text"
+    inkscape:groupmode="layer"
+    inkscape:label="Text"
+  >
+    <text
+      id="title"
+      x="40"
+      y="122"
+      style="font-family: Panton; font-weight: 900; font-size: 96px; line-height: 1; fill: #f5f1e6;"
+    >
+      {title}
+    </text>
+    <g id="title-below">
+      <text
+        id="byline"
+        x="40"
+        y="206"
+        style="font-family: Panton; font-weight: 400; font-size: 30px; line-height: 1.4; fill: #f5f1e6;"
+      >
+        {byline}
+      </text>
+    </g>
+    <text
+      x="40"
+      y="565"
+      style="font-family: Panton; font-weight: 900; font-size: 36px; fill: #f5f1e6;"
+    >
+      {site-title}
+    </text>
+  </g>
+  <g
+    id="guides"
+    inkscape:groupmode="layer"
+    inkscape:label="Guides (not in the image)"
+  >
+    <rect
+      id="title-box"
+      x="40"
+      y="40"
+      width="620"
+      height="290"
+      style="fill: none; stroke: #ff00ff; stroke-width: 1;"
+    />
+    <rect
+      id="byline-box"
+      x="40"
+      y="176"
+      width="620"
+      height="130"
+      style="fill: none; stroke: #ff00ff; stroke-width: 1;"
+    />
+  </g>
+</svg>

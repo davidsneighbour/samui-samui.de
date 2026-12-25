@@ -1,0 +1,69 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  width="1200"
+  height="630"
+  viewBox="0 0 1200 630"
+>
+  <g
+    id="background"
+    inkscape:groupmode="layer"
+    inkscape:label="Background"
+  >
+    <rect
+      width="1200"
+      height="630"
+      style="fill: #290e1c;"
+    />
+    <text
+      x="22.4"
+      y="572"
+      style="font-family: Panton; font-weight: 900; font-size: 126.9px; fill: #ec7263;"
+    >
+      {site-title}
+    </text>
+    <rect
+      id="overlay"
+      width="1200"
+      height="630"
+      style="fill: #290e1c; fill-opacity: 0.6;"
+    />
+  </g>
+  <g
+    id="text"
+    inkscape:groupmode="layer"
+    inkscape:label="Text"
+  >
+    <text
+      id="title"
+      x="40"
+      y="91"
+      style="font-family: Panton; font-weight: 900; font-size: 60px; line-height: 1; fill: #f5f1e6;"
+    >
+      {title}
+    </text>
+    <g id="title-below">
+      <text
+        x="40"
+        y="132"
+        style="font-family: Panton; font-weight: 400; font-size: 20px; fill: #f5f1e6;"
+      >
+        von {author}
+      </text>
+    </g>
+  </g>
+  <g
+    id="guides"
+    inkscape:groupmode="layer"
+    inkscape:label="Guides (not in the image)"
+  >
+    <rect
+      id="title-box"
+      x="40"
+      y="40"
+      width="1120"
+      height="420"
+      style="fill: none; stroke: #ff00ff; stroke-width: 1;"
+    />
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  width="1080"
+  height="1350"
+  viewBox="0 0 1080 1350"
+>
+  <g
+    id="background"
+    inkscape:groupmode="layer"
+    inkscape:label="Background"
+  >
+    <image
+      id="cover"
+      href="../../assets/images/header-201906.jpg"
+      width="1080"
+      height="1350"
+      preserveAspectRatio="xMidYMid slice"
+    />
+    <rect
+      id="overlay"
+      width="1080"
+      height="1350"
+      style="fill: #290e1c; fill-opacity: 0.6;"
+    />
+  </g>
+  <g
+    id="text"
+    inkscape:groupmode="layer"
+    inkscape:label="Text"
+  >
+    <text
+      id="title"
+      x="60"
+      y="136.5"
+      style="font-family: Panton; font-weight: 900; font-size: 90px; line-height: 1; fill: #f5f1e6;"
+    >
+      {title}
+    </text>
+    <g id="title-below">
+      <text
+        x="60"
+        y="198"
+        style="font-family: Panton; font-weight: 400; font-size: 30px; fill: #f5f1e6;"
+      >
+        von {author}
+      </text>
+    </g>
+    <text
+      x="60"
+      y="1252.5"
+      style="font-family: Panton; font-weight: 900; font-size: 54px; fill: #f5f1e6;"
+    >
+      {site-title}
+    </text>
+    <text
+      x="1020"
+      y="1245"
+      style="font-family: Panton; font-weight: 400; font-size: 30px; text-anchor: end; fill: #f5f1e6;"
+    >
+      {date}
+    </text>
+  </g>
+  <g
+    id="guides"
+    inkscape:groupmode="layer"
+    inkscape:label="Guides (not in the image)"
+  >
+    <rect
+      id="title-box"
+      x="60"
+      y="60"
+      width="960"
+      height="1020"
+      style="fill: none; stroke: #ff00ff; stroke-width: 1;"
+    />
+  </g>
+</svg>

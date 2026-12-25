@@ -58,6 +58,7 @@ type Props = {
   lastmod?: Date | undefined;
   featured_image?: ImageMetadata | string | undefined;
   postUrl?: string | undefined;
+  socialImage?: string | undefined;
   newerPost?: PostNavigationItem | undefined;
   olderPost?: PostNavigationItem | undefined;
   relatedPosts?: RelatedPostItem[] | undefined;
@@ -91,6 +92,7 @@ const {
   lastmod,
   featured_image,
   postUrl,
+  socialImage,
   newerPost,
   olderPost,
   relatedPosts = [],
@@ -115,12 +117,6 @@ const postCover: ResolvedPostCover | undefined =
         type: 'image',
       }
     : undefined);
-const metaImage =
-  postCover?.type === 'image' &&
-  postCover.optimized &&
-  typeof postCover.src !== 'string'
-    ? postCover.src
-    : undefined;
 const postThemen = themen ?? [];
 const publishedYear = publishedOn
   ? getPostDateParts(publishedOn).year
@@ -135,7 +131,7 @@ const publishedYear = publishedOn
     <BaseHead
       title={title}
       description={metaDescription}
-      image={metaImage}
+      socialImage={socialImage}
       noindex={isCompleteRelic(relic)}
       relic={relic?.status === 'relic'}
       relicFilter={relicSearchValue(relic)}

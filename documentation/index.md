@@ -84,6 +84,7 @@
 * [Life timeline editor](features/life-timeline-editor.md) documents the dev-server-only form editor at `/timeline/editor/` that writes the timeline and map-point data files.
 * [Related posts](features/related-posts.md) documents hand-picked `related` frontmatter, taxonomy scoring, deterministic selection, and single-post discovery links.
 * [Search](features/search.md) documents Pagefind search UI placement and index caching.
+* [Social images](features/social-images.md) documents the SVG templates and the generator for link preview and Instagram images.
 * [Sound effects](features/sound-effects.md) documents optional Cuelume interaction sounds, persistence, and fallback behavior.
 * [Weather widget](features/weather-widget.md) documents the compact, lazy-loaded Koh Samui weather note, its Worker/Open-Meteo proxy, and caching layers.
 

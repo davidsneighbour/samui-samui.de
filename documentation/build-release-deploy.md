@@ -6,7 +6,7 @@ The diagrams use Mermaid. GitHub renders them; the local documentation server (`
 
 ## `npm run build`
 
-`npm run build` runs `npm run validate && astro build --timings && npm run audit:ahrefs`. Every step must succeed before the next one starts; the first failure stops the build.
+`npm run build` runs `npm run validate && npm run build:ogimages && astro build --timings && npm run audit:ahrefs`. Every step must succeed before the next one starts; the first failure stops the build.
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,7 @@ flowchart LR
     v1 --> v2 --> v3 --> v4 --> v5
   end
 
-  validate --> astro
+  validate --> social["build:ogimages<br>missing and outdated social images"] --> astro
 
   subgraph astro ["astro build --timings"]
     direction TB
@@ -41,7 +41,7 @@ flowchart LR
   ahrefs --> done(["dist/ ready"])
 ```
 
-`npm run build:nocache` sets `PAGEFIND_FORCE_REBUILD=1`, so Pagefind always rebuilds its index. Details: [Quality gates](quality-gates.md) and [Pagefind search](features/search.md).
+`npm run build:nocache` sets `PAGEFIND_FORCE_REBUILD=1`, so Pagefind always rebuilds its index. Details: [Social images](features/social-images.md), [Quality gates](quality-gates.md) and [Pagefind search](features/search.md).
 
 ## `npm run release`
 

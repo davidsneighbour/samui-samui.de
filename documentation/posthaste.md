@@ -14,7 +14,7 @@ Keep each draft's exact text, canonical article URL, character count, network va
 
 ## Media and validation
 
-Choose a usable article `og:image` first, then the article header image. Use a page screenshot only when neither article image is available and usable. Keep the chosen local asset, provenance, credits, and matching alt text in `.posthaste/`, and preview the selected image during review.
+Use the generated images of the site: the article `og:image`, and for Instagram its `_insta` version (see [Social images](features/social-images.md)). If they do not exist, use the article header image. Use a page screenshot only when neither article image is available and usable. Keep the chosen local asset, provenance, credits, and matching alt text in `.posthaste/`, and preview the selected image during review.
 
 The reusable batch validator at `src/scripts/social/check-batch.ts` reads the local policy and a supplied batch directory in `.posthaste/`. It checks required network coverage, canonical URLs, character counts, draft budgets, publication order, images, and alt text. Run it before presenting a local batch. It does not read credentials, make API calls, or publish anything.
 

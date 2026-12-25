@@ -129,7 +129,7 @@ Production moved from Netlify to this setup on 9 October 2026; [Migration from N
 * `npm run dev` starts the site and documentation server for local editing.
 * `npm run dev:site` starts only Astro.
 * `npm run dev:docs` starts only the documentation browser.
-* `npm run build` validates, builds the static site, creates Pagefind output, and writes the Ahrefs audit sample.
+* `npm run build` validates, generates missing [social images](documentation/features/social-images.md), builds the static site, creates Pagefind output, and writes the Ahrefs audit sample.
 * `npm run preview` serves the built `dist/` output.
 * `npm run check` runs the complete non-mutating quality gate.
 * `npm run format:check` checks Biome formatting.

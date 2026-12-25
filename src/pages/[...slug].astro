@@ -9,6 +9,7 @@ import { getPostUrl } from '@utils/posts';
 import { getPostReadingTime } from '@utils/reading-time';
 import { createRelatedPostLookup } from '@utils/related-posts';
 import { isPromotable, isRelic } from '@utils/relic';
+import { getPostSocialImagePath } from '@utils/social-image/paths';
 import { resolvePostTaxonomyGroups } from '@utils/taxonomies/entities';
 
 export async function getStaticPaths() {
@@ -92,6 +93,7 @@ const hasYoutube = post.body?.includes('dnb-youtube') ?? false;
   lastmod={post.data.lastmod}
   featured_image={post.data.featured_image}
   postUrl={postUrl}
+  socialImage={getPostSocialImagePath(post.filePath)}
   newerPost={newerPost}
   olderPost={olderPost}
   relatedPosts={relatedPosts}

@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/jsdom": "30.0.0",
+    "jsdom": "31.3.0"
+  },
+  "scripts": {
+    "build:ogimages": "node src/scripts/build/build-og-images.ts"
+  }
+}

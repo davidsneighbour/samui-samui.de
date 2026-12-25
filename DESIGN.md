@@ -665,6 +665,10 @@ The masthead has no outer top padding, and the divider/tagline wrapper has no to
 
 The masthead viewBox starts at x = -43.23906 while retaining its 900 × 300 size. This balances the empty horizontal margins around the visible island-and-title block, aligning its centre with the decorative divider and tagline without resizing the artwork, changing the internal gaps, or moving the image relative to its mask shapes.
 
+## Social images
+
+The templates in `src/templates/social-images/` use the dark theme in fixed colours: a `background` overlay at 60% opacity on the cover, all text in `foreground`, titles and the site name in Panton Heavy (900), and other text in Panton Regular (400). The default image shows the site name in `primary` below the same overlay, and the portrait circle uses `secondary`. The images are fixed-size JPEG files, so their font sizes are not part of the type scale. See [Social images](documentation/features/social-images.md).
+
 ## Static editorial maps
 
 Static article maps are local generated illustrations, with a fixed cartographic style in `src/utils/static-maps/style.ts`. Water reuses dark/default `muted` (#e5dfc7), land and label backgrounds reuse `card` (#f1ecd8), coastlines reuse `muted-foreground` (#6b6250), labels reuse `card-foreground` (#2b2929), and route lines and place markers reuse `link` (#b8402f). The image palette stays fixed across reader themes because the article asset is immutable. Parchment margins preserve the exact geographic bounds when frame and image aspect ratios differ.
