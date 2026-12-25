@@ -11,6 +11,7 @@ const texts = {
   byline: 'First line\nSecond line',
   date: 'Date',
   'site-title': 'Site',
+  tagline: 'Tagline',
   title: 'Title',
 };
 
@@ -57,6 +58,20 @@ describe('fillTemplate', () => {
   it('decreases the font size when the text is too long for the box', () => {
     const output = fillTemplate(boxed(70), { ...texts, title: longTitle });
     expect(fontSize(output)).toBeLessThan(60);
+  });
+
+  it('writes capital letters and centres the text in its box', () => {
+    const output = fillTemplate(
+      svg(
+        `<text id="title" x="0" y="50" style="font-family:Panton;font-size:100px;text-transform:uppercase">{title}</text>
+         <g id="title-below"/>
+         <g id="guides"><rect id="title-box" data-align="middle" y="100" width="900" height="270"/></g>`,
+      ),
+      { ...texts, title: 'Größe' },
+    );
+    expect(output).toContain('GRÖSSE');
+    expect(output).toMatch(/<text[^>]* y="270"/);
+    expect(output).toContain('translate(0 220)');
   });
 
   it('includes the scale of a text that was resized in the editor', () => {
@@ -117,7 +132,9 @@ describe('templates', () => {
     'default',
     'portrait',
     'post',
+    'post-cover',
     'post-instagram',
+    'post-instagram-cover',
   ];
 
   it.each(names)('%s.svg can be filled', (name) => {
@@ -125,7 +142,7 @@ describe('templates', () => {
       cover: '',
       portrait: '',
     });
-    expect(output).toContain('Title');
+    expect(output).toContain(name === 'default' ? 'TAGLINE' : 'TITLE');
     expect(output).not.toMatch(/\{[\w-]+\}/);
   });
 

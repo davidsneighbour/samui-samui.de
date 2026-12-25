@@ -18,12 +18,18 @@ import { JSDOM } from 'jsdom';
 import { balanceLines } from './balance-lines.ts';
 
 /** Bump when a change in the rendering code changes the generated images. */
-const RENDERER_VERSION = 1;
+const RENDERER_VERSION = 2;
 
 const TEMPLATE_DIR = path.join(process.cwd(), 'src/templates/social-images');
 const FONT_DIR = path.join(TEMPLATE_DIR, 'fonts');
 
-export type TemplateName = 'default' | 'portrait' | 'post' | 'post-instagram';
+export type TemplateName =
+  | 'default'
+  | 'portrait'
+  | 'post'
+  | 'post-cover'
+  | 'post-instagram'
+  | 'post-instagram-cover';
 
 /** Values for `{placeholder}` texts. An empty value removes the text element. */
 export type TemplateTexts = Readonly<Record<string, string>>;
@@ -121,6 +127,7 @@ const INHERITED_PROPERTIES = [
   'font-weight',
   'letter-spacing',
   'line-height',
+  'text-transform',
 ] as const;
 
 function readStyle(element: Element): Map<string, string> {
@@ -194,6 +201,9 @@ function numberAttribute(element: Element, name: string): number {
   );
 }
 
+/** Height of the capital letters of Panton, relative to the font size. */
+const CAP_HEIGHT = 0.7;
+
 function readLineHeight(value: string | undefined): number {
   const number = Number.parseFloat(value ?? '');
   if (!Number.isFinite(number)) return 1;
@@ -231,7 +241,8 @@ function measureText(content: string, style: string): number {
 
 /**
  * Break a text into balanced lines inside its box. The first baseline stays
- * where it is in the template. The font size decreases when the text is too
+ * where it is in the template, or the text is centred vertically when the box
+ * has `data-align="middle"`. The font size decreases when the text is too
  * long for the box.
  */
 function flowText(text: Element, box: Element, content: string): void {
@@ -253,6 +264,12 @@ function flowText(text: Element, box: Element, content: string): void {
   for (const property of ['inline-size', 'shape-inside', 'white-space']) {
     style.delete(property);
   }
+  // Resvg does not support text-transform.
+  const shownText =
+    style.get('text-transform') === 'uppercase'
+      ? content.toLocaleUpperCase('de')
+      : content;
+  style.delete('text-transform');
   assertFontFamily(style.get('font-family'));
 
   const x = source.getAttribute('x') ?? text.getAttribute('x') ?? '0';
@@ -282,7 +299,7 @@ function flowText(text: Element, box: Element, content: string): void {
   let lines: string[];
   for (;;) {
     const ratio = size / fontSize;
-    const result = balanceLines(content, maxWidth / ratio, measure);
+    const result = balanceLines(shownText, maxWidth / ratio, measure);
     lines = result.lines;
     const fits =
       result.width * ratio <= maxWidth &&
@@ -291,10 +308,20 @@ function flowText(text: Element, box: Element, content: string): void {
     size *= 0.96;
   }
 
+  let firstBaseline = Number.parseFloat(y);
+  if (box.getAttribute('data-align') === 'middle') {
+    const visibleHeight =
+      (lines.length - 1) * size * lineHeight + size * CAP_HEIGHT;
+    firstBaseline =
+      numberAttribute(box, 'y') +
+      (numberAttribute(box, 'height') - visibleHeight) / 2 +
+      size * CAP_HEIGHT;
+  }
+
   style.set('font-size', `${size}px`);
   text.setAttribute('style', serialiseStyle(style));
   text.setAttribute('x', x);
-  text.setAttribute('y', y);
+  text.setAttribute('y', `${firstBaseline}`);
   text.replaceChildren(
     ...lines.map((line, index) => {
       const tspan = text.ownerDocument.createElementNS(
@@ -308,11 +335,14 @@ function flowText(text: Element, box: Element, content: string): void {
     }),
   );
 
-  // Move the elements below the text down by the height of the extra lines.
+  // Keep the distance between the last line and the elements below the text.
   const below = text.ownerDocument.getElementById(`${text.id}-below`);
   if (below) {
     const offset =
-      ((lines.length - 1) * size * lineHeight * textScale.y) /
+      ((firstBaseline -
+        Number.parseFloat(y) +
+        (lines.length - 1) * size * lineHeight) *
+        textScale.y) /
       readScale(below.parentElement).y;
     const transform = below.getAttribute('transform') ?? '';
     below.setAttribute(

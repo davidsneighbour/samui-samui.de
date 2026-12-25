@@ -667,7 +667,15 @@ The masthead viewBox starts at x = -43.23906 while retaining its 900 × 300 size
 
 ## Social images
 
-The templates in `src/templates/social-images/` use the dark theme in fixed colours: a `background` overlay at 60% opacity on the cover, all text in `foreground`, titles and the site name in Panton Heavy (900), and other text in Panton Regular (400). The default image shows the site name in `primary` below the same overlay, and the portrait circle uses `secondary`. The images are fixed-size JPEG files, so their font sizes are not part of the type scale. See [Social images](documentation/features/social-images.md).
+The images for link previews and Instagram (`src/templates/social-images/`) are small versions of a page in the dark theme. Like the site, they are flat: no shadows, no gradients, and no text on top of a photograph.
+
+* **Ground and card.** The ground is `background`. The title stands on a `card` surface with a 24px radius, which is `md` (12px) at double size, because previews usually show the image at half size or less.
+* **Title.** Like `post-title`: Panton 700, uppercase, centred, balanced lines, in `link`. `primary` is not used for text on the card. The date and the author below it are Panton 400 in `muted-foreground`.
+* **Masthead.** Every image shows the masthead artwork: the island and the two title lines cut out of one continuous painting, with the simplified coastline. It is a small signature in the 1200 × 630 images and has full width in the Instagram and default images, where the divider with its two flourishes follows in `primary`.
+* **Cover.** An image cover is part of the card, as on a post page. It fills the right side of the link preview and the top of the Instagram image. A post without an image cover has only the title on the card.
+* **Default and portrait.** The default image is the masthead with the tagline in `masthead-tagline`. The portrait of `/ueber-mich/` is a full circle with a `border` line.
+
+The images are fixed-size JPEG files, so their font sizes are not part of the type scale. See [Social images](documentation/features/social-images.md).
 
 ## Static editorial maps
 

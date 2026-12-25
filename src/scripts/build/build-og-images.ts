@@ -53,7 +53,7 @@ import {
 } from '../../utils/social-image/paths.ts';
 import {
   siteAuthorName,
-  siteDefaultImageKey,
+  siteTagline,
   siteTitle,
 } from '../../utils/social-image/site-info.ts';
 import {
@@ -102,8 +102,11 @@ export function toPlainTitle(title: unknown): string {
   );
 }
 
-/** The image cover beside the post, or the default image. */
-export function resolveCoverFile(cover: unknown, postFile: string): string {
+/** The image cover beside the post. */
+export function resolveCoverFile(
+  cover: unknown,
+  postFile: string,
+): string | undefined {
   if (
     typeof cover === 'object' &&
     cover !== null &&
@@ -115,7 +118,7 @@ export function resolveCoverFile(cover: unknown, postFile: string): string {
   ) {
     return path.posix.join(path.posix.dirname(postFile), cover.src.trim());
   }
-  return siteDefaultImageKey;
+  return undefined;
 }
 
 /** All placeholders that a template can use. */
@@ -129,6 +132,7 @@ function templateTexts(values: {
     byline: '',
     date: '',
     'site-title': siteTitle,
+    tagline: siteTagline,
     ...values,
   };
 }
@@ -143,26 +147,6 @@ interface ImageJob {
   imageFile?: string;
 }
 
-/** The same painting is behind most posts, so prepare it once per size. */
-const defaultBackgrounds = new Map<string, Promise<string>>();
-
-function loadBackground(
-  file: string,
-  width: number,
-  height: number,
-): Promise<string> {
-  if (file !== siteDefaultImageKey) {
-    return toBackgroundImageSrc(file, width, height);
-  }
-  const key = `${width}x${height}`;
-  let background = defaultBackgrounds.get(key);
-  if (!background) {
-    background = toBackgroundImageSrc(file, width, height);
-    defaultBackgrounds.set(key, background);
-  }
-  return background;
-}
-
 async function loadImages({
   height,
   imageFile,
@@ -172,7 +156,7 @@ async function loadImages({
   if (!imageFile) return {};
   return template === 'portrait'
     ? { portrait: await toPortraitSrc(imageFile) }
-    : { cover: await loadBackground(imageFile, width, height) };
+    : { cover: await toBackgroundImageSrc(imageFile, width, height) };
 }
 
 export function postImageJobs(
@@ -198,7 +182,7 @@ export function postImageJobs(
   ): ImageJob => ({
     fsPath,
     height,
-    imageFile,
+    ...(imageFile && { imageFile }),
     template,
     texts,
     width,
@@ -206,7 +190,7 @@ export function postImageJobs(
   return [
     job(
       getPostSocialImageFsPath(key),
-      'post',
+      imageFile ? 'post-cover' : 'post',
       SOCIAL_IMAGE_WIDTH,
       SOCIAL_IMAGE_HEIGHT,
     ),
@@ -214,7 +198,7 @@ export function postImageJobs(
     // from the address of the Open Graph image.
     job(
       getPostInstagramImageFsPath(key),
-      'post-instagram',
+      imageFile ? 'post-instagram-cover' : 'post-instagram',
       INSTAGRAM_IMAGE_WIDTH,
       INSTAGRAM_IMAGE_HEIGHT,
     ),

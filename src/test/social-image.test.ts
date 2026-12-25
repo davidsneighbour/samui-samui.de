@@ -89,9 +89,7 @@ describe('build-og-images', () => {
       { src: '', type: 'image' },
       { type: 'youtube', video: 'abc' },
     ]) {
-      expect(resolveCoverFile(cover, POST)).toBe(
-        'src/assets/images/header-201906.jpg',
-      );
+      expect(resolveCoverFile(cover, POST)).toBeUndefined();
     }
   });
 
@@ -106,7 +104,20 @@ describe('build-og-images', () => {
       ['public/images/social/posts/2026/11/example.jpg', 1200, 630],
       ['public/images/social/posts/2026/11/example_insta.jpg', 1080, 1350],
     ]);
+    expect(jobs.map((job) => job.template)).toEqual(['post', 'post-instagram']);
     expect(jobs[0]?.texts['date']).toBe('1. Dezember 2026');
+  });
+
+  it('uses the templates with a cover for posts with an image cover', () => {
+    const jobs = postImageJobs(POST, {
+      cover: { src: 'a.jpg', type: 'image' },
+      date: '2026-11-30',
+      title: 'Titel',
+    });
+    expect(jobs.map((job) => job.template)).toEqual([
+      'post-cover',
+      'post-instagram-cover',
+    ]);
   });
 
   it('finds images without a post', () => {
