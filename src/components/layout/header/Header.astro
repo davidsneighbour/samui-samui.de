@@ -813,16 +813,16 @@ if (!symbolPath) throw new Error('The selected island symbol needs a path.');
     position: absolute;
     top: 0;
     left: 0;
-    width: 1px;
+    width: 0;
     height: 2px;
     background: var(--color-primary);
     pointer-events: none;
     opacity: 0;
-    transform-origin: left center;
   }
   .header-links[data-indicator-ready] .navigation-indicator {
     transition:
       transform 200ms cubic-bezier(0.2, 0, 0, 1),
+      width 200ms cubic-bezier(0.2, 0, 0, 1),
       opacity 150ms ease-out;
   }
   .header-links[data-indicator-instant] .navigation-indicator {

@@ -219,6 +219,12 @@ for (const width of [1200]) {
         .toBe('matrix(1.15, 0, 0, 1.15, 0, 0)');
       await expect(home).toHaveAttribute('aria-current', 'page');
     }
+    // No scaling: a stretched 1px line multiplies pixel rounding.
+    expect(
+      await indicator.evaluate(
+        (node) => new DOMMatrix(getComputedStyle(node).transform).a,
+      ),
+    ).toBe(1);
     await page.mouse.move(0, 0);
     await expect
       .poll(async () => {
@@ -226,6 +232,7 @@ for (const width of [1200]) {
         const target = await home.boundingBox();
         return line && target
           ? Math.abs(line.x - target.x) +
+              Math.abs(line.width - target.width) +
               Math.abs(line.y - (target.y + target.height - 2))
           : 100;
       })

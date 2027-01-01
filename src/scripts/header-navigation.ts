@@ -105,7 +105,9 @@ function installNavigationIndicator(navigation: HTMLElement): () => void {
     const parent = group.getBoundingClientRect();
     const bounds = target.getBoundingClientRect();
     const lift = hovered && !reducedMotion.matches ? 2 : 0;
-    indicator.style.transform = `translate(${bounds.left - parent.left}px, ${bounds.bottom - parent.top - 2 - lift}px) scaleX(${bounds.width})`;
+    indicator.style.transform = `translate(${bounds.left - parent.left}px, ${bounds.bottom - parent.top - 2 - lift}px)`;
+    // A real width: scaling a 1px line would multiply any pixel rounding.
+    indicator.style.width = `${bounds.width}px`;
     indicator.style.opacity = '1';
   }
   function enter(event: PointerEvent): void {
