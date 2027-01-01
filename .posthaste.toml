@@ -34,7 +34,18 @@ enabled = false
 [networks.nostr]
 enabled = false
 
-# Keep the project's Tumblr identity separate from inherited personal keys.
+# Keep the project's accounts separate from inherited personal keys: variables
+# in the process environment override the dotenv file, and the standard names
+# there belong to personal accounts.
+[networks.mastodon.env]
+access_token = "SAMUI_MASTODON_ACCESS_TOKEN"
+host = "SAMUI_MASTODON_HOST"
+
+[networks.bluesky.env]
+host = "SAMUI_BLUESKY_HOST"
+identifier = "SAMUI_BLUESKY_IDENTIFIER"
+password = "SAMUI_BLUESKY_PASSWORD"
+
 [networks.tumblr.env]
 access_token = "SAMUI_TUMBLR_ACCESS_TOKEN"
 access_token_expires_at = "SAMUI_TUMBLR_ACCESS_TOKEN_EXPIRES_AT"
