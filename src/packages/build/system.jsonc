@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "glob": "14.0.6",
+    "glob": "15.0.21",
     "wireit": "0.15.0"
   }
 }
