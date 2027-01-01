@@ -18,7 +18,7 @@
   "dependencies": {
     "@astrojs/react": "7.1.10",
     "@dnbhq/tsconfig": "0.1.6",
-    "@fontsource-variable/anuphan": "5.3.1",
+    "@fontsource-variable/anuphan": "6.0.2",
     "@pagefind/component-ui": "1.6.0",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",
@@ -97,14 +97,8 @@
   },
   "license": "UNLICENSED",
   "lint-staged": {
-    "src/content/**/*.md": [
-      "node src/scripts/lint-content-language.ts"
-    ],
-    "src/content/**/*.{md,mdx}": [
-      "node src/scripts/lint-links.ts --staged",
-      "node src/scripts/lint-german-dates.ts",
-      "node src/scripts/content/fetch-video-thumbnails.ts",
-      "git add src/assets/images/video-thumbnails src/data/video-media.json"
+    "{package.json,src/packages/**/*.jsonc}": [
+      "node src/packages/generate-package.ts --check"
     ],
     "*.{js,cjs,mjs,ts,astro}": [
       "node src/scripts/normalize-german-characters.ts --write",
@@ -117,8 +111,14 @@
     "**/!(package|package-lock).{json,jsonc}": [
       "biome check --write --no-errors-on-unmatched"
     ],
-    "{package.json,src/packages/**/*.jsonc}": [
-      "node src/packages/generate-package.ts --check"
+    "src/content/**/*.{md,mdx}": [
+      "node src/scripts/lint-links.ts --staged",
+      "node src/scripts/lint-german-dates.ts",
+      "node src/scripts/content/fetch-video-thumbnails.ts",
+      "git add src/assets/images/video-thumbnails src/data/video-media.json"
+    ],
+    "src/content/**/*.md": [
+      "node src/scripts/lint-content-language.ts"
     ]
   },
   "overrides": {
@@ -233,6 +233,20 @@
   },
   "type": "module",
   "wireit": {
+    "clean": {
+      "dependencies": [
+        "clean:astro"
+      ]
+    },
+    "clean:astro": {
+      "command": "rm -rf .astro dist node_modules/.astro"
+    },
+    "clean:full": {
+      "command": "rm -rf node_modules package-lock.json .wireit",
+      "dependencies": [
+        "clean:astro"
+      ]
+    },
     "compile:fixpack": {
       "command": "fixpack --config ci/.fixpackrc.json || true && fixpack --config ci/.fixpackrc.json || true"
     },
@@ -256,20 +270,6 @@
     },
     "compile:package:update": {
       "command": "node ./src/packages/update-package.ts"
-    },
-    "clean": {
-      "dependencies": [
-        "clean:astro"
-      ]
-    },
-    "clean:astro": {
-      "command": "rm -rf .astro dist node_modules/.astro"
-    },
-    "clean:full": {
-      "command": "rm -rf node_modules package-lock.json .wireit",
-      "dependencies": [
-        "clean:astro"
-      ]
     }
   }
 }

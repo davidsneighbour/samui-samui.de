@@ -335,9 +335,10 @@ but only these faces are wired into CSS, deliberately, to avoid unused
   imported in `theme.css`). No markup or JS is needed per Thai fragment
   — the browser resolves per-character. The package's variable-font CSS
   ships one `@font-face` per Unicode subset (thai, vietnamese,
-  latin-ext, latin), each scoped with its own `unicode-range`. Panton
+  latin-ext, latin, extra), each scoped with its own `unicode-range`. Panton
   covers Basic Latin and Latin-1 and most of Latin Extended-A, so in
-  practice the browser fetches only the `thai` file. It fetches the
+  practice the browser fetches the `thai` file for Thai text, and the `extra`
+  file for symbols such as the arrows `←` and `→`. It fetches the
   `latin-ext` or `vietnamese` file only for a character that Panton
   lacks (for example a combining mark or a Vietnamese letter); that
   character then renders in Anuphan. See

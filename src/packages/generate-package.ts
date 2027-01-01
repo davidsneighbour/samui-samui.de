@@ -170,11 +170,14 @@ function filterPackageJson(
 async function main() {
   const { pkgPath, verbose, dryRun, check } = parseArgs();
 
-  // discover all JSON files
-  const configPaths = glob.sync('src/packages/**/*.jsonc', {
-    absolute: true,
-    cwd: projectRoot,
-  });
+  // Discover all JSON files. Sorted, because glob returns no fixed order and
+  // the last fragment wins when two define the same key.
+  const configPaths = glob
+    .sync('src/packages/**/*.jsonc', {
+      absolute: true,
+      cwd: projectRoot,
+    })
+    .sort();
 
   if (verbose) {
     console.error(`> Using keys: ${keysToPreserve.join(', ')}`);

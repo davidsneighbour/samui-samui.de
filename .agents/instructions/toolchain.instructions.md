@@ -10,7 +10,7 @@ description: Generated package manifest, version pins, Biome-only linting, and g
 `package.json` is generated, not hand-edited. `src/packages/generate-package.ts` (run through `npm run compile:package`) rebuilds it from `src/packages/**/*.jsonc` fragments. It keeps only a fixed set of identity fields (name, description, version, author, and similar) from the existing `package.json` and rebuilds everything else (`dependencies`, `scripts`, `simple-git-hooks`, `lint-staged`, and so on) from the fragments.
 
 * To add a dependency or script, edit the relevant fragment under `src/packages/{build,linting,site}/*.jsonc` and regenerate. A direct edit to `package.json` will be overwritten.
-* Fragment processing order is determined by glob, not strictly alphabetical. If two fragments define the same `scripts` or `devDependencies` key, the fragment processed later silently wins, so check for key collisions across fragments before adding one.
+* Fragments are processed in alphabetical order of their paths. If two fragments define the same `scripts` or `devDependencies` key, the fragment processed later silently wins, so check for key collisions across fragments before adding one.
 * `npm run validate:package` (part of `validate`, and run by lint-staged when `package.json` or a fragment is staged) fails when `package.json` differs from what the fragments generate, for example after a direct `npm install pkg@x` or a Dependabot bump. Fix drift with `npm run compile:package:update` (copies versions from `package.json` into the fragments) or by editing the fragments and running `npm run compile:package`.
 
 ## Version pins
