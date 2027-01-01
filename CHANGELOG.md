@@ -1,5 +1,64 @@
 # Changelog
 
+## [3.13.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.12.0...v3.13.0) (2027-01-01)
+
+### Content
+
+* **fix:** record Chavalit Yongchaiyudh’s death ([27885c0](https://github.com/davidsneighbour/samui-samui.de/commit/27885c01988e0ade792f64373fafb1d7c1e45677)), closes [#1955](https://github.com/davidsneighbour/samui-samui.de/issues/1955)
+* **new:** greet 2027 with Sawadee Pii Mai ([6f44b7d](https://github.com/davidsneighbour/samui-samui.de/commit/6f44b7d42c23f47eaa187d269d3f16570f52e1af)), references [#1961](https://github.com/davidsneighbour/samui-samui.de/issues/1961)
+* **social:** prepare the latest article batch ([3a91643](https://github.com/davidsneighbour/samui-samui.de/commit/3a91643c43d9da039f446046549ccd694c6b24f0)), references [#1947](https://github.com/davidsneighbour/samui-samui.de/issues/1947)
+
+### Feat
+
+* add a curated Thai cinema channel ([a753213](https://github.com/davidsneighbour/samui-samui.de/commit/a7532135531eb853721fa72333ad6f0c53c58529)), references [#1789](https://github.com/davidsneighbour/samui-samui.de/issues/1789)
+* **analytics:** track every page view, theme switches, searches, and the contact form ([abddb8d](https://github.com/davidsneighbour/samui-samui.de/commit/abddb8dc25fa2e47345871483b1d0127fb07e134)), closes [#1948](https://github.com/davidsneighbour/samui-samui.de/issues/1948)
+* **deploy:** remind to post on social media after a deploy ([0e6d0b2](https://github.com/davidsneighbour/samui-samui.de/commit/0e6d0b2141ff010219db6e87b1393bbe5469f8e3)), closes [#1945](https://github.com/davidsneighbour/samui-samui.de/issues/1945)
+* design the social images like the pages of the site ([b463782](https://github.com/davidsneighbour/samui-samui.de/commit/b463782ef2bb0d9a1f5341ff462b471f0c9a5625)), references [#1957](https://github.com/davidsneighbour/samui-samui.de/issues/1957)
+* **docs:** render Mermaid diagrams in the documentation server ([771b6a1](https://github.com/davidsneighbour/samui-samui.de/commit/771b6a130ae606f2c44e04e709bcae895f3ffee0)), closes [#1959](https://github.com/davidsneighbour/samui-samui.de/issues/1959)
+* generate social media images from SVG templates ([ed076c5](https://github.com/davidsneighbour/samui-samui.de/commit/ed076c5c95fe32279ad83092ab039d9a78aa008e)), closes [#1957](https://github.com/davidsneighbour/samui-samui.de/issues/1957)
+* **social:** configure Meta API publishing ([e314d3c](https://github.com/davidsneighbour/samui-samui.de/commit/e314d3c90c79c85507622a416a25145625672aa0)), references [#1950](https://github.com/davidsneighbour/samui-samui.de/issues/1950)
+* **social:** configure own-post Reddit approval ([41d73f1](https://github.com/davidsneighbour/samui-samui.de/commit/41d73f15be4f8675ac9439ebbc24517476f0dc5c)), references [#1952](https://github.com/davidsneighbour/samui-samui.de/issues/1952) [#1950](https://github.com/davidsneighbour/samui-samui.de/issues/1950)
+* **social:** require seven-network API workflow ([5198265](https://github.com/davidsneighbour/samui-samui.de/commit/519826599759a41c69e57d8a8a81481ea7cfc9a2)), references [#1947](https://github.com/davidsneighbour/samui-samui.de/issues/1947) [#1950](https://github.com/davidsneighbour/samui-samui.de/issues/1950)
+
+### Instructions
+
+* correct the npm run build description ([173350e](https://github.com/davidsneighbour/samui-samui.de/commit/173350eceb4a5cf06bbf007ce992006f8544f746)), references [#1946](https://github.com/davidsneighbour/samui-samui.de/issues/1946)
+* split AGENTS.md into scoped instructions and track .agents ([1c9b560](https://github.com/davidsneighbour/samui-samui.de/commit/1c9b5609c846c0ae49b30407e759277664dc4136)), closes [#1943](https://github.com/davidsneighbour/samui-samui.de/issues/1943)
+
+### Fix
+
+* **archive:** keep statistics dates on one line ([4b12902](https://github.com/davidsneighbour/samui-samui.de/commit/4b1290205b4b8af342fb1b3487b060eebdcb1622)), closes [#1944](https://github.com/davidsneighbour/samui-samui.de/issues/1944)
+* **navigation:** size the underline by width instead of scaling ([e6ab255](https://github.com/davidsneighbour/samui-samui.de/commit/e6ab25548a70e02f105e349b615ff6619d865e60)), references [#1962](https://github.com/davidsneighbour/samui-samui.de/issues/1962)
+* **search:** link search results to canonical URLs without index.html ([b1da4de](https://github.com/davidsneighbour/samui-samui.de/commit/b1da4de14256f801156afee78a993c75c27a3431)), closes [#1949](https://github.com/davidsneighbour/samui-samui.de/issues/1949)
+* **social:** prefer article images over screenshots ([e1788c6](https://github.com/davidsneighbour/samui-samui.de/commit/e1788c647b72691461dcc63c84cf4a293dd30eeb)), references [#1947](https://github.com/davidsneighbour/samui-samui.de/issues/1947)
+
+### Docs
+
+* add workflow diagrams for build, release, and deploy ([0537c21](https://github.com/davidsneighbour/samui-samui.de/commit/0537c21e80be5a00a8186a342c646eefb3bd20ca)), closes [#1946](https://github.com/davidsneighbour/samui-samui.de/issues/1946)
+* **social:** record verified Tumblr authorisation ([1019c00](https://github.com/davidsneighbour/samui-samui.de/commit/1019c00a522215121f43864ee0d9a821d89be459)), references [#1947](https://github.com/davidsneighbour/samui-samui.de/issues/1947)
+
+### Test
+
+* wait for the page swap before reopening the search popup ([a871dae](https://github.com/davidsneighbour/samui-samui.de/commit/a871daef33d425457c3c91ecc443d21b8f75c46c)), references [#1956](https://github.com/davidsneighbour/samui-samui.de/issues/1956)
+
+### Build
+
+* **deps:** update dependencies and resolve all audit findings ([a33efe7](https://github.com/davidsneighbour/samui-samui.de/commit/a33efe7acabd0b1107179549064a5a1347ebe5ad)), references [#1956](https://github.com/davidsneighbour/samui-samui.de/issues/1956)
+
+### Ci
+
+* **deps:** update actions/setup-node to v7.2.0 ([292acd5](https://github.com/davidsneighbour/samui-samui.de/commit/292acd56ef599fff4e19d519c6dfb82b79051e9a)), references [#1953](https://github.com/davidsneighbour/samui-samui.de/issues/1953) [#1956](https://github.com/davidsneighbour/samui-samui.de/issues/1956)
+
+### Chore
+
+* **config:** migrate the Posthaste configuration to the current schema ([4650030](https://github.com/davidsneighbour/samui-samui.de/commit/46500306091c25cda43f3c8cbf13654a6b613143)), closes [#1958](https://github.com/davidsneighbour/samui-samui.de/issues/1958)
+* **content:** retain weekly media observations ([95a4d8a](https://github.com/davidsneighbour/samui-samui.de/commit/95a4d8a9b5f555bc8cee3875bb41d37959a6cc00)), references [#1868](https://github.com/davidsneighbour/samui-samui.de/issues/1868)
+* **content:** retain weekly media observations ([0cb6088](https://github.com/davidsneighbour/samui-samui.de/commit/0cb6088884cb9bab2a442f8138b4c4e53ffa6a60)), references [#1868](https://github.com/davidsneighbour/samui-samui.de/issues/1868)
+* **content:** retain weekly media observations ([ae9a5ce](https://github.com/davidsneighbour/samui-samui.de/commit/ae9a5ce36f01ae5bca49c18ee737fdbfd4868d0e)), references [#1868](https://github.com/davidsneighbour/samui-samui.de/issues/1868)
+* **content:** retain weekly media observations ([ada4856](https://github.com/davidsneighbour/samui-samui.de/commit/ada4856e03db4adea160b68a5fee05ea53e1b2f0)), references [#1868](https://github.com/davidsneighbour/samui-samui.de/issues/1868)
+* exclude the local Posthaste workspace from markdownlint ([347a237](https://github.com/davidsneighbour/samui-samui.de/commit/347a23784e6b2fdb825e36bca4098cdbddc19fe6)), references [#1957](https://github.com/davidsneighbour/samui-samui.de/issues/1957)
+* **social:** keep Posthaste workspace local ([2199349](https://github.com/davidsneighbour/samui-samui.de/commit/2199349688e4a299d9c6818917255a8cd6b9becf)), closes [#1951](https://github.com/davidsneighbour/samui-samui.de/issues/1951)
+
 ## [3.12.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.11.0...v3.12.0) (2026-12-02)
 
 ### Content
