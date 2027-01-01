@@ -62,7 +62,7 @@
     "astro": "7.5.2",
     "cspell": "10.7.0",
     "fixpack": "4.0.0",
-    "glob": "14.0.6",
+    "glob": "15.0.14",
     "hast-util-from-html": "2.1.0",
     "hast-util-to-html": "9.0.7",
     "hastscript": "9.0.3",
