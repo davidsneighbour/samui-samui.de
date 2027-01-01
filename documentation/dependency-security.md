@@ -90,3 +90,19 @@ Remove each override when its parent accepts the patched version.
 ### Removed overrides
 
 The overrides for `@opentelemetry/api`, `toml`, `markdownlint-rule-title-case-style`, `get-uri` / `basic-ftp`, `release-it` / `undici`, `js-yaml`, `markdown-it`, and `smol-toml` are gone. The package is no longer in the tree, or its parents now ask for a patched version themselves. The `js-yaml` and `smol-toml` overrides had started to hold their parents below the version that they ask for.
+
+## January 2027 update
+
+This update installs all patch and minor releases available on 1 January 2027, among them Astro 7.5.8, Wrangler 4.177.0, Biome 2.6.12, and Vite 8.4.6, and keeps `npm audit` at zero findings. By owner decision it does not wait for the 7-day cooldown; Astro, `@astrojs/react`, Lucide, `hastscript`, `simple-icons`, `unified`, `vfile`, and `@react-email/render` were less than seven days old.
+
+`glob` is now on 15.x, because two advisories ([GHSA-ph72-6qx5-m2gq](https://github.com/advisories/GHSA-ph72-6qx5-m2gq), [GHSA-w4g8-mp59-hhc3](https://github.com/advisories/GHSA-w4g8-mp59-hhc3)) are fixed only there. It returns files in no fixed order, so sort the result when the order matters. TypeScript stays on 6.x until `@astrojs/check` accepts version 7 ([tracking issue](https://github.com/davidsneighbour/samui-samui.de/issues/927)).
+
+Override changes:
+
+| Package | Override | Reason |
+| --- | --- | --- |
+| `ws` | `8.23.4` (global, new) | `miniflare` pins 8.23.1, which has four advisories. Remove the override when `wrangler` brings a patched version. |
+| `tar` | `8.2.4` (global, was `8.1.9`) | Fixes [GHSA-q375-c72j-q2hj](https://github.com/advisories/GHSA-q375-c72j-q2hj). |
+| `@react-email/render` | `2.3.3` (scoped to `@react-email/components`, was `2.3.2`) | Keeps the override equal to the direct dependency. |
+
+After a change to a scoped override, npm can keep the old nested package in the lockfile without an error, and `npm audit` can miss it. Here, `@react-email/render` 2.0.6 and `deepmerge` 4.3.1 had returned that way. Check with `npm ls --all`, which reports such a package as `invalid`.
