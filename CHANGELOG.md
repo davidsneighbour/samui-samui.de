@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.13.1](https://github.com/davidsneighbour/samui-samui.de/compare/v3.13.0...v3.13.1) (2027-01-01)
+
+### Fix
+
+* **deps:** update glob, minimatch, ws, and tar for security advisories ([47a32e8](https://github.com/davidsneighbour/samui-samui.de/commit/47a32e8d9fdcfd7c7fdd30bc56914b648b7f507b)), closes [#1964](https://github.com/davidsneighbour/samui-samui.de/issues/1964)
+* **posthaste:** use project-specific Mastodon and Bluesky variables ([6c9d42f](https://github.com/davidsneighbour/samui-samui.de/commit/6c9d42f7378370f6e6f65ad2c633080717933401)), closes [#1963](https://github.com/davidsneighbour/samui-samui.de/issues/1963)
+
+### Build
+
+* **deps-dev:** bump minimatch ([#1960](https://github.com/davidsneighbour/samui-samui.de/issues/1960)) ([9256a7d](https://github.com/davidsneighbour/samui-samui.de/commit/9256a7dfa7f807de1ae528d658c2b61dfc807d7a))
+* **deps:** install patch and minor updates ([982a10d](https://github.com/davidsneighbour/samui-samui.de/commit/982a10d7aaaf6a71e6d2797bf3870c2252ff9014)), closes [#1967](https://github.com/davidsneighbour/samui-samui.de/issues/1967)
+* **deps:** update the Anuphan font package to version 6 ([3026e49](https://github.com/davidsneighbour/samui-samui.de/commit/3026e498cce34921e4396720bd8cdb8d9caac547)), closes [#1966](https://github.com/davidsneighbour/samui-samui.de/issues/1966), references [#927](https://github.com/davidsneighbour/samui-samui.de/issues/927)
+
+### Chore
+
+* **posthaste:** use project-specific Threads and Reddit variables ([1a0f9d9](https://github.com/davidsneighbour/samui-samui.de/commit/1a0f9d9e06d41ee140f52db832779a324187ce4b)), references [#1963](https://github.com/davidsneighbour/samui-samui.de/issues/1963)
+
 ## [3.13.0](https://github.com/davidsneighbour/samui-samui.de/compare/v3.12.0...v3.13.0) (2027-01-01)
 
 ### Content
