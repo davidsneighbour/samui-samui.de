@@ -65,5 +65,23 @@ page_id = "SAMUI_FACEBOOK_PAGE_ID"
 user_id = "SAMUI_INSTAGRAM_USER_ID"
 api_version = "SAMUI_META_GRAPH_API_VERSION"
 
+[networks.threads.env]
+access_token = "SAMUI_THREADS_ACCESS_TOKEN"
+access_token_expires_at = "SAMUI_THREADS_ACCESS_TOKEN_EXPIRES_AT"
+app_id = "SAMUI_THREADS_APP_ID"
+app_secret = "SAMUI_THREADS_APP_SECRET"
+client_token = "SAMUI_THREADS_CLIENT_TOKEN"
+redirect_uri = "SAMUI_THREADS_REDIRECT_URI"
+user_id = "SAMUI_THREADS_USER_ID"
+username = "SAMUI_THREADS_USERNAME"
+
 [networks.reddit.env]
+access_token = "SAMUI_REDDIT_ACCESS_TOKEN"
 auto_approve = "SAMUI_REDDIT_AUTO_APPROVE"
+client_id = "SAMUI_REDDIT_CLIENT_ID"
+client_secret = "SAMUI_REDDIT_CLIENT_SECRET"
+flair_id = "SAMUI_REDDIT_FLAIR_ID"
+redirect_uri = "SAMUI_REDDIT_REDIRECT_URI"
+refresh_token = "SAMUI_REDDIT_REFRESH_TOKEN"
+subreddit = "SAMUI_REDDIT_SUBREDDIT"
+user_agent = "SAMUI_REDDIT_USER_AGENT"
